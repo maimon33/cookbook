@@ -14,8 +14,8 @@ Recipe (data/recipes/<id>.json)
   effort: 1 | 2 | 3,  time: { prep, cook, total } (minutes),  servings: 4,
   tags: { he: [], en: [] },
   ingredients: [ { title?: {he,en}, items: [ { q?, q2?, u?, n: {he,en} } ] } ],
-  steps: [ { text: {he,en}, timer?: seconds, uses?: [flat ingredient index] } ],
-  score: 0..5, image?: "images/x.svg" | data-uri, source?: { url, name },
+  steps: [ { text: {he,en}, timer?: seconds, uses?: [flat ingredient index], image? } ],
+  score: 0..5, image?: "images/x.svg" | data-uri, bg?: background image, credits?: [{ name, url }] (stock photographers), source?: { url, name },
   createdAt, updatedAt, author
 }
 */
@@ -57,6 +57,7 @@ export function normalizeRecipe(input, { now = new Date().toISOString() } = {}) 
       text: i18n(st.text, 2000),
       timer: num(st.timer, 0, 86400) || null,
       uses: Array.isArray(st.uses) ? st.uses.map(Number).filter(Number.isInteger).slice(0, 30) : null,
+      image: str(st.image, 2000) || null,
     });
   }).filter((s) => Object.keys(s.text).length);
 
@@ -82,6 +83,8 @@ export function normalizeRecipe(input, { now = new Date().toISOString() } = {}) 
     steps,
     score: num(r.score, 0, 5) ?? 0,
     image: str(r.image, 2_000_000) || null,
+    bg: str(r.bg, 2000) || null,
+    credits: Array.isArray(r.credits) && r.credits.length ? r.credits.slice(0, 20).map((c) => ({ name: str(c?.name, 200), url: /^https:\/\//.test(c?.url || '') ? str(c.url, 1000) : null })).filter((c) => c.name) : null,
     source: r.source?.url || r.source?.name ? clean({ url: /^https?:\/\//.test(r.source?.url || '') ? str(r.source.url, 1000) : null, name: str(r.source?.name, 200) || null }) : null,
     createdAt: str(r.createdAt) || now,
     updatedAt: now,

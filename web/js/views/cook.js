@@ -3,7 +3,7 @@ import { html, $, haptic, toast } from '../ui.js';
 import { icon } from '../icons.js';
 import { t, getLang, fmtMinutes, fmtClock } from '../i18n.js';
 import { pick } from '../shared/units.js';
-import { ingredientList } from './recipe.js';
+import { ingredientList, mediaSrc } from './recipe.js';
 import { startTimer, listTimers, remaining } from '../timers.js';
 import { keepAwake, state as wakeState } from '../wakelock.js';
 
@@ -19,7 +19,7 @@ export function render(app) {
   const factor = v.servings / (r.servings || 1);
   const awake = wakeState();
   const myTimer = listTimers().find((x) => x.label === `${pick(r.title, lang)} · ${i + 1}`);
-  return html`<div class="cook" role="dialog" aria-label="${t('cook')}">
+  return html`<div class="cook ${r.bg ? 'has-bg' : ''}" role="dialog" aria-label="${t('cook')}" ${r.bg ? html`style="--cook-bg:url('${mediaSrc(app, r.bg)}')"` : ''}>
     <div class="cook-top">
       <button class="icon-btn" data-act="cook-close" aria-label="${t('backToRecipe')}">${icon('close')}</button>
       <div class="progress" aria-hidden="true"><span style="inline-size:${Math.round((Math.min(i + 1, n) / n) * 100)}%"></span></div>
@@ -31,6 +31,7 @@ export function render(app) {
       </div>` : html`
     <div class="cook-stage" id="stage">
       <p class="cook-count">${t('stepOf', i + 1, n)}</p>
+      ${step.image ? html`<img class="cook-img" src="${mediaSrc(app, step.image)}" alt="">` : ''}
       <p class="cook-text">${pick(step.text, lang)}</p>
       ${step.uses?.length ? html`<div class="cook-needs"><h3>${t('youNeed')}</h3><ul class="ing-list compact">${ingredientList(r, lang, factor, new Set(), step.uses)}</ul></div>` : ''}
       ${step.timer ? (myTimer
@@ -91,6 +92,9 @@ export function mount(app, root) {
     if (Math.abs(dx) < 60 || Math.abs(dy) > Math.abs(dx)) return;
     const rtl = document.documentElement.dir === 'rtl';
     go((dx > 0) === rtl ? 1 : -1);
+  });
+  $('#stage', root)?.addEventListener('click', (e) => {
+    if (!e.target.closest('button, a') && !getSelection().toString()) go(1);
   });
   const onKey = (e) => {
     const rtl = document.documentElement.dir === 'rtl';

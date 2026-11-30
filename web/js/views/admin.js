@@ -17,6 +17,8 @@ export function render(app) {
       ${st ? html`<ul class="status">
         ${line(t('aiPremium'), st.premium)}
         ${line(t('aiFree'), st.free)}
+        ${line(t('mediaAi'), { configured: !!st.media?.ai, provider: 'gemini', model: st.media?.ai })}
+        ${line(t('mediaStock'), { configured: !!st.media?.search, provider: 'unsplash', model: st.media?.search ? 'search' : null })}
         <li><span>${t('aiRules')}</span><span class="badge ok">${t('configured')}</span></li>
         <li><span>${t('publicAi')}</span><span class="badge">${t('viewersRulesOnly')}</span></li>
       </ul>` : html`<div class="spinner"></div>`}

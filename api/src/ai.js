@@ -67,17 +67,18 @@ export function createAi(config) {
   }
 
   const describe = (p, fn) => ({ configured: !!fn, provider: p.provider || null, model: fn ? p.model : null });
-  const status = () => ({ free: describe(ai.free, free), premium: describe(ai.premium, premium), public: 'rules', adminsOnly: true, freeUsedToday: freeUsed, freeDailyCap: ai.freeDailyCap, image: config.image.provider });
+  const status = () => ({ free: describe(ai.free, free), premium: describe(ai.premium, premium), public: 'rules', adminsOnly: true, freeUsedToday: freeUsed, freeDailyCap: ai.freeDailyCap, image: config.image.provider,
+    media: { ai: config.image.geminiKey ? config.image.geminiModels[0] : config.image.cfAccountId && config.image.cfApiToken ? 'cloudflare' : null, search: !!config.image.unsplashKey } });
 
   return { complete, status, hasAny: () => !!(free || premium) };
 }
 
 /** Optional raster covers via Cloudflare Workers AI (text-to-image). Returns {buffer, ext}. */
-export async function cloudflareImage(config, recipe) {
+export async function cloudflareImage(config, recipe, customPrompt) {
   const { cfAccountId, cfApiToken, model } = config.image;
   if (!cfAccountId || !cfApiToken) throw new Error('IMAGE_PROVIDER=cloudflare needs CF_ACCOUNT_ID and CF_AI_TOKEN');
   const title = recipe.title?.en || recipe.title?.he;
-  const prompt = `Editorial overhead food photograph of ${title}, served in a ceramic dish on a linen tablecloth, natural window light, warm tones, appetizing, no text`;
+  const prompt = customPrompt || `Editorial overhead food photograph of ${title}, served in a ceramic dish on a linen tablecloth, natural window light, warm tones, appetizing, no text`;
   const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${cfAccountId}/ai/run/${model}`, {
     method: 'POST',
     signal: AbortSignal.timeout(config.ai.timeoutMs),

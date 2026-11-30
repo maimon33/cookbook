@@ -8,6 +8,7 @@ import { createRepo, purgeCdn, notifySlack } from './repo.js';
 import { createAuth } from './auth.js';
 import { createAi, cloudflareImage, rateLimiter } from './ai.js'; // rateLimiter: login attempts
 import { fetchSource, crawlSite } from './importer.js';
+import { getMedia } from './media.js';
 import { runAiTask, AI_TASKS } from '../../web/js/shared/ai-tasks.js';
 
 const STATIC_TYPES = {
@@ -183,6 +184,12 @@ export async function createApp(cfg = config) {
       const { url: start } = await body(req);
       if (!/^https?:\/\//.test(String(start || ''))) throw new HttpError(400, 'A site URL is required');
       return send(res, 200, { pages: await crawlSite(String(start)) });
+    }
+    if (pathname === '/api/admin/media' && method === 'POST') {
+      await requireAdmin(req);
+      const { recipe, slot, step, mode, n } = await body(req);
+      if (!recipe?.id) throw new HttpError(400, 'recipe is required');
+      return send(res, 200, await getMedia(cfg, repo, storage, { recipe, slot, step: Number(step) || 0, mode, n: Math.max(0, Number(n) || 0) }));
     }
     if (pathname === '/api/ai/status' && method === 'GET') {
       await requireAdmin(req);

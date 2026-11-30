@@ -68,6 +68,8 @@ export class HttpApi {
   tags() { return this.#json(`${this.api}/admin/tags`); }
   retag(lang, from, to) { return this.#json(`${this.api}/admin/tags`, { method: 'POST', body: { lang, from, to } }); }
   crawl(url) { return this.#json(`${this.api}/admin/crawl`, { method: 'POST', body: { url } }); }
+  /** slot: image | bg | step; mode: ai | search; n: 0-based candidate index ("next" = n + 1) */
+  media(payload) { return this.#json(`${this.api}/admin/media`, { method: 'POST', body: payload }); }
   aiStatus() { return this.#json(`${this.api}/ai/status`); }
   /** task: search | import | enrich | translate | steps | cover | collections */
   ai(task, payload) { return this.#json(`${this.api}/ai/${task}`, { method: 'POST', body: payload }); }
