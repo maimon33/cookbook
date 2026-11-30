@@ -14,7 +14,7 @@
 - `deploy/docker-compose.ec2.yml` → older stand-alone EC2 setup with its own tunnel (not used on the shared host)
 - `api/src/importer.js` → single-page import (JSON-LD + page text) and `crawlSite` (same-origin BFS, ≤50 pages, SSRF-safe via `safeFetch`)
 - `scripts/import-moms.mjs` → one-off importer for tweizer1983.github.io/moms-recipes (recipes are a JS literal in the site's bundle; evaluated in `vm` only after a no-calls check)
-- `api/src/media.js` → "Get media" (`POST /api/admin/media`): per-slot prompts, Gemini image API (cover sent as reference for bg/step), Cloudflare fallback, Unsplash search
+- `api/src/media.js` → "Get media" (`POST /api/admin/media`): per-slot prompts, Gemini image API (cover sent as reference for bg), Cloudflare fallback, Unsplash search
 - `web/js/views/tags.js` (`#tags`), `web/js/views/coledit.js` (`#col-<id>`, `#col-new`) → admin tag manager and collection editor
 
 ## Conventions / decisions
@@ -103,3 +103,11 @@
 - Secret populated with the 3 keys from local `.env`; host verified it can read it (`jq` present).
 - Then moved all host `.env` settings (ADMIN_EMAILS, ACCESS_*) plus AI provider/model lines into the same secret (11 keys); deploy no longer requires `/opt/cookbook/.env`.
 - Open: takes effect on the next deploy (nothing pushed yet); delete host `.env` once a deploy has succeeded.
+
+### 2026-12-01 — AI diff review, media from file/URL, bulk main images; per-step images removed
+- AI edit review shows a per-section diff (`web/js/shared/diff.js`, LCS: lines for lists, words for strings).
+- Get media: sources AI / search / file / URL. File and URL accept PNG, JPEG and WebP only, and phone photos are shrunk to ≤1600px client-side.
+- Rule: never call an image model until the admin has picked a model or platform and pressed the button. The sheet has no default provider and nothing runs on open or on a slot or mode change. The admin "bulk images" card has no default source either.
+- Bulk images (Admin): main image only, for all recipes or one collection, optionally only those missing one. Results are reviewed and only ticked ones are saved.
+- Per-step images removed (judged excessive): there is no `step` slot, and `steps[].image` is no longer kept. Slots: `image`, `bg`.
+- Open: the user saw a missing thumbnail after a new AI search. It could not be reproduced locally (search → save → header and home card both show the image).

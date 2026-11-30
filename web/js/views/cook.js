@@ -31,7 +31,6 @@ export function render(app) {
       </div>` : html`
     <div class="cook-stage" id="stage">
       <p class="cook-count">${t('stepOf', i + 1, n)}</p>
-      ${step.image ? html`<img class="cook-img" src="${mediaSrc(app, step.image)}" alt="">` : ''}
       <p class="cook-text">${pick(step.text, lang)}</p>
       ${step.uses?.length ? html`<div class="cook-needs"><h3>${t('youNeed')}</h3><ul class="ing-list compact">${ingredientList(r, lang, factor, new Set(), step.uses)}</ul></div>` : ''}
       ${step.timer ? (myTimer
