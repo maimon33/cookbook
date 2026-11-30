@@ -68,7 +68,7 @@ export function createAi(config) {
 
   const describe = (p, fn) => ({ configured: !!fn, provider: p.provider || null, model: fn ? p.model : null });
   const status = () => ({ free: describe(ai.free, free), premium: describe(ai.premium, premium), public: 'rules', adminsOnly: true, freeUsedToday: freeUsed, freeDailyCap: ai.freeDailyCap, image: config.image.provider,
-    media: { ai: config.image.geminiKey ? config.image.geminiModels[0] : config.image.cfAccountId && config.image.cfApiToken ? 'cloudflare' : null, search: !!config.image.unsplashKey } });
+    media: { gemini: config.image.geminiKey ? config.image.geminiModels : [], cloudflare: !!(config.image.cfAccountId && config.image.cfApiToken), search: !!config.image.unsplashKey } });
 
   return { complete, status, hasAny: () => !!(free || premium) };
 }

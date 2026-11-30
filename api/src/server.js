@@ -187,9 +187,9 @@ export async function createApp(cfg = config) {
     }
     if (pathname === '/api/admin/media' && method === 'POST') {
       await requireAdmin(req);
-      const { recipe, slot, step, mode, n } = await body(req);
+      const { recipe, slot, mode, n, source, provider } = await body(req);
       if (!recipe?.id) throw new HttpError(400, 'recipe is required');
-      return send(res, 200, await getMedia(cfg, repo, storage, { recipe, slot, step: Number(step) || 0, mode, n: Math.max(0, Number(n) || 0) }));
+      return send(res, 200, await getMedia(cfg, repo, storage, { recipe, slot, mode, n: Math.max(0, Number(n) || 0), source, provider: provider ? String(provider) : undefined }));
     }
     if (pathname === '/api/ai/status' && method === 'GET') {
       await requireAdmin(req);

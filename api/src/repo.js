@@ -76,7 +76,6 @@ export function createRepo(storage, config) {
     if (!recipe.image) delete recipe.image;
     recipe.bg = await localizeImage(recipe.bg, `${recipe.id}-bg`);
     if (!recipe.bg) delete recipe.bg;
-    for (const s of recipe.steps) { if (s.image) s.image = await localizeImage(s.image, `${recipe.id}-step`); if (!s.image) delete s.image; }
     await writeJson(`recipes/${recipe.id}.json`, recipe, true);
     const idx = await getIndex();
     await writeIndex([toIndexEntry(recipe), ...idx.recipes.filter((e) => e.id !== recipe.id)]);

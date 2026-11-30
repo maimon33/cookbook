@@ -14,7 +14,7 @@ Recipe (data/recipes/<id>.json)
   effort: 1 | 2 | 3,  time: { prep, cook, total } (minutes),  servings: 4,
   tags: { he: [], en: [] },
   ingredients: [ { title?: {he,en}, items: [ { q?, q2?, u?, n: {he,en} } ] } ],
-  steps: [ { text: {he,en}, timer?: seconds, uses?: [flat ingredient index], image? } ],
+  steps: [ { text: {he,en}, timer?: seconds, uses?: [flat ingredient index] } ],
   score: 0..5, image?: "images/x.svg" | data-uri, bg?: background image, credits?: [{ name, url }] (stock photographers), source?: { url, name },
   createdAt, updatedAt, author
 }
@@ -57,7 +57,6 @@ export function normalizeRecipe(input, { now = new Date().toISOString() } = {}) 
       text: i18n(st.text, 2000),
       timer: num(st.timer, 0, 86400) || null,
       uses: Array.isArray(st.uses) ? st.uses.map(Number).filter(Number.isInteger).slice(0, 30) : null,
-      image: str(st.image, 2000) || null,
     });
   }).filter((s) => Object.keys(s.text).length);
 

@@ -110,3 +110,15 @@ test('AI enrich keeps Hebrew, fills gaps, unions tags', async () => {
   assert.deepEqual([r.course, r.cuisine, r.main, r.diet, r.servings, r.time.total], ['soup', null, ['vegetables'], ['vegan'], 6, 25]);
   assert.deepEqual(r.tags, { he: ['אמא', 'חורף'], en: ['winter'] });
 });
+
+test('diff: sequences, words and recipe parts', async () => {
+  const { diffSeq, diffWords, recipeDiff } = await import('../web/js/shared/diff.js');
+  assert.deepEqual(diffSeq(['a', 'b', 'c'], ['a', 'x', 'c']).map((o) => o.t + o.v).join(' '), '=a -b +x =c');
+  assert.deepEqual(diffWords('slow cooked soup', 'quick soup').filter((o) => o.t !== '=').map((o) => o.t + o.v), ['-slow', '- ', '-cooked', '+quick']);
+  const a = { title: { he: 'מרק', en: 'Soup' }, steps: [{ text: { he: 'לחתוך', en: 'Cut' } }], ingredients: [{ items: [{ q: 2, n: { he: 'גזר', en: 'carrots' } }] }], servings: 4 };
+  const b = { ...a, title: { he: 'מרק', en: 'Carrot soup' }, steps: [{ text: { he: 'לחתוך', en: 'Cut' } }, { text: { he: 'לבשל', en: 'Cook' }, timer: 600 }], servings: 6 };
+  const parts = recipeDiff(a, b);
+  assert.deepEqual(parts.map((p) => `${p.key}:${p.lang}`), ['title:en', 'steps:he', 'steps:en', 'details:null']);
+  assert.equal(parts.find((p) => p.key === 'steps' && p.lang === 'en').ops.at(-1).v, "Cook ⏱ 10'");
+  assert.deepEqual(recipeDiff(a, structuredClone(a)), []);
+});
