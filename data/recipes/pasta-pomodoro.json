@@ -1,0 +1,157 @@
+{
+  "id": "pasta-pomodoro",
+  "lang": "he",
+  "title": {
+    "he": "פסטה פומודורו",
+    "en": "Pasta al pomodoro"
+  },
+  "summary": {
+    "he": "ספגטי ברוטב עגבניות פשוט עם שום, בזיליקום ושמן זית טוב. המתכון הראשון שכדאי ללמוד בעל פה.",
+    "en": "Spaghetti in a simple tomato sauce with garlic, basil and good olive oil. The first recipe worth memorizing."
+  },
+  "cuisine": "italian",
+  "course": "main",
+  "main": [
+    "pasta",
+    "tomato"
+  ],
+  "diet": [
+    "vegetarian",
+    "dairy"
+  ],
+  "effort": 1,
+  "time": {
+    "prep": 5,
+    "cook": 25,
+    "total": 30
+  },
+  "servings": 4,
+  "tags": {
+    "he": [
+      "ערב חול",
+      "מזווה"
+    ],
+    "en": [
+      "weeknight",
+      "pantry"
+    ]
+  },
+  "ingredients": [
+    {
+      "items": [
+        {
+          "q": 400,
+          "u": "g",
+          "n": {
+            "he": "ספגטי",
+            "en": "spaghetti"
+          }
+        },
+        {
+          "q": 4,
+          "u": "tbsp",
+          "n": {
+            "he": "שמן זית",
+            "en": "olive oil"
+          }
+        },
+        {
+          "q": 3,
+          "u": "clove",
+          "n": {
+            "he": "שום, פרוס",
+            "en": "garlic, sliced"
+          }
+        },
+        {
+          "q": 1,
+          "u": "can",
+          "n": {
+            "he": "עגבניות מרוסקות (800 גרם)",
+            "en": "crushed tomatoes (800g)"
+          }
+        },
+        {
+          "q": 1,
+          "u": "bunch",
+          "n": {
+            "he": "בזיליקום",
+            "en": "basil"
+          }
+        },
+        {
+          "q": 0,
+          "n": {
+            "he": "פרמזן מגורר",
+            "en": "grated parmesan"
+          }
+        },
+        {
+          "q": 0,
+          "n": {
+            "he": "מלח",
+            "en": "salt"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "he": "מחממים שמן זית במחבת ומטגנים את השום על אש נמוכה עד שהוא רק מזהיב.",
+        "en": "Warm the olive oil and cook the garlic on low until just golden."
+      },
+      "timer": 120,
+      "uses": [
+        1,
+        2
+      ]
+    },
+    {
+      "text": {
+        "he": "מוסיפים עגבניות, מלח וכמה עלי בזיליקום ומבשלים עד שהרוטב מסמיך.",
+        "en": "Add the tomatoes, salt and a few basil leaves and simmer until thick."
+      },
+      "timer": 1200,
+      "uses": [
+        3,
+        4,
+        6
+      ]
+    },
+    {
+      "text": {
+        "he": "בינתיים מבשלים את הספגטי במים רותחים ומלוחים דקה פחות מהמצוין על האריזה.",
+        "en": "Meanwhile, cook the spaghetti in salted boiling water one minute short of the package time."
+      },
+      "timer": 540,
+      "uses": [
+        0
+      ]
+    },
+    {
+      "text": {
+        "he": "מעבירים את הפסטה לרוטב עם מעט ממי הבישול ומערבבים עד שהרוטב עוטף.",
+        "en": "Move the pasta into the sauce with a splash of pasta water and toss until glossy."
+      },
+      "timer": 60,
+      "uses": []
+    },
+    {
+      "text": {
+        "he": "מגישים עם בזיליקום טרי, פרמזן ועוד שמן זית.",
+        "en": "Serve with fresh basil, parmesan and a drizzle of olive oil."
+      },
+      "uses": [
+        1,
+        4,
+        5
+      ]
+    }
+  ],
+  "score": 4,
+  "createdAt": "2026-11-10T00:00:00.000Z",
+  "updatedAt": "2026-11-10T00:00:00.000Z",
+  "author": "seed"
+}

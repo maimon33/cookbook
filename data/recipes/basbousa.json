@@ -1,0 +1,198 @@
+{
+  "id": "basbousa",
+  "lang": "he",
+  "title": {
+    "he": "בסבוסה",
+    "en": "Basbousa"
+  },
+  "summary": {
+    "he": "עוגת סולת ויוגורט ספוגה בסירופ, עם שקד על כל ריבוע.",
+    "en": "A semolina and yogurt cake soaked in syrup, with an almond on every square."
+  },
+  "cuisine": "middle-eastern",
+  "course": "dessert",
+  "main": [
+    "flour"
+  ],
+  "diet": [
+    "vegetarian",
+    "dairy"
+  ],
+  "effort": 1,
+  "time": {
+    "prep": 15,
+    "cook": 35,
+    "total": 50
+  },
+  "servings": 16,
+  "tags": {
+    "he": [
+      "סירופ",
+      "קערה אחת"
+    ],
+    "en": [
+      "syrup",
+      "one bowl"
+    ]
+  },
+  "ingredients": [
+    {
+      "items": [
+        {
+          "q": 2,
+          "u": "cup",
+          "n": {
+            "he": "סולת",
+            "en": "semolina"
+          }
+        },
+        {
+          "q": 0.5,
+          "u": "cup",
+          "n": {
+            "he": "קוקוס טחון",
+            "en": "desiccated coconut"
+          }
+        },
+        {
+          "q": 0.5,
+          "u": "cup",
+          "n": {
+            "he": "סוכר",
+            "en": "sugar"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tsp",
+          "n": {
+            "he": "אבקת אפייה",
+            "en": "baking powder"
+          }
+        },
+        {
+          "q": 1,
+          "u": "cup",
+          "n": {
+            "he": "יוגורט",
+            "en": "plain yogurt"
+          }
+        },
+        {
+          "q": 0.5,
+          "u": "cup",
+          "n": {
+            "he": "חמאה מומסת",
+            "en": "melted butter"
+          }
+        },
+        {
+          "q": 16,
+          "n": {
+            "he": "שקדים מולבנים",
+            "en": "blanched almonds"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "he": "לסירופ",
+        "en": "For the syrup"
+      },
+      "items": [
+        {
+          "q": 1,
+          "u": "cup",
+          "n": {
+            "he": "סוכר",
+            "en": "sugar"
+          }
+        },
+        {
+          "q": 0.75,
+          "u": "cup",
+          "n": {
+            "he": "מים",
+            "en": "water"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tsp",
+          "n": {
+            "he": "מיץ לימון",
+            "en": "lemon juice"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tsp",
+          "n": {
+            "he": "מי ורדים",
+            "en": "rose water"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "he": "מבשלים את הסוכר והמים חמש דקות, מוסיפים לימון ומי ורדים ומצננים.",
+        "en": "Boil the sugar and water for five minutes, add the lemon juice and rose water and let cool."
+      },
+      "timer": 300,
+      "uses": [
+        2,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "text": {
+        "he": "מחממים תנור ל־180 מעלות ומשמנים תבנית מרובעת.",
+        "en": "Heat the oven to 180°C (350°F) and grease a square baking pan."
+      },
+      "uses": []
+    },
+    {
+      "text": {
+        "he": "מערבבים סולת, קוקוס, סוכר, אבקת אפייה, יוגורט וחמאה לבלילה סמיכה, ומשטחים בתבנית.",
+        "en": "Mix the semolina, coconut, sugar, baking powder, yogurt and butter into a thick batter and spread it in the pan."
+      },
+      "uses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ]
+    },
+    {
+      "text": {
+        "he": "מסמנים ריבועים בסכין ומניחים שקד במרכז כל ריבוע.",
+        "en": "Score into squares with a knife and press an almond into the center of each."
+      },
+      "uses": [
+        6
+      ]
+    },
+    {
+      "text": {
+        "he": "אופים עד שהעוגה זהובה, ויוצקים מיד את הסירופ הקר על העוגה החמה.",
+        "en": "Bake until golden, then immediately pour the cool syrup over the hot cake."
+      },
+      "timer": 2100,
+      "uses": []
+    }
+  ],
+  "score": 0,
+  "createdAt": "2026-12-04T00:00:00.000Z",
+  "updatedAt": "2026-12-04T00:00:00.000Z",
+  "author": "seed"
+}

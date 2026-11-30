@@ -1,0 +1,167 @@
+{
+  "id": "musakhan",
+  "lang": "he",
+  "title": {
+    "he": "מוסחן",
+    "en": "Musakhan"
+  },
+  "summary": {
+    "he": "עוף צלוי על לחם טאבון עם המון בצל בסומק ושמן זית. אוכלים בידיים.",
+    "en": "Roast chicken on taboon bread with a heap of onions cooked in sumac and olive oil. Eaten with your hands."
+  },
+  "cuisine": "middle-eastern",
+  "course": "main",
+  "main": [
+    "chicken"
+  ],
+  "diet": [
+    "meat"
+  ],
+  "effort": 2,
+  "time": {
+    "prep": 20,
+    "cook": 60,
+    "total": 80
+  },
+  "servings": 4,
+  "tags": {
+    "he": [
+      "סומק",
+      "אירוח"
+    ],
+    "en": [
+      "sumac",
+      "entertaining"
+    ]
+  },
+  "ingredients": [
+    {
+      "items": [
+        {
+          "q": 1.5,
+          "u": "kg",
+          "n": {
+            "he": "עוף בחלקים",
+            "en": "chicken pieces"
+          }
+        },
+        {
+          "q": 5,
+          "n": {
+            "he": "בצלים, פרוסים דק",
+            "en": "onions, thinly sliced"
+          }
+        },
+        {
+          "q": 0.5,
+          "u": "cup",
+          "n": {
+            "he": "שמן זית",
+            "en": "olive oil"
+          }
+        },
+        {
+          "q": 3,
+          "u": "tbsp",
+          "n": {
+            "he": "סומק",
+            "en": "sumac"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tsp",
+          "n": {
+            "he": "בהרט",
+            "en": "baharat"
+          }
+        },
+        {
+          "q": 2,
+          "u": "tsp",
+          "n": {
+            "he": "מלח",
+            "en": "salt"
+          }
+        },
+        {
+          "q": 4,
+          "n": {
+            "he": "לחם טאבון או פיתות גדולות",
+            "en": "taboon breads or large pitas"
+          }
+        },
+        {
+          "q": 3,
+          "u": "tbsp",
+          "n": {
+            "he": "צנוברים, קלויים",
+            "en": "pine nuts, toasted"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "he": "משפשפים את העוף בבהרט, בכף סומק, במלח ובקצת שמן זית, וצולים בתנור ב־200 מעלות עד שהעוף מוכן.",
+        "en": "Rub the chicken with the baharat, a tablespoon of sumac, salt and a little olive oil, and roast at 200°C (400°F) until cooked."
+      },
+      "timer": 2700,
+      "uses": [
+        0,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "text": {
+        "he": "בינתיים מבשלים את הבצלים בשאר שמן הזית על אש בינונית־נמוכה עד שהם רכים מאוד, בלי להשחים.",
+        "en": "Meanwhile, cook the onions in the rest of the olive oil over medium-low heat until very soft but not browned."
+      },
+      "timer": 1500,
+      "uses": [
+        1,
+        2
+      ]
+    },
+    {
+      "text": {
+        "he": "מערבבים לבצלים את שאר הסומק.",
+        "en": "Stir the remaining sumac into the onions."
+      },
+      "uses": [
+        1,
+        3
+      ]
+    },
+    {
+      "text": {
+        "he": "מורחים את הבצל על הלחם, מניחים מעל את העוף ומחממים בתנור חמש דקות.",
+        "en": "Spread the onions over the bread, top with the chicken and warm in the oven for five minutes."
+      },
+      "timer": 300,
+      "uses": [
+        0,
+        1,
+        6
+      ]
+    },
+    {
+      "text": {
+        "he": "מפזרים צנוברים ומגישים.",
+        "en": "Scatter with pine nuts and serve."
+      },
+      "uses": [
+        7
+      ]
+    }
+  ],
+  "score": 0,
+  "createdAt": "2026-12-03T00:00:00.000Z",
+  "updatedAt": "2026-12-03T00:00:00.000Z",
+  "author": "seed"
+}

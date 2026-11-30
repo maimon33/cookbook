@@ -1,0 +1,132 @@
+{
+  "id": "guacamole",
+  "lang": "he",
+  "title": {
+    "he": "גוואקמולי",
+    "en": "Guacamole"
+  },
+  "summary": {
+    "he": "אבוקדו מעוך עם ליים, בצל, כוסברה וצ׳ילי. חמש דקות וכולם מסביב לקערה.",
+    "en": "Smashed avocado with lime, onion, cilantro and chili. Five minutes and everyone’s around the bowl."
+  },
+  "cuisine": "mexican",
+  "course": "starter",
+  "main": [
+    "vegetables"
+  ],
+  "diet": [
+    "vegan",
+    "gluten-free",
+    "parve"
+  ],
+  "effort": 1,
+  "time": {
+    "prep": 10,
+    "cook": 0,
+    "total": 10
+  },
+  "servings": 4,
+  "tags": {
+    "he": [
+      "בלי בישול",
+      "מסיבה"
+    ],
+    "en": [
+      "no cook",
+      "party"
+    ]
+  },
+  "ingredients": [
+    {
+      "items": [
+        {
+          "q": 3,
+          "n": {
+            "he": "אבוקדו בשלים",
+            "en": "ripe avocados"
+          }
+        },
+        {
+          "q": 1,
+          "n": {
+            "he": "ליים, סחוט",
+            "en": "lime, juiced"
+          }
+        },
+        {
+          "q": 0.25,
+          "n": {
+            "he": "בצל לבן, קצוץ דק",
+            "en": "white onion, finely chopped"
+          }
+        },
+        {
+          "q": 1,
+          "n": {
+            "he": "צ׳ילי ירוק, קצוץ",
+            "en": "green chili, chopped"
+          }
+        },
+        {
+          "q": 0.25,
+          "u": "cup",
+          "n": {
+            "he": "כוסברה קצוצה",
+            "en": "chopped cilantro"
+          }
+        },
+        {
+          "q": 1,
+          "n": {
+            "he": "עגבנייה, בקוביות",
+            "en": "tomato, diced"
+          }
+        },
+        {
+          "q": 0,
+          "n": {
+            "he": "מלח",
+            "en": "salt"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "he": "מועכים את האבוקדו במזלג, משאירים קצת גושים.",
+        "en": "Mash the avocados with a fork, leaving some chunks."
+      },
+      "uses": [
+        0
+      ]
+    },
+    {
+      "text": {
+        "he": "מוסיפים ליים, בצל, צ׳ילי, כוסברה ועגבנייה ומערבבים.",
+        "en": "Fold in the lime, onion, chili, cilantro and tomato."
+      },
+      "uses": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "text": {
+        "he": "מתבלים במלח, טועמים ומתקנים. מגישים מיד עם טורטיה צ׳יפס.",
+        "en": "Season with salt, taste and adjust. Serve right away with tortilla chips."
+      },
+      "uses": [
+        6
+      ]
+    }
+  ],
+  "score": 4,
+  "createdAt": "2026-11-13T00:00:00.000Z",
+  "updatedAt": "2026-11-13T00:00:00.000Z",
+  "author": "seed"
+}

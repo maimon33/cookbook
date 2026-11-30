@@ -1,0 +1,188 @@
+{
+  "id": "fattoush",
+  "lang": "he",
+  "title": {
+    "he": "פטוש",
+    "en": "Fattoush"
+  },
+  "summary": {
+    "he": "סלט ירקות גס עם פיתה קלויה וסומק. הפיתה נשארת פריכה רק אם מערבבים רגע לפני ההגשה.",
+    "en": "A chunky salad with toasted pita and sumac. The pita stays crisp only if you toss it at the last moment."
+  },
+  "cuisine": "middle-eastern",
+  "course": "salad",
+  "main": [
+    "vegetables"
+  ],
+  "diet": [
+    "vegan",
+    "parve"
+  ],
+  "effort": 1,
+  "time": {
+    "prep": 15,
+    "cook": 10,
+    "total": 25
+  },
+  "servings": 4,
+  "tags": {
+    "he": [
+      "סומק",
+      "פיתה"
+    ],
+    "en": [
+      "sumac",
+      "pita"
+    ]
+  },
+  "ingredients": [
+    {
+      "items": [
+        {
+          "q": 2,
+          "n": {
+            "he": "פיתות",
+            "en": "pitas"
+          }
+        },
+        {
+          "q": 3,
+          "u": "tbsp",
+          "n": {
+            "he": "שמן זית לקלייה",
+            "en": "olive oil, for toasting"
+          }
+        },
+        {
+          "q": 3,
+          "n": {
+            "he": "עגבניות",
+            "en": "tomatoes"
+          }
+        },
+        {
+          "q": 2,
+          "n": {
+            "he": "מלפפונים",
+            "en": "cucumbers"
+          }
+        },
+        {
+          "q": 1,
+          "n": {
+            "he": "פלפל ירוק",
+            "en": "green pepper"
+          }
+        },
+        {
+          "q": 6,
+          "n": {
+            "he": "צנוניות",
+            "en": "radishes"
+          }
+        },
+        {
+          "q": 1,
+          "n": {
+            "he": "בצל סגול, פרוס",
+            "en": "red onion, sliced"
+          }
+        },
+        {
+          "q": 1,
+          "u": "bunch",
+          "n": {
+            "he": "פטרוזיליה",
+            "en": "parsley"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tbsp",
+          "n": {
+            "he": "סומק",
+            "en": "sumac"
+          }
+        },
+        {
+          "q": 1,
+          "n": {
+            "he": "לימון, סחוט",
+            "en": "lemon, juiced"
+          }
+        },
+        {
+          "q": 3,
+          "u": "tbsp",
+          "n": {
+            "he": "שמן זית",
+            "en": "olive oil"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tsp",
+          "n": {
+            "he": "מלח",
+            "en": "salt"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "he": "קורעים את הפיתות לחתיכות, מערבבים עם שמן זית וקולים בתנור ב־200 מעלות עד הזהבה.",
+        "en": "Tear the pitas into pieces, toss with olive oil and toast at 200°C (400°F) until golden."
+      },
+      "timer": 600,
+      "uses": [
+        0,
+        1,
+        10
+      ]
+    },
+    {
+      "text": {
+        "he": "חותכים גס את העגבניות, המלפפונים, הפלפל והצנוניות.",
+        "en": "Cut the tomatoes, cucumbers, pepper and radishes into large chunks."
+      },
+      "uses": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "text": {
+        "he": "מערבבים את הירקות עם הבצל, הפטרוזיליה, הסומק, הלימון, שמן הזית והמלח.",
+        "en": "Toss the vegetables with the onion, parsley, sumac, lemon, olive oil and salt."
+      },
+      "uses": [
+        1,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "text": {
+        "he": "מוסיפים את הפיתות רגע לפני ההגשה ומפזרים עוד סומק.",
+        "en": "Add the pita just before serving and finish with more sumac."
+      },
+      "uses": [
+        0,
+        8
+      ]
+    }
+  ],
+  "score": 0,
+  "createdAt": "2026-11-20T00:00:00.000Z",
+  "updatedAt": "2026-11-20T00:00:00.000Z",
+  "author": "seed"
+}

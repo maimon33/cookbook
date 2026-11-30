@@ -1,0 +1,160 @@
+{
+  "id": "ratatouille",
+  "lang": "he",
+  "title": {
+    "he": "רטטוי",
+    "en": "Ratatouille"
+  },
+  "summary": {
+    "he": "תבשיל ירקות פרובנסלי איטי: חציל, קישוא, פלפלים ועגבניות. טעים עוד יותר למחרת.",
+    "en": "A slow Provençal vegetable stew of eggplant, zucchini, peppers and tomatoes. Even better the next day."
+  },
+  "cuisine": "french",
+  "course": "side",
+  "main": [
+    "eggplant",
+    "vegetables",
+    "tomato"
+  ],
+  "diet": [
+    "vegan",
+    "gluten-free",
+    "parve"
+  ],
+  "effort": 2,
+  "time": {
+    "prep": 25,
+    "cook": 60,
+    "total": 85
+  },
+  "servings": 6,
+  "tags": {
+    "he": [
+      "קיץ",
+      "מכינים מראש"
+    ],
+    "en": [
+      "summer",
+      "make ahead"
+    ]
+  },
+  "ingredients": [
+    {
+      "items": [
+        {
+          "q": 1,
+          "n": {
+            "he": "חציל, בקוביות",
+            "en": "eggplant, cubed"
+          }
+        },
+        {
+          "q": 2,
+          "n": {
+            "he": "קישואים, בקוביות",
+            "en": "zucchini, cubed"
+          }
+        },
+        {
+          "q": 2,
+          "n": {
+            "he": "פלפלים אדומים, בקוביות",
+            "en": "red peppers, cubed"
+          }
+        },
+        {
+          "q": 1,
+          "n": {
+            "he": "בצל, קצוץ",
+            "en": "onion, chopped"
+          }
+        },
+        {
+          "q": 4,
+          "u": "clove",
+          "n": {
+            "he": "שום",
+            "en": "garlic"
+          }
+        },
+        {
+          "q": 5,
+          "n": {
+            "he": "עגבניות, קצוצות",
+            "en": "tomatoes, chopped"
+          }
+        },
+        {
+          "q": 0.33,
+          "u": "cup",
+          "n": {
+            "he": "שמן זית",
+            "en": "olive oil"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tsp",
+          "n": {
+            "he": "טימין",
+            "en": "thyme"
+          }
+        },
+        {
+          "q": 0,
+          "n": {
+            "he": "מלח ופלפל",
+            "en": "salt and pepper"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "he": "צולים בנפרד במחבת עם שמן זית את החציל, הקישואים והפלפלים עד שהם משחימים קלות.",
+        "en": "Brown the eggplant, zucchini and peppers separately in olive oil."
+      },
+      "timer": 900,
+      "uses": [
+        0,
+        1,
+        2,
+        6
+      ]
+    },
+    {
+      "text": {
+        "he": "בסיר גדול מטגנים בצל ושום עד ריכוך, ומוסיפים עגבניות וטימין.",
+        "en": "In a large pot, soften the onion and garlic, then add the tomatoes and thyme."
+      },
+      "timer": 480,
+      "uses": [
+        3,
+        4,
+        5,
+        7
+      ]
+    },
+    {
+      "text": {
+        "he": "מחזירים את כל הירקות לסיר, מתבלים ומבשלים מכוסה על אש נמוכה.",
+        "en": "Return all the vegetables to the pot, season and cook covered on low heat."
+      },
+      "timer": 2700,
+      "uses": []
+    },
+    {
+      "text": {
+        "he": "מגישים חם או בטמפרטורת החדר עם לחם טוב.",
+        "en": "Serve warm or at room temperature with good bread."
+      },
+      "uses": []
+    }
+  ],
+  "score": 3.5,
+  "createdAt": "2026-11-14T00:00:00.000Z",
+  "updatedAt": "2026-11-14T00:00:00.000Z",
+  "author": "seed"
+}

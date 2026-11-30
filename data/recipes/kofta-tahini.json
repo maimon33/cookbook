@@ -1,0 +1,198 @@
+{
+  "id": "kofta-tahini",
+  "lang": "he",
+  "title": {
+    "he": "קציצות קבב בטחינה",
+    "en": "Kofta baked in tahini"
+  },
+  "summary": {
+    "he": "קציצות בשר עם עשבים, נאפות בתבנית מתחת לשכבת טחינה עד שהשוליים מזהיבים.",
+    "en": "Herby beef kofta baked under a blanket of tahini until the edges turn golden."
+  },
+  "cuisine": "middle-eastern",
+  "course": "main",
+  "main": [
+    "beef"
+  ],
+  "diet": [
+    "meat",
+    "gluten-free"
+  ],
+  "effort": 2,
+  "time": {
+    "prep": 25,
+    "cook": 35,
+    "total": 60
+  },
+  "servings": 4,
+  "tags": {
+    "he": [
+      "תבנית אחת",
+      "אירוח"
+    ],
+    "en": [
+      "one tray",
+      "entertaining"
+    ]
+  },
+  "ingredients": [
+    {
+      "items": [
+        {
+          "q": 700,
+          "u": "g",
+          "n": {
+            "he": "בשר בקר טחון",
+            "en": "ground beef"
+          }
+        },
+        {
+          "q": 1,
+          "n": {
+            "he": "בצל, מגורר",
+            "en": "onion, grated"
+          }
+        },
+        {
+          "q": 1,
+          "u": "bunch",
+          "n": {
+            "he": "פטרוזיליה, קצוצה",
+            "en": "parsley, chopped"
+          }
+        },
+        {
+          "q": 2,
+          "u": "clove",
+          "n": {
+            "he": "שום, כתוש",
+            "en": "garlic, crushed"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tsp",
+          "n": {
+            "he": "בהרט",
+            "en": "baharat"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tsp",
+          "n": {
+            "he": "מלח",
+            "en": "salt"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "he": "לטחינה",
+        "en": "For the tahini"
+      },
+      "items": [
+        {
+          "q": 0.75,
+          "u": "cup",
+          "n": {
+            "he": "טחינה גולמית",
+            "en": "raw tahini"
+          }
+        },
+        {
+          "q": 0.75,
+          "u": "cup",
+          "n": {
+            "he": "מים",
+            "en": "water"
+          }
+        },
+        {
+          "q": 1,
+          "n": {
+            "he": "לימון, סחוט",
+            "en": "lemon, juiced"
+          }
+        },
+        {
+          "q": 0.5,
+          "u": "tsp",
+          "n": {
+            "he": "מלח",
+            "en": "salt"
+          }
+        },
+        {
+          "q": 2,
+          "u": "tbsp",
+          "n": {
+            "he": "צנוברים, קלויים",
+            "en": "pine nuts, toasted"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "he": "מחממים תנור ל־200 מעלות.",
+        "en": "Heat the oven to 200°C (400°F)."
+      },
+      "uses": []
+    },
+    {
+      "text": {
+        "he": "מערבבים את הבשר עם הבצל, הפטרוזיליה, השום, הבהרט והמלח, ומעצבים קציצות מוארכות.",
+        "en": "Mix the beef with the onion, parsley, garlic, baharat and salt and shape into oblong kofta."
+      },
+      "uses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        9
+      ]
+    },
+    {
+      "text": {
+        "he": "מסדרים את הקציצות בתבנית ואופים רבע שעה.",
+        "en": "Arrange the kofta in a baking dish and bake for 15 minutes."
+      },
+      "timer": 900,
+      "uses": []
+    },
+    {
+      "text": {
+        "he": "מערבבים טחינה, מים, לימון ומלח לרוטב נוזלי, ויוצקים על הקציצות.",
+        "en": "Whisk the tahini, water, lemon and salt into a pourable sauce and pour it over the kofta."
+      },
+      "uses": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "text": {
+        "he": "אופים עוד רבע שעה עד שהטחינה מזהיבה בשוליים, ומפזרים צנוברים.",
+        "en": "Bake another 15 minutes until the tahini is golden at the edges, then scatter the pine nuts."
+      },
+      "timer": 900,
+      "uses": [
+        6,
+        10
+      ]
+    }
+  ],
+  "score": 0,
+  "createdAt": "2026-12-02T00:00:00.000Z",
+  "updatedAt": "2026-12-02T00:00:00.000Z",
+  "author": "seed"
+}

@@ -1,0 +1,171 @@
+{
+  "id": "majadra",
+  "lang": "he",
+  "title": {
+    "he": "מג׳דרה",
+    "en": "Mujadara"
+  },
+  "summary": {
+    "he": "אורז ועדשים חומות עם המון בצל מקורמל. זול, נחמד ומשביע, ובדרך כלל נגמר מהר.",
+    "en": "Rice and brown lentils under a heap of caramelized onions. Cheap, comforting, and gone fast."
+  },
+  "cuisine": "middle-eastern",
+  "course": "main",
+  "main": [
+    "lentils",
+    "rice"
+  ],
+  "diet": [
+    "vegan",
+    "gluten-free",
+    "parve"
+  ],
+  "effort": 1,
+  "time": {
+    "prep": 10,
+    "cook": 45,
+    "total": 55
+  },
+  "servings": 4,
+  "tags": {
+    "he": [
+      "סיר אחד",
+      "תקציבי"
+    ],
+    "en": [
+      "one pot",
+      "budget"
+    ]
+  },
+  "ingredients": [
+    {
+      "items": [
+        {
+          "q": 1,
+          "u": "cup",
+          "n": {
+            "he": "עדשים חומות",
+            "en": "brown lentils"
+          }
+        },
+        {
+          "q": 1,
+          "u": "cup",
+          "n": {
+            "he": "אורז בסמטי",
+            "en": "basmati rice"
+          }
+        },
+        {
+          "q": 3,
+          "n": {
+            "he": "בצלים גדולים, פרוסים דק",
+            "en": "large onions, thinly sliced"
+          }
+        },
+        {
+          "q": 0.33,
+          "u": "cup",
+          "n": {
+            "he": "שמן זית",
+            "en": "olive oil"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tsp",
+          "n": {
+            "he": "כמון",
+            "en": "cumin"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tsp",
+          "n": {
+            "he": "בהרט",
+            "en": "baharat"
+          }
+        },
+        {
+          "q": 1.5,
+          "u": "tsp",
+          "n": {
+            "he": "מלח",
+            "en": "salt"
+          }
+        },
+        {
+          "q": 2.5,
+          "u": "cup",
+          "n": {
+            "he": "מים רותחים",
+            "en": "boiling water"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "he": "מבשלים את העדשים במים עד שהן כמעט רכות, ומסננים.",
+        "en": "Simmer the lentils in water until almost tender, then drain."
+      },
+      "timer": 900,
+      "uses": [
+        0,
+        7
+      ]
+    },
+    {
+      "text": {
+        "he": "בינתיים מטגנים את הבצל בשמן זית על אש בינונית עד שהוא חום עמוק ומתקתק. מוציאים חצי להגשה.",
+        "en": "Meanwhile, fry the onions in olive oil over medium heat until deep brown and sweet. Set half aside for serving."
+      },
+      "timer": 1500,
+      "uses": [
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "text": {
+        "he": "מוסיפים לסיר את האורז והתבלינים ומערבבים דקה עם הבצל.",
+        "en": "Add the rice and spices to the pot and stir with the onions for a minute."
+      },
+      "timer": 60,
+      "uses": [
+        1,
+        2
+      ]
+    },
+    {
+      "text": {
+        "he": "מוסיפים עדשים, מים רותחים ומלח, מכסים ומבשלים על אש נמוכה עד שהנוזלים נספגים.",
+        "en": "Add the lentils, boiling water and salt, cover and cook on low until the liquid is absorbed."
+      },
+      "timer": 1080,
+      "uses": [
+        0,
+        6,
+        7
+      ]
+    },
+    {
+      "text": {
+        "he": "מניחים לנוח עשר דקות מכוסה, מפרידים במזלג ומגישים עם הבצל השמור ויוגורט.",
+        "en": "Rest covered for 10 minutes, fluff with a fork and serve with the reserved onions and yogurt."
+      },
+      "timer": 600,
+      "uses": [
+        2
+      ]
+    }
+  ],
+  "score": 4.5,
+  "createdAt": "2026-11-05T00:00:00.000Z",
+  "updatedAt": "2026-11-05T00:00:00.000Z",
+  "author": "seed"
+}

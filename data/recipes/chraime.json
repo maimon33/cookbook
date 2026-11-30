@@ -1,0 +1,190 @@
+{
+  "id": "chraime",
+  "lang": "he",
+  "title": {
+    "he": "חריימה",
+    "en": "Chraime (spicy Moroccan fish)"
+  },
+  "summary": {
+    "he": "פילה דג ברוטב אדום, חריף ושומי. מנה של ערב חג שמתאימה גם ליום שלישי.",
+    "en": "Fish fillets in a fiery, garlicky red sauce — holiday-eve food that works on a Tuesday too."
+  },
+  "cuisine": "moroccan",
+  "course": "main",
+  "main": [
+    "fish",
+    "tomato"
+  ],
+  "diet": [
+    "gluten-free",
+    "parve"
+  ],
+  "effort": 2,
+  "time": {
+    "prep": 15,
+    "cook": 30,
+    "total": 45
+  },
+  "servings": 4,
+  "tags": {
+    "he": [
+      "חג",
+      "חריף"
+    ],
+    "en": [
+      "holiday",
+      "spicy"
+    ]
+  },
+  "ingredients": [
+    {
+      "items": [
+        {
+          "q": 4,
+          "n": {
+            "he": "פילה דג לבן (מוסר או לוקוס)",
+            "en": "white fish fillets (sea bass or grouper)"
+          }
+        },
+        {
+          "q": 0.33,
+          "u": "cup",
+          "n": {
+            "he": "שמן",
+            "en": "oil"
+          }
+        },
+        {
+          "q": 8,
+          "u": "clove",
+          "n": {
+            "he": "שום, פרוס",
+            "en": "garlic, sliced"
+          }
+        },
+        {
+          "q": 1,
+          "n": {
+            "he": "פלפל אדום, פרוס",
+            "en": "red bell pepper, sliced"
+          }
+        },
+        {
+          "q": 2,
+          "u": "tbsp",
+          "n": {
+            "he": "פפריקה מתוקה",
+            "en": "sweet paprika"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tsp",
+          "n": {
+            "he": "פפריקה חריפה",
+            "en": "hot paprika"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tsp",
+          "n": {
+            "he": "כמון",
+            "en": "cumin"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tbsp",
+          "n": {
+            "he": "רסק עגבניות",
+            "en": "tomato paste"
+          }
+        },
+        {
+          "q": 1,
+          "u": "cup",
+          "n": {
+            "he": "מים",
+            "en": "water"
+          }
+        },
+        {
+          "q": 1,
+          "n": {
+            "he": "לימון",
+            "en": "lemon"
+          }
+        },
+        {
+          "q": 1,
+          "u": "bunch",
+          "n": {
+            "he": "כוסברה",
+            "en": "cilantro"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "he": "מחממים שמן בסיר רחב ומטגנים קלות את השום והפלפל.",
+        "en": "Warm the oil in a wide pot and gently fry the garlic and pepper."
+      },
+      "timer": 180,
+      "uses": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "text": {
+        "he": "מוסיפים את הפפריקות, הכמון ורסק העגבניות ומערבבים חצי דקה, בלי לשרוף.",
+        "en": "Add the paprikas, cumin and tomato paste and stir for 30 seconds without burning."
+      },
+      "timer": 30,
+      "uses": [
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "text": {
+        "he": "מוסיפים מים, חצי מהכוסברה ומיץ לימון ומבשלים עד שהרוטב מסמיך מעט.",
+        "en": "Add the water, half the cilantro and the lemon juice and simmer until slightly thickened."
+      },
+      "timer": 600,
+      "uses": [
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "text": {
+        "he": "מניחים את הדג ברוטב, מכסים ומבשלים עד שהוא מתפרק בקלות.",
+        "en": "Nestle in the fish, cover and cook until it flakes easily."
+      },
+      "timer": 720,
+      "uses": []
+    },
+    {
+      "text": {
+        "he": "מפזרים את שאר הכוסברה ומגישים עם חלה לניגוב.",
+        "en": "Finish with the remaining cilantro and serve with challah for dipping."
+      },
+      "uses": [
+        10
+      ]
+    }
+  ],
+  "score": 4,
+  "createdAt": "2026-11-07T00:00:00.000Z",
+  "updatedAt": "2026-11-07T00:00:00.000Z",
+  "author": "seed"
+}

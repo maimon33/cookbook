@@ -1,0 +1,185 @@
+{
+  "id": "lentil-soup",
+  "lang": "he",
+  "title": {
+    "he": "מרק עדשים כתומות",
+    "en": "Red lentil soup (shorbat adas)"
+  },
+  "summary": {
+    "he": "מרק עדשים חלק ומחמם עם כמון ולימון. מוכן בחצי שעה ממה שיש במזווה.",
+    "en": "A smooth, warming lentil soup with cumin and lemon, ready in half an hour from pantry staples."
+  },
+  "cuisine": "middle-eastern",
+  "course": "soup",
+  "main": [
+    "lentils"
+  ],
+  "diet": [
+    "vegan",
+    "gluten-free",
+    "parve"
+  ],
+  "effort": 1,
+  "time": {
+    "prep": 10,
+    "cook": 30,
+    "total": 40
+  },
+  "servings": 6,
+  "tags": {
+    "he": [
+      "חורף",
+      "מזווה",
+      "סיר אחד"
+    ],
+    "en": [
+      "winter",
+      "pantry",
+      "one pot"
+    ]
+  },
+  "ingredients": [
+    {
+      "items": [
+        {
+          "q": 1.5,
+          "u": "cup",
+          "n": {
+            "he": "עדשים כתומות, שטופות",
+            "en": "red lentils, rinsed"
+          }
+        },
+        {
+          "q": 1,
+          "n": {
+            "he": "בצל, קצוץ",
+            "en": "onion, chopped"
+          }
+        },
+        {
+          "q": 2,
+          "n": {
+            "he": "גזרים, קצוצים",
+            "en": "carrots, chopped"
+          }
+        },
+        {
+          "q": 3,
+          "u": "clove",
+          "n": {
+            "he": "שום",
+            "en": "garlic"
+          }
+        },
+        {
+          "q": 2,
+          "u": "tbsp",
+          "n": {
+            "he": "שמן זית",
+            "en": "olive oil"
+          }
+        },
+        {
+          "q": 2,
+          "u": "tsp",
+          "n": {
+            "he": "כמון טחון",
+            "en": "ground cumin"
+          }
+        },
+        {
+          "q": 0.5,
+          "u": "tsp",
+          "n": {
+            "he": "כורכום",
+            "en": "turmeric"
+          }
+        },
+        {
+          "q": 1.5,
+          "u": "l",
+          "n": {
+            "he": "מים",
+            "en": "water"
+          }
+        },
+        {
+          "q": 1.5,
+          "u": "tsp",
+          "n": {
+            "he": "מלח",
+            "en": "salt"
+          }
+        },
+        {
+          "q": 1,
+          "n": {
+            "he": "לימון, לפלחים",
+            "en": "lemon, in wedges"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "he": "מאדים את הבצל והגזרים בשמן זית עד שהם מתרככים.",
+        "en": "Soften the onion and carrots in the olive oil."
+      },
+      "timer": 480,
+      "uses": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "text": {
+        "he": "מוסיפים שום, כמון וכורכום ומערבבים דקה.",
+        "en": "Add the garlic, cumin and turmeric and stir for a minute."
+      },
+      "timer": 60,
+      "uses": [
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "text": {
+        "he": "מוסיפים עדשים, מים ומלח, מביאים לרתיחה ומבשלים עד שהעדשים מתפרקות.",
+        "en": "Add the lentils, water and salt, bring to a boil and simmer until the lentils fall apart."
+      },
+      "timer": 1200,
+      "uses": [
+        0,
+        7,
+        8
+      ]
+    },
+    {
+      "text": {
+        "he": "טוחנים בבלנדר מוט למרק חלק, ומדללים במים אם הוא סמיך מדי.",
+        "en": "Blend with a stick blender until smooth, thinning with water if it is too thick."
+      },
+      "uses": [
+        7
+      ]
+    },
+    {
+      "text": {
+        "he": "מגישים עם פלחי לימון לסחיטה ושמן זית מעל.",
+        "en": "Serve with lemon wedges to squeeze and a drizzle of olive oil."
+      },
+      "uses": [
+        4,
+        9
+      ]
+    }
+  ],
+  "score": 0,
+  "createdAt": "2026-11-28T00:00:00.000Z",
+  "updatedAt": "2026-11-28T00:00:00.000Z",
+  "author": "seed"
+}

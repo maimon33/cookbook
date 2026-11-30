@@ -1,0 +1,154 @@
+{
+  "id": "sabich",
+  "lang": "he",
+  "title": {
+    "he": "סביח",
+    "en": "Sabich"
+  },
+  "summary": {
+    "he": "פיתה עם חציל מטוגן, ביצה קשה, טחינה, סלט ועמבה. אוכל רחוב שהגיע מארוחת שבת בבוקר של יהודי עיראק.",
+    "en": "Pita stuffed with fried eggplant, hard-boiled egg, tahini, salad and amba — street food born from the Iraqi-Jewish Shabbat breakfast."
+  },
+  "cuisine": "israeli",
+  "course": "main",
+  "main": [
+    "eggplant",
+    "eggs"
+  ],
+  "diet": [
+    "vegetarian",
+    "parve"
+  ],
+  "effort": 2,
+  "time": {
+    "prep": 20,
+    "cook": 30,
+    "total": 50
+  },
+  "servings": 4,
+  "tags": {
+    "he": [
+      "אוכל רחוב",
+      "פיתה"
+    ],
+    "en": [
+      "street food",
+      "pita"
+    ]
+  },
+  "ingredients": [
+    {
+      "items": [
+        {
+          "q": 2,
+          "n": {
+            "he": "חצילים, פרוסים לעיגולים בעובי 1 ס\"מ",
+            "en": "eggplants, sliced into 1cm rounds"
+          }
+        },
+        {
+          "q": 0,
+          "n": {
+            "he": "שמן לטיגון",
+            "en": "oil for frying"
+          }
+        },
+        {
+          "q": 4,
+          "n": {
+            "he": "ביצים, מבושלות קשה",
+            "en": "eggs, hard-boiled"
+          }
+        },
+        {
+          "q": 4,
+          "n": {
+            "he": "פיתות",
+            "en": "pitas"
+          }
+        },
+        {
+          "q": 0.5,
+          "u": "cup",
+          "n": {
+            "he": "טחינה מוכנה",
+            "en": "prepared tahini sauce"
+          }
+        },
+        {
+          "q": 3,
+          "u": "tbsp",
+          "n": {
+            "he": "עמבה",
+            "en": "amba (mango pickle sauce)"
+          }
+        },
+        {
+          "q": 1,
+          "u": "cup",
+          "n": {
+            "he": "סלט ישראלי קצוץ",
+            "en": "chopped Israeli salad"
+          }
+        },
+        {
+          "q": 0,
+          "n": {
+            "he": "מלח",
+            "en": "salt"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "he": "ממליחים את פרוסות החציל ומניחים לרבע שעה, ואז מייבשים היטב.",
+        "en": "Salt the eggplant slices, leave for 15 minutes, then pat very dry."
+      },
+      "timer": 900,
+      "uses": [
+        0
+      ]
+    },
+    {
+      "text": {
+        "he": "מטגנים את החצילים בשמן חם עד שהם שחומים ורכים מבפנים, ומניחים על נייר סופג.",
+        "en": "Fry the eggplant in hot oil until browned outside and creamy inside; drain on paper towels."
+      },
+      "timer": 600,
+      "uses": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": {
+        "he": "פורסים את הביצים הקשות.",
+        "en": "Slice the hard-boiled eggs."
+      },
+      "uses": [
+        2
+      ]
+    },
+    {
+      "text": {
+        "he": "פותחים כל פיתה, מורחים טחינה ובונים שכבות: חציל, ביצה, סלט, ועוד טחינה ועמבה למעלה.",
+        "en": "Open each pita, spread tahini and layer eggplant, egg and salad, finishing with more tahini and amba."
+      },
+      "uses": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  ],
+  "score": 5,
+  "createdAt": "2026-11-04T00:00:00.000Z",
+  "updatedAt": "2026-11-04T00:00:00.000Z",
+  "author": "seed"
+}

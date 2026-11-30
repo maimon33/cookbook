@@ -1,0 +1,131 @@
+{
+  "id": "rice-vermicelli",
+  "lang": "he",
+  "title": {
+    "he": "אורז עם אטריות",
+    "en": "Rice with vermicelli"
+  },
+  "summary": {
+    "he": "אורז לבן עם אטריות דקות שקלו עד שהשחימו. ככה מכינים אורז בהרבה בתים בישראל.",
+    "en": "White rice with thin noodles toasted until brown, the way many Israeli homes make rice."
+  },
+  "cuisine": "middle-eastern",
+  "course": "side",
+  "main": [
+    "rice"
+  ],
+  "diet": [
+    "vegan",
+    "parve"
+  ],
+  "effort": 1,
+  "time": {
+    "prep": 5,
+    "cook": 25,
+    "total": 30
+  },
+  "servings": 6,
+  "tags": {
+    "he": [
+      "תוספת",
+      "בסיס"
+    ],
+    "en": [
+      "side",
+      "basics"
+    ]
+  },
+  "ingredients": [
+    {
+      "items": [
+        {
+          "q": 2,
+          "u": "cup",
+          "n": {
+            "he": "אורז בסמטי, שטוף",
+            "en": "basmati rice, rinsed"
+          }
+        },
+        {
+          "q": 0.5,
+          "u": "cup",
+          "n": {
+            "he": "אטריות דקות שבורות",
+            "en": "broken thin vermicelli"
+          }
+        },
+        {
+          "q": 3,
+          "u": "tbsp",
+          "n": {
+            "he": "שמן",
+            "en": "vegetable oil"
+          }
+        },
+        {
+          "q": 3,
+          "u": "cup",
+          "n": {
+            "he": "מים רותחים",
+            "en": "boiling water"
+          }
+        },
+        {
+          "q": 1.5,
+          "u": "tsp",
+          "n": {
+            "he": "מלח",
+            "en": "salt"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "he": "קולים את האטריות בשמן תוך ערבוב עד שהן חומות זהובות.",
+        "en": "Toast the vermicelli in the oil, stirring, until golden brown."
+      },
+      "timer": 180,
+      "uses": [
+        1,
+        2
+      ]
+    },
+    {
+      "text": {
+        "he": "מוסיפים את האורז ומערבבים דקה שיתעטף בשמן.",
+        "en": "Add the rice and stir for a minute to coat it in the oil."
+      },
+      "timer": 60,
+      "uses": [
+        0,
+        2
+      ]
+    },
+    {
+      "text": {
+        "he": "מוסיפים מים רותחים ומלח, מביאים לרתיחה, מכסים ומבשלים על האש הכי נמוכה.",
+        "en": "Add the boiling water and salt, bring to a boil, cover and cook on the lowest heat."
+      },
+      "timer": 1080,
+      "uses": [
+        3,
+        4
+      ]
+    },
+    {
+      "text": {
+        "he": "מכבים ומשאירים מכוסה עשר דקות לפני שמפרידים במזלג.",
+        "en": "Turn off the heat and leave covered for 10 minutes before fluffing with a fork."
+      },
+      "timer": 600,
+      "uses": []
+    }
+  ],
+  "score": 0,
+  "createdAt": "2026-12-01T00:00:00.000Z",
+  "updatedAt": "2026-12-01T00:00:00.000Z",
+  "author": "seed"
+}

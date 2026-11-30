@@ -1,0 +1,144 @@
+{
+  "id": "cheese-bourekas",
+  "lang": "he",
+  "title": {
+    "he": "בורקס גבינה",
+    "en": "Cheese bourekas"
+  },
+  "summary": {
+    "he": "משולשי בצק עלים ממולאים בגבינה בולגרית וביצה, עם שומשום. מבצק קנוי, בלי סיפורים.",
+    "en": "Puff pastry triangles filled with salty white cheese and egg, topped with sesame. Store-bought pastry, no fuss."
+  },
+  "cuisine": "israeli",
+  "course": "starter",
+  "main": [
+    "cheese",
+    "flour"
+  ],
+  "diet": [
+    "vegetarian",
+    "dairy"
+  ],
+  "effort": 1,
+  "time": {
+    "prep": 20,
+    "cook": 25,
+    "total": 45
+  },
+  "servings": 6,
+  "tags": {
+    "he": [
+      "שבת בבוקר",
+      "מאפים"
+    ],
+    "en": [
+      "weekend brunch",
+      "pastries"
+    ]
+  },
+  "ingredients": [
+    {
+      "items": [
+        {
+          "q": 500,
+          "u": "g",
+          "n": {
+            "he": "בצק עלים, מופשר",
+            "en": "puff pastry, thawed"
+          }
+        },
+        {
+          "q": 250,
+          "u": "g",
+          "n": {
+            "he": "גבינה בולגרית, מפוררת",
+            "en": "Bulgarian or feta cheese, crumbled"
+          }
+        },
+        {
+          "q": 250,
+          "u": "g",
+          "n": {
+            "he": "גבינה לבנה",
+            "en": "cream cheese"
+          }
+        },
+        {
+          "q": 1,
+          "n": {
+            "he": "ביצה למילוי",
+            "en": "egg, for the filling"
+          }
+        },
+        {
+          "q": 1,
+          "n": {
+            "he": "ביצה להברשה",
+            "en": "egg, for brushing"
+          }
+        },
+        {
+          "q": 2,
+          "u": "tbsp",
+          "n": {
+            "he": "שומשום",
+            "en": "sesame seeds"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "he": "מחממים תנור ל־200 מעלות ומרפדים תבנית בנייר אפייה.",
+        "en": "Heat the oven to 200°C (400°F) and line a tray with baking paper."
+      },
+      "uses": []
+    },
+    {
+      "text": {
+        "he": "מערבבים את הגבינה הבולגרית, הגבינה הלבנה והביצה למילוי.",
+        "en": "Mix the crumbled cheese, cream cheese and egg into a filling."
+      },
+      "uses": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "text": {
+        "he": "מרדדים את הבצק וחותכים לריבועים של עשרה סנטימטרים.",
+        "en": "Roll out the pastry and cut into 10 cm (4 in) squares."
+      },
+      "uses": [
+        0
+      ]
+    },
+    {
+      "text": {
+        "he": "מניחים כף מילוי על כל ריבוע, מקפלים למשולש ולוחצים את השוליים במזלג.",
+        "en": "Put a spoonful of filling on each square, fold into a triangle and press the edges with a fork."
+      },
+      "uses": []
+    },
+    {
+      "text": {
+        "he": "מברישים בביצה, מפזרים שומשום ואופים עד שהבורקס תפוחים וזהובים.",
+        "en": "Brush with egg, sprinkle with sesame and bake until puffed and golden."
+      },
+      "timer": 1500,
+      "uses": [
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "score": 0,
+  "createdAt": "2026-12-06T00:00:00.000Z",
+  "updatedAt": "2026-12-06T00:00:00.000Z",
+  "author": "seed"
+}

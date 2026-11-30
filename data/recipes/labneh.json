@@ -1,0 +1,119 @@
+{
+  "id": "labneh",
+  "lang": "he",
+  "title": {
+    "he": "לבנה ביתית",
+    "en": "Homemade labneh"
+  },
+  "summary": {
+    "he": "יוגורט מסונן לילה עד שהוא סמיך ומלוח. מגישים עם שמן זית, זעתר ופיתה חמה.",
+    "en": "Yogurt strained overnight until thick and tangy. Serve with olive oil, za'atar and warm pita."
+  },
+  "cuisine": "middle-eastern",
+  "course": "breakfast",
+  "main": [
+    "cheese"
+  ],
+  "diet": [
+    "vegetarian",
+    "gluten-free",
+    "dairy"
+  ],
+  "effort": 1,
+  "time": {
+    "prep": 10,
+    "cook": 0,
+    "total": 730
+  },
+  "servings": 6,
+  "tags": {
+    "he": [
+      "מכינים מראש",
+      "ארוחת בוקר"
+    ],
+    "en": [
+      "make ahead",
+      "breakfast"
+    ]
+  },
+  "ingredients": [
+    {
+      "items": [
+        {
+          "q": 1,
+          "u": "kg",
+          "n": {
+            "he": "יוגורט מלא",
+            "en": "full-fat yogurt"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tsp",
+          "n": {
+            "he": "מלח",
+            "en": "salt"
+          }
+        },
+        {
+          "q": 3,
+          "u": "tbsp",
+          "n": {
+            "he": "שמן זית",
+            "en": "olive oil"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tbsp",
+          "n": {
+            "he": "זעתר",
+            "en": "za'atar"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "he": "מערבבים את היוגורט עם המלח.",
+        "en": "Stir the salt into the yogurt."
+      },
+      "uses": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": {
+        "he": "מעבירים לבד חיתולים או למגבת נקייה מעל מסננת, וקושרים.",
+        "en": "Spoon into a cheesecloth or clean tea towel set over a sieve and tie it up."
+      },
+      "uses": []
+    },
+    {
+      "text": {
+        "he": "מניחים את המסננת מעל קערה במקרר ומסננים 12 עד 24 שעות, לפי הסמיכות הרצויה.",
+        "en": "Set the sieve over a bowl in the fridge and drain for 12 to 24 hours, depending on how thick you want it."
+      },
+      "timer": 43200,
+      "uses": []
+    },
+    {
+      "text": {
+        "he": "מעבירים לצלחת, יוצרים גומה, ממלאים בשמן זית ומפזרים זעתר.",
+        "en": "Spread on a plate, make a well, fill with olive oil and sprinkle with za'atar."
+      },
+      "uses": [
+        0,
+        2,
+        3
+      ]
+    }
+  ],
+  "score": 0,
+  "createdAt": "2026-12-07T00:00:00.000Z",
+  "updatedAt": "2026-12-07T00:00:00.000Z",
+  "author": "seed"
+}

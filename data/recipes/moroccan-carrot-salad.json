@@ -1,0 +1,158 @@
+{
+  "id": "moroccan-carrot-salad",
+  "lang": "he",
+  "title": {
+    "he": "סלט גזר מרוקאי",
+    "en": "Moroccan carrot salad"
+  },
+  "summary": {
+    "he": "גזר מבושל בשום, כמון ולימון, שמשתפר אחרי לילה במקרר.",
+    "en": "Cooked carrots with garlic, cumin and lemon. Even better after a night in the fridge."
+  },
+  "cuisine": "moroccan",
+  "course": "salad",
+  "main": [
+    "vegetables"
+  ],
+  "diet": [
+    "vegan",
+    "gluten-free",
+    "parve"
+  ],
+  "effort": 1,
+  "time": {
+    "prep": 10,
+    "cook": 15,
+    "total": 25
+  },
+  "servings": 6,
+  "tags": {
+    "he": [
+      "שבת",
+      "סלטים",
+      "מכינים מראש"
+    ],
+    "en": [
+      "shabbat",
+      "salads",
+      "make ahead"
+    ]
+  },
+  "ingredients": [
+    {
+      "items": [
+        {
+          "q": 1,
+          "u": "kg",
+          "n": {
+            "he": "גזר, פרוס לעיגולים",
+            "en": "carrots, sliced into rounds"
+          }
+        },
+        {
+          "q": 4,
+          "u": "clove",
+          "n": {
+            "he": "שום, כתוש",
+            "en": "garlic, crushed"
+          }
+        },
+        {
+          "q": 3,
+          "u": "tbsp",
+          "n": {
+            "he": "שמן זית",
+            "en": "olive oil"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tsp",
+          "n": {
+            "he": "כמון טחון",
+            "en": "ground cumin"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tsp",
+          "n": {
+            "he": "פפריקה",
+            "en": "paprika"
+          }
+        },
+        {
+          "q": 1,
+          "n": {
+            "he": "לימון, סחוט",
+            "en": "lemon, juiced"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tsp",
+          "n": {
+            "he": "מלח",
+            "en": "salt"
+          }
+        },
+        {
+          "q": 0.5,
+          "u": "bunch",
+          "n": {
+            "he": "כוסברה",
+            "en": "cilantro"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "he": "מבשלים את הגזר במים רותחים עם מלח עד שהוא רך אבל לא מתפרק.",
+        "en": "Boil the carrots in salted water until tender but not falling apart."
+      },
+      "timer": 600,
+      "uses": [
+        0,
+        6
+      ]
+    },
+    {
+      "text": {
+        "he": "מסננים ומעבירים לקערה כשהגזר עדיין חם.",
+        "en": "Drain and transfer to a bowl while still warm."
+      },
+      "uses": []
+    },
+    {
+      "text": {
+        "he": "מוסיפים שום, שמן זית, כמון, פפריקה, לימון ומלח ומערבבים.",
+        "en": "Add the garlic, olive oil, cumin, paprika, lemon and salt and toss."
+      },
+      "uses": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "text": {
+        "he": "מקררים לפחות שעה ומפזרים כוסברה לפני ההגשה.",
+        "en": "Chill for at least an hour and scatter cilantro before serving."
+      },
+      "timer": 3600,
+      "uses": [
+        7
+      ]
+    }
+  ],
+  "score": 0,
+  "createdAt": "2026-11-24T00:00:00.000Z",
+  "updatedAt": "2026-11-24T00:00:00.000Z",
+  "author": "seed"
+}

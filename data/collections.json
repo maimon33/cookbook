@@ -1,0 +1,132 @@
+[
+  {
+    "id": "friday-night",
+    "title": {
+      "he": "ארוחת שישי",
+      "en": "Friday night dinner"
+    },
+    "description": {
+      "he": "כל מה שצריך לשולחן שבת: חלה, דג, תוספת וקינוח.",
+      "en": "Everything for the Shabbat table: challah, fish, a side and dessert."
+    },
+    "recipeIds": [
+      "challah",
+      "chraime",
+      "potato-kugel",
+      "one-bowl-chocolate-cake",
+      "gefilte-fish",
+      "sweet-and-sour-fish",
+      "chicken-soup",
+      "grandma-silvi-honey-cake"
+    ]
+  },
+  {
+    "id": "weeknight-30",
+    "title": {
+      "he": "ערב חול, חצי שעה",
+      "en": "Weeknight in 30"
+    },
+    "description": {
+      "he": "מהמקרר לצלחת בלי להתאמץ.",
+      "en": "Fridge to plate, no fuss."
+    },
+    "recipeIds": [
+      "shakshuka",
+      "pasta-pomodoro",
+      "miso-soup",
+      "red-lentil-dal",
+      "israeli-salad"
+    ]
+  },
+  {
+    "id": "plant-powered",
+    "title": {
+      "he": "מהצומח",
+      "en": "Plant powered"
+    },
+    "description": {
+      "he": "טבעוני לגמרי ומשביע באמת.",
+      "en": "Fully vegan and properly filling."
+    },
+    "recipeIds": [
+      "majadra",
+      "hummus",
+      "red-lentil-dal",
+      "ratatouille",
+      "guacamole"
+    ]
+  },
+  {
+    "id": "moms-recipes",
+    "title": {
+      "he": "המתכונים של אמא",
+      "en": "Mom's recipes"
+    },
+    "description": {
+      "he": "מתכונים משפחתיים מהאתר \"המתכונים של אמא\" (tweizer1983.github.io/moms-recipes), באדיבות בעלת האתר.",
+      "en": "Family recipes from the \"Mom's recipes\" site (tweizer1983.github.io/moms-recipes), courtesy of its owner."
+    },
+    "recipeIds": [
+      "pea-soup",
+      "quick-goulash-soup",
+      "chicken-soup",
+      "mom-lentil-soup",
+      "lazy-mushroom-soup",
+      "pumpkin-curry-soup",
+      "garlic-soup",
+      "cold-cherry-soup",
+      "hani-chocolate-chips-cake",
+      "fondants",
+      "iris-brownies",
+      "mixed-apple-cake",
+      "edna-passover-nut-cake",
+      "shokolit-chocolate-cake",
+      "edna-lemon-pie",
+      "ilana-yeast-dough",
+      "sugar-free-apple-cake",
+      "neta-nut-cake",
+      "silvi-apple-cake",
+      "tu-bishvat-cake",
+      "chocolate-chip-cake",
+      "cherry-cake",
+      "chocolate-secret",
+      "cherry-strudel",
+      "palatschinke",
+      "jerusalem-kugel",
+      "pecan-pie",
+      "no-bake-avocado-tart",
+      "kosher-shrimp-delicacy",
+      "noodle-casserole",
+      "grandma-silvi-sufganiyot",
+      "grandma-silvi-honey-cake",
+      "grandma-nelly-zserbo-cake",
+      "grandma-nelly-mixed-cake",
+      "savarina",
+      "grandma-nelly-rose-cookies",
+      "grandma-silvi-kelelach",
+      "grandma-nelly-lecso",
+      "moussaka",
+      "baked-zucchini-fritters",
+      "broccoli-quiche",
+      "zucchini-cauliflower-casserole",
+      "mustard-chicken-breast",
+      "fried-rice",
+      "ruti-beef-stroganoff",
+      "beef-wine-prune-stew",
+      "beef-mushroom-chestnut-stew",
+      "ten-spice-stew",
+      "barcelona-paella",
+      "chicken-sweet-potato-couscous",
+      "homemade-hamburger",
+      "rakott-krumpli",
+      "fish-filled-filo",
+      "gefilte-fish",
+      "salmon-patties",
+      "sweet-and-sour-fish",
+      "green-crust-fish",
+      "pepper-goat-cheese-pastry",
+      "cabbage-salad-dressing",
+      "cabbage-bok-choy-salad-dressing"
+    ]
+  }
+]

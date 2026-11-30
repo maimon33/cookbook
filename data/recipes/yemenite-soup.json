@@ -1,0 +1,157 @@
+{
+  "id": "yemenite-soup",
+  "lang": "he",
+  "title": {
+    "he": "מרק עוף תימני",
+    "en": "Yemenite chicken soup"
+  },
+  "summary": {
+    "he": "מרק עוף צלול עם חוויאג׳, תפוחי אדמה וכוסברה. מגישים עם סחוג וחילבה למי שאוהב.",
+    "en": "A clear chicken soup with hawaij, potatoes and cilantro. Serve with schug and hilbe if you like."
+  },
+  "cuisine": "yemenite",
+  "course": "soup",
+  "main": [
+    "chicken",
+    "potato"
+  ],
+  "diet": [
+    "meat",
+    "gluten-free"
+  ],
+  "effort": 2,
+  "time": {
+    "prep": 20,
+    "cook": 120,
+    "total": 140
+  },
+  "servings": 8,
+  "tags": {
+    "he": [
+      "שבת",
+      "חורף"
+    ],
+    "en": [
+      "shabbat",
+      "winter"
+    ]
+  },
+  "ingredients": [
+    {
+      "items": [
+        {
+          "q": 1.5,
+          "u": "kg",
+          "n": {
+            "he": "עוף בחלקים עם עצמות",
+            "en": "bone-in chicken pieces"
+          }
+        },
+        {
+          "q": 3,
+          "u": "l",
+          "n": {
+            "he": "מים",
+            "en": "water"
+          }
+        },
+        {
+          "q": 1,
+          "n": {
+            "he": "בצל שלם",
+            "en": "whole onion"
+          }
+        },
+        {
+          "q": 4,
+          "u": "clove",
+          "n": {
+            "he": "שום",
+            "en": "garlic"
+          }
+        },
+        {
+          "q": 6,
+          "n": {
+            "he": "תפוחי אדמה, חצויים",
+            "en": "potatoes, halved"
+          }
+        },
+        {
+          "q": 2,
+          "u": "tbsp",
+          "n": {
+            "he": "חוויאג׳ למרק",
+            "en": "hawaij for soup"
+          }
+        },
+        {
+          "q": 2,
+          "u": "tsp",
+          "n": {
+            "he": "מלח",
+            "en": "salt"
+          }
+        },
+        {
+          "q": 1,
+          "u": "bunch",
+          "n": {
+            "he": "כוסברה",
+            "en": "cilantro"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "he": "מכניסים לסיר גדול את העוף והמים, מביאים לרתיחה ומסירים את הקצף.",
+        "en": "Put the chicken and water in a large pot, bring to a boil and skim off the foam."
+      },
+      "timer": 900,
+      "uses": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": {
+        "he": "מוסיפים בצל, שום, חוויאג׳ ומלח ומבשלים על אש נמוכה שעה.",
+        "en": "Add the onion, garlic, hawaij and salt and simmer on low for an hour."
+      },
+      "timer": 3600,
+      "uses": [
+        2,
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "text": {
+        "he": "מוסיפים את תפוחי האדמה ומבשלים עד שהם רכים.",
+        "en": "Add the potatoes and cook until tender."
+      },
+      "timer": 2400,
+      "uses": [
+        4
+      ]
+    },
+    {
+      "text": {
+        "he": "מוסיפים את הכוסברה בעשר הדקות האחרונות. מגישים עם סחוג, חילבה ולחם.",
+        "en": "Add the cilantro for the last 10 minutes. Serve with schug, hilbe and bread."
+      },
+      "timer": 600,
+      "uses": [
+        7
+      ]
+    }
+  ],
+  "score": 0,
+  "createdAt": "2026-11-29T00:00:00.000Z",
+  "updatedAt": "2026-11-29T00:00:00.000Z",
+  "author": "seed"
+}

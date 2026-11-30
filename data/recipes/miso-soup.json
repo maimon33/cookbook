@@ -1,0 +1,129 @@
+{
+  "id": "miso-soup",
+  "lang": "he",
+  "title": {
+    "he": "מרק מיסו",
+    "en": "Miso soup"
+  },
+  "summary": {
+    "he": "ציר דאשי עם מיסו, טופו ובצל ירוק. קערה חמה בעשר דקות.",
+    "en": "Dashi with miso, tofu and scallions. A warm bowl in ten minutes."
+  },
+  "cuisine": "japanese",
+  "course": "soup",
+  "main": [
+    "tofu"
+  ],
+  "diet": [
+    "vegan",
+    "parve"
+  ],
+  "effort": 1,
+  "time": {
+    "prep": 5,
+    "cook": 10,
+    "total": 15
+  },
+  "servings": 2,
+  "tags": {
+    "he": [
+      "מהיר",
+      "קליל"
+    ],
+    "en": [
+      "quick",
+      "light"
+    ]
+  },
+  "ingredients": [
+    {
+      "items": [
+        {
+          "q": 3,
+          "u": "cup",
+          "n": {
+            "he": "ציר דאשי (או ציר קומבו לטבעונים)",
+            "en": "dashi (or kombu stock for vegan)"
+          }
+        },
+        {
+          "q": 3,
+          "u": "tbsp",
+          "n": {
+            "he": "מיסו לבן",
+            "en": "white miso"
+          }
+        },
+        {
+          "q": 150,
+          "u": "g",
+          "n": {
+            "he": "טופו משי, בקוביות",
+            "en": "silken tofu, cubed"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tbsp",
+          "n": {
+            "he": "וואקאמה מיובשת",
+            "en": "dried wakame"
+          }
+        },
+        {
+          "q": 2,
+          "n": {
+            "he": "בצלים ירוקים, פרוסים",
+            "en": "scallions, sliced"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "he": "מחממים את הציר עד ממש לפני רתיחה.",
+        "en": "Heat the stock until just below a simmer."
+      },
+      "timer": 300,
+      "uses": [
+        0
+      ]
+    },
+    {
+      "text": {
+        "he": "מוסיפים וואקאמה וטופו ומחממים דקה.",
+        "en": "Add the wakame and tofu and warm for a minute."
+      },
+      "timer": 60,
+      "uses": [
+        2,
+        3
+      ]
+    },
+    {
+      "text": {
+        "he": "ממיסים את המיסו במעט ציר בקערית ומחזירים לסיר. לא מרתיחים אחרי המיסו.",
+        "en": "Dissolve the miso in a ladle of stock and stir it back in. Don’t boil after adding miso."
+      },
+      "uses": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": {
+        "he": "מגישים עם בצל ירוק.",
+        "en": "Serve topped with scallions."
+      },
+      "uses": [
+        4
+      ]
+    }
+  ],
+  "score": 3.5,
+  "createdAt": "2026-11-12T00:00:00.000Z",
+  "updatedAt": "2026-11-12T00:00:00.000Z",
+  "author": "seed"
+}

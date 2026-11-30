@@ -1,0 +1,129 @@
+{
+  "id": "sahlab",
+  "lang": "he",
+  "title": {
+    "he": "סחלב",
+    "en": "Sahlab"
+  },
+  "summary": {
+    "he": "משקה חלב חם וסמיך עם מי ורדים, קינמון ואגוזים. מה ששותים בחורף בשוק.",
+    "en": "A thick, hot milk drink with rose water, cinnamon and nuts — winter at the market."
+  },
+  "cuisine": "middle-eastern",
+  "course": "dessert",
+  "main": [],
+  "diet": [
+    "vegetarian",
+    "gluten-free",
+    "dairy"
+  ],
+  "effort": 1,
+  "time": {
+    "prep": 5,
+    "cook": 10,
+    "total": 15
+  },
+  "servings": 4,
+  "tags": {
+    "he": [
+      "חורף",
+      "משקה חם"
+    ],
+    "en": [
+      "winter",
+      "hot drink"
+    ]
+  },
+  "ingredients": [
+    {
+      "items": [
+        {
+          "q": 1,
+          "u": "l",
+          "n": {
+            "he": "חלב",
+            "en": "milk"
+          }
+        },
+        {
+          "q": 4,
+          "u": "tbsp",
+          "n": {
+            "he": "קורנפלור",
+            "en": "cornstarch"
+          }
+        },
+        {
+          "q": 4,
+          "u": "tbsp",
+          "n": {
+            "he": "סוכר",
+            "en": "sugar"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tsp",
+          "n": {
+            "he": "מי ורדים",
+            "en": "rose water"
+          }
+        },
+        {
+          "q": 0,
+          "n": {
+            "he": "קינמון, קוקוס ופיסטוקים קצוצים להגשה",
+            "en": "cinnamon, coconut and chopped pistachios, to serve"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "he": "ממיסים את הקורנפלור בחצי כוס מהחלב הקר.",
+        "en": "Dissolve the cornstarch in half a cup of the cold milk."
+      },
+      "uses": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": {
+        "he": "מחממים את שאר החלב עם הסוכר עד לפני רתיחה.",
+        "en": "Heat the rest of the milk with the sugar until just below a boil."
+      },
+      "timer": 300,
+      "uses": [
+        0,
+        2
+      ]
+    },
+    {
+      "text": {
+        "he": "מוסיפים את תערובת הקורנפלור ומערבבים כל הזמן עד שהמשקה מסמיך.",
+        "en": "Whisk in the cornstarch mixture and keep stirring until thick."
+      },
+      "timer": 300,
+      "uses": [
+        1
+      ]
+    },
+    {
+      "text": {
+        "he": "מוסיפים מי ורדים, מוזגים לכוסות ומפזרים קינמון, קוקוס ופיסטוקים.",
+        "en": "Add the rose water, pour into cups and top with cinnamon, coconut and pistachios."
+      },
+      "uses": [
+        3,
+        4
+      ]
+    }
+  ],
+  "score": 0,
+  "createdAt": "2026-12-05T00:00:00.000Z",
+  "updatedAt": "2026-12-05T00:00:00.000Z",
+  "author": "seed"
+}

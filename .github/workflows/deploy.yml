@@ -1,0 +1,91 @@
+name: Deploy
+
+# push to main: test → build image → smoke test → push to ECR → hand off to maimons-infra,
+# which runs deploy/deploy.sh on the Frankfurt host over SSM.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: eu-central-1
+  ECR_REPOSITORY: cookbook
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Test
+        run: |
+          npm ci
+          npm test
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::236565801201:role/maimons-infra-github-ssm
+          aws-region: ${{ env.AWS_REGION }}
+          audience: sts.amazonaws.com
+
+      - name: Login to ECR
+        id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build image
+        env:
+          IMAGE: ${{ steps.ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}
+        run: docker build --target prod -t "$IMAGE:${{ github.sha }}" -t "$IMAGE:latest" .
+
+      - name: Smoke test
+        env:
+          IMAGE: ${{ steps.ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}
+        run: |
+          docker run -d --name smoke -p 8080:8080 \
+            -e STORAGE=fs -e ACCESS_TEAM_DOMAIN=https://smoke.cloudflareaccess.com -e ACCESS_AUD=smoke \
+            "$IMAGE:${{ github.sha }}"
+          for _ in $(seq 1 20); do
+            if curl -sf http://127.0.0.1:8080/healthz && curl -sf http://127.0.0.1:8080/ | grep -q '<html'; then
+              docker rm -f smoke >/dev/null; exit 0
+            fi
+            sleep 1
+          done
+          docker logs smoke; exit 1
+
+      - name: Push image
+        env:
+          IMAGE: ${{ steps.ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}
+        run: |
+          docker push "$IMAGE:${{ github.sha }}"
+          docker push "$IMAGE:latest"
+
+      - name: Upload deploy files
+        run: |
+          aws s3 cp deploy/deploy.sh s3://maimons-infra/cookbook/deploy.sh
+          aws s3 cp deploy/docker-compose.prod.yml s3://maimons-infra/cookbook/docker-compose.prod.yml
+
+      - name: Trigger deploy in maimons-infra
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.DEPLOY_TOKEN }}
+          script: |
+            await github.rest.actions.createWorkflowDispatch({
+              owner: 'maimon33',
+              repo: 'maimons-infra',
+              workflow_id: 'deploy-service.yml',
+              ref: 'main',
+              inputs: { service_name: 'cookbook', image_tag: context.sha },
+            });

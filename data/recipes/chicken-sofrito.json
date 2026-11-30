@@ -1,0 +1,169 @@
+{
+  "id": "chicken-sofrito",
+  "lang": "he",
+  "title": {
+    "he": "עוף סופריטו",
+    "en": "Chicken sofrito"
+  },
+  "summary": {
+    "he": "עוף ותפוחי אדמה מטוגנים קלות ומתבשלים לאט בסיר מכוסה עם שום וכורכום, בכמעט בלי נוזלים.",
+    "en": "Chicken and lightly fried potatoes braised slowly in a covered pot with garlic and turmeric, in almost no liquid."
+  },
+  "cuisine": "israeli",
+  "course": "main",
+  "main": [
+    "chicken",
+    "potato"
+  ],
+  "diet": [
+    "meat",
+    "gluten-free"
+  ],
+  "effort": 2,
+  "time": {
+    "prep": 20,
+    "cook": 90,
+    "total": 110
+  },
+  "servings": 4,
+  "tags": {
+    "he": [
+      "שבת",
+      "בישול איטי"
+    ],
+    "en": [
+      "shabbat",
+      "slow-cooked"
+    ]
+  },
+  "ingredients": [
+    {
+      "items": [
+        {
+          "q": 1.5,
+          "u": "kg",
+          "n": {
+            "he": "עוף בחלקים",
+            "en": "chicken pieces"
+          }
+        },
+        {
+          "q": 6,
+          "n": {
+            "he": "תפוחי אדמה, חצויים",
+            "en": "potatoes, halved"
+          }
+        },
+        {
+          "q": 10,
+          "u": "clove",
+          "n": {
+            "he": "שום, שלם",
+            "en": "garlic, whole"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tsp",
+          "n": {
+            "he": "כורכום",
+            "en": "turmeric"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tsp",
+          "n": {
+            "he": "פפריקה",
+            "en": "paprika"
+          }
+        },
+        {
+          "q": 1.5,
+          "u": "tsp",
+          "n": {
+            "he": "מלח",
+            "en": "salt"
+          }
+        },
+        {
+          "q": 4,
+          "u": "tbsp",
+          "n": {
+            "he": "שמן",
+            "en": "vegetable oil"
+          }
+        },
+        {
+          "q": 0.5,
+          "u": "cup",
+          "n": {
+            "he": "מים",
+            "en": "water"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "he": "משפשפים את העוף בכורכום, פפריקה ומלח.",
+        "en": "Rub the chicken with the turmeric, paprika and salt."
+      },
+      "uses": [
+        0,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "text": {
+        "he": "מטגנים את תפוחי האדמה בשמן בסיר רחב עד שהם מזהיבים מכל הצדדים, ומוציאים.",
+        "en": "Fry the potatoes in the oil in a wide pot until golden on all sides, then remove."
+      },
+      "timer": 600,
+      "uses": [
+        1,
+        6
+      ]
+    },
+    {
+      "text": {
+        "he": "משחימים את העוף באותו סיר משני הצדדים.",
+        "en": "Brown the chicken in the same pot on both sides."
+      },
+      "timer": 600,
+      "uses": [
+        0
+      ]
+    },
+    {
+      "text": {
+        "he": "מחזירים את תפוחי האדמה, מוסיפים שום ומים, מכסים ומבשלים על אש נמוכה מאוד.",
+        "en": "Return the potatoes, add the garlic and water, cover and cook on very low heat."
+      },
+      "timer": 4200,
+      "uses": [
+        1,
+        2,
+        7
+      ]
+    },
+    {
+      "text": {
+        "he": "בודקים מדי פעם שלא נשרף ומוסיפים מעט מים אם צריך. העוף מוכן כשהוא נופל מהעצם.",
+        "en": "Check now and then that nothing catches and add a splash of water if needed. It is ready when the chicken falls off the bone."
+      },
+      "uses": [
+        0,
+        7
+      ]
+    }
+  ],
+  "score": 0,
+  "createdAt": "2026-11-26T00:00:00.000Z",
+  "updatedAt": "2026-11-26T00:00:00.000Z",
+  "author": "seed"
+}

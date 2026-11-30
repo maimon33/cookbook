@@ -1,0 +1,138 @@
+{
+  "id": "potato-kugel",
+  "lang": "he",
+  "title": {
+    "he": "קוגל תפוחי אדמה",
+    "en": "Potato kugel"
+  },
+  "summary": {
+    "he": "קוגל פריך מבחוץ ורך מבפנים, ישר מהתנור של סבתא. חובה בכל קידוש.",
+    "en": "Crisp-edged, tender-centered potato kugel straight out of grandma’s oven. Required at every kiddush."
+  },
+  "cuisine": "ashkenazi",
+  "course": "side",
+  "main": [
+    "potato",
+    "eggs"
+  ],
+  "diet": [
+    "vegetarian",
+    "gluten-free",
+    "parve"
+  ],
+  "effort": 2,
+  "time": {
+    "prep": 20,
+    "cook": 75,
+    "total": 95
+  },
+  "servings": 8,
+  "tags": {
+    "he": [
+      "שבת",
+      "תנור"
+    ],
+    "en": [
+      "shabbat",
+      "oven"
+    ]
+  },
+  "ingredients": [
+    {
+      "items": [
+        {
+          "q": 1.5,
+          "u": "kg",
+          "n": {
+            "he": "תפוחי אדמה",
+            "en": "potatoes"
+          }
+        },
+        {
+          "q": 2,
+          "n": {
+            "he": "בצלים",
+            "en": "onions"
+          }
+        },
+        {
+          "q": 4,
+          "n": {
+            "he": "ביצים",
+            "en": "eggs"
+          }
+        },
+        {
+          "q": 0.5,
+          "u": "cup",
+          "n": {
+            "he": "שמן",
+            "en": "oil"
+          }
+        },
+        {
+          "q": 2,
+          "u": "tsp",
+          "n": {
+            "he": "מלח",
+            "en": "salt"
+          }
+        },
+        {
+          "q": 0.5,
+          "u": "tsp",
+          "n": {
+            "he": "פלפל שחור",
+            "en": "black pepper"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "he": "מחממים תנור ל-200 מעלות ומחממים בו את התבנית עם מעט מהשמן.",
+        "en": "Heat the oven to 200°C (400°F) with the pan and a little of the oil inside."
+      },
+      "timer": 600,
+      "uses": [
+        3
+      ]
+    },
+    {
+      "text": {
+        "he": "מגררים את תפוחי האדמה והבצל בפומפייה דקה וסוחטים היטב מהנוזלים.",
+        "en": "Finely grate the potatoes and onions and squeeze out as much liquid as you can."
+      },
+      "uses": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": {
+        "he": "מערבבים עם הביצים, שאר השמן, מלח ופלפל.",
+        "en": "Mix with the eggs, the rest of the oil, salt and pepper."
+      },
+      "uses": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "text": {
+        "he": "יוצקים לתבנית הלוהטת ואופים עד שהשוליים שחומים ופריכים.",
+        "en": "Pour into the hot pan and bake until the edges are brown and crisp."
+      },
+      "timer": 4500,
+      "uses": []
+    }
+  ],
+  "score": 4,
+  "createdAt": "2026-11-17T00:00:00.000Z",
+  "updatedAt": "2026-11-17T00:00:00.000Z",
+  "author": "seed"
+}

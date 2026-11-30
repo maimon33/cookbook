@@ -1,0 +1,93 @@
+{
+  "id": "hani-chocolate-chips-cake",
+  "lang": "he",
+  "title": {
+    "he": "עוגת Chocolate Chips חני"
+  },
+  "summary": {},
+  "course": "dessert",
+  "main": [],
+  "diet": [],
+  "effort": 2,
+  "servings": 4,
+  "tags": {
+    "he": [
+      "המתכונים של אמא",
+      "עוגות"
+    ],
+    "en": [
+      "Mom's recipes",
+      "Cakes"
+    ]
+  },
+  "ingredients": [
+    {
+      "items": [
+        {
+          "q": 1,
+          "n": {
+            "he": "חבילת חמאה או מרגרינה (200 גרם)"
+          }
+        },
+        {
+          "n": {
+            "he": "כוס סוכר"
+          }
+        },
+        {
+          "q": 4,
+          "n": {
+            "he": "ביצים"
+          }
+        },
+        {
+          "n": {
+            "he": "תמצית וניל"
+          }
+        },
+        {
+          "q": 2,
+          "n": {
+            "he": "וחצי כוסות קמח תופח"
+          }
+        },
+        {
+          "q": 1,
+          "n": {
+            "he": "וחצי שמנת"
+          }
+        },
+        {
+          "n": {
+            "he": "חבילת chocolate chips"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "he": "לערבב את כל החומרים היטב רצוי במיקסר"
+      }
+    },
+    {
+      "text": {
+        "he": "להוסיף את ה-chocolate chips"
+      }
+    },
+    {
+      "text": {
+        "he": "לאפות כשעה"
+      }
+    }
+  ],
+  "score": 0,
+  "source": {
+    "url": "https://tweizer1983.github.io/moms-recipes/cakes/hani-chocolate-chips-cake",
+    "name": "המתכונים של אמא (tweizer1983)"
+  },
+  "createdAt": "2026-11-30T08:41:07.516Z",
+  "updatedAt": "2026-11-30T08:41:07.516Z",
+  "author": "המתכונים של אמא (tweizer1983)"
+}

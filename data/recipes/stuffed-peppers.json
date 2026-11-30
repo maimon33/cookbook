@@ -1,0 +1,208 @@
+{
+  "id": "stuffed-peppers",
+  "lang": "he",
+  "title": {
+    "he": "פלפלים ממולאים",
+    "en": "Stuffed peppers"
+  },
+  "summary": {
+    "he": "פלפלים במילוי בשר ואורז, מתבשלים ברוטב עגבניות חמוץ־מתוק. מטעמי סבתא לשבת.",
+    "en": "Peppers filled with beef and rice, braised in a sweet-and-sour tomato sauce. A grandmother-style Shabbat dish."
+  },
+  "cuisine": "israeli",
+  "course": "main",
+  "main": [
+    "beef",
+    "rice"
+  ],
+  "diet": [
+    "meat"
+  ],
+  "effort": 2,
+  "time": {
+    "prep": 25,
+    "cook": 75,
+    "total": 100
+  },
+  "servings": 6,
+  "tags": {
+    "he": [
+      "שבת",
+      "סיר אחד"
+    ],
+    "en": [
+      "shabbat",
+      "one pot"
+    ]
+  },
+  "ingredients": [
+    {
+      "items": [
+        {
+          "q": 6,
+          "n": {
+            "he": "פלפלים בינוניים",
+            "en": "medium bell peppers"
+          }
+        },
+        {
+          "q": 500,
+          "u": "g",
+          "n": {
+            "he": "בשר בקר טחון",
+            "en": "ground beef"
+          }
+        },
+        {
+          "q": 0.5,
+          "u": "cup",
+          "n": {
+            "he": "אורז פרסי, שטוף",
+            "en": "short-grain rice, rinsed"
+          }
+        },
+        {
+          "q": 1,
+          "n": {
+            "he": "בצל, מגורר",
+            "en": "onion, grated"
+          }
+        },
+        {
+          "q": 0.5,
+          "u": "bunch",
+          "n": {
+            "he": "פטרוזיליה, קצוצה",
+            "en": "parsley, chopped"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tsp",
+          "n": {
+            "he": "בהרט",
+            "en": "baharat"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tsp",
+          "n": {
+            "he": "מלח",
+            "en": "salt"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "he": "לרוטב",
+        "en": "For the sauce"
+      },
+      "items": [
+        {
+          "q": 2,
+          "u": "tbsp",
+          "n": {
+            "he": "רסק עגבניות",
+            "en": "tomato paste"
+          }
+        },
+        {
+          "q": 1,
+          "u": "can",
+          "n": {
+            "he": "עגבניות מרוסקות",
+            "en": "crushed tomatoes"
+          }
+        },
+        {
+          "q": 1,
+          "n": {
+            "he": "לימון, סחוט",
+            "en": "lemon, juiced"
+          }
+        },
+        {
+          "q": 2,
+          "u": "tbsp",
+          "n": {
+            "he": "סוכר",
+            "en": "sugar"
+          }
+        },
+        {
+          "q": 1,
+          "u": "cup",
+          "n": {
+            "he": "מים",
+            "en": "water"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "he": "חותכים את הכיפה של הפלפלים, מוציאים זרעים ושומרים את הכיפות.",
+        "en": "Cut the tops off the peppers, remove the seeds and keep the tops."
+      },
+      "uses": [
+        0
+      ]
+    },
+    {
+      "text": {
+        "he": "מערבבים את הבשר עם האורז, הבצל, הפטרוזיליה, הבהרט והמלח.",
+        "en": "Mix the beef with the rice, onion, parsley, baharat and salt."
+      },
+      "uses": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "text": {
+        "he": "ממלאים את הפלפלים בלי לדחוס, כי האורז מתנפח, ומכסים בכיפות.",
+        "en": "Fill the peppers loosely, since the rice swells, and replace the tops."
+      },
+      "uses": [
+        0,
+        2
+      ]
+    },
+    {
+      "text": {
+        "he": "מערבבים בסיר רסק, עגבניות מרוסקות, לימון, סוכר ומים, ומעמידים בתוכו את הפלפלים.",
+        "en": "Stir the tomato paste, crushed tomatoes, lemon, sugar and water in a pot and stand the peppers in it."
+      },
+      "uses": [
+        0,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "text": {
+        "he": "מביאים לרתיחה, מכסים ומבשלים על אש נמוכה עד שהאורז רך והרוטב מצטמצם.",
+        "en": "Bring to a boil, cover and simmer on low until the rice is tender and the sauce has reduced."
+      },
+      "timer": 4200,
+      "uses": [
+        2
+      ]
+    }
+  ],
+  "score": 0,
+  "createdAt": "2026-11-25T00:00:00.000Z",
+  "updatedAt": "2026-11-25T00:00:00.000Z",
+  "author": "seed"
+}

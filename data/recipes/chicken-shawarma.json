@@ -1,0 +1,168 @@
+{
+  "id": "chicken-shawarma",
+  "lang": "he",
+  "title": {
+    "he": "שווארמה פרגיות במחבת",
+    "en": "Pan-fried chicken shawarma"
+  },
+  "summary": {
+    "he": "פרגיות בתיבול שווארמה, צרובות במחבת עם בצל. נכנס לפיתה עם טחינה ועמבה בתוך חצי שעה.",
+    "en": "Boneless chicken thighs in shawarma spices, seared with onions. In a pita with tahini and amba within half an hour."
+  },
+  "cuisine": "israeli",
+  "course": "main",
+  "main": [
+    "chicken"
+  ],
+  "diet": [
+    "meat",
+    "gluten-free"
+  ],
+  "effort": 1,
+  "time": {
+    "prep": 15,
+    "cook": 15,
+    "total": 30
+  },
+  "servings": 4,
+  "tags": {
+    "he": [
+      "פיתה",
+      "ערב חול"
+    ],
+    "en": [
+      "pita",
+      "weeknight"
+    ]
+  },
+  "ingredients": [
+    {
+      "items": [
+        {
+          "q": 800,
+          "u": "g",
+          "n": {
+            "he": "פרגיות, פרוסות לרצועות",
+            "en": "boneless chicken thighs, sliced"
+          }
+        },
+        {
+          "q": 2,
+          "n": {
+            "he": "בצלים, פרוסים",
+            "en": "onions, sliced"
+          }
+        },
+        {
+          "q": 2,
+          "u": "tbsp",
+          "n": {
+            "he": "שמן זית",
+            "en": "olive oil"
+          }
+        },
+        {
+          "q": 2,
+          "u": "tsp",
+          "n": {
+            "he": "כמון",
+            "en": "cumin"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tsp",
+          "n": {
+            "he": "כורכום",
+            "en": "turmeric"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tsp",
+          "n": {
+            "he": "פפריקה",
+            "en": "paprika"
+          }
+        },
+        {
+          "q": 0.5,
+          "u": "tsp",
+          "n": {
+            "he": "קינמון",
+            "en": "cinnamon"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tsp",
+          "n": {
+            "he": "מלח",
+            "en": "salt"
+          }
+        },
+        {
+          "q": 1,
+          "n": {
+            "he": "לימון, סחוט",
+            "en": "lemon, juiced"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "he": "מערבבים את הפרגיות עם הכמון, הכורכום, הפפריקה, הקינמון, המלח, הלימון וחצי מהשמן, ומשאירים רבע שעה.",
+        "en": "Toss the chicken with the cumin, turmeric, paprika, cinnamon, salt, lemon and half the oil, and leave for 15 minutes."
+      },
+      "timer": 900,
+      "uses": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "text": {
+        "he": "מחממים מחבת רחבה על אש גבוהה עם שאר השמן ומטגנים את הבצלים עד שהם מתחילים להשחים.",
+        "en": "Heat a wide pan over high heat with the rest of the oil and fry the onions until they start to char."
+      },
+      "timer": 300,
+      "uses": [
+        1,
+        2
+      ]
+    },
+    {
+      "text": {
+        "he": "מוסיפים את הפרגיות בשכבה אחת ולא מזיזים עד שנוצר קרום, ואז מערבבים.",
+        "en": "Add the chicken in a single layer and leave it alone until a crust forms, then stir."
+      },
+      "timer": 480,
+      "uses": [
+        0
+      ]
+    },
+    {
+      "text": {
+        "he": "ממשיכים לצרוב עד שהפרגיות מוכנות. מגישים בפיתה עם טחינה, ירקות ועמבה.",
+        "en": "Keep searing until the chicken is cooked through. Serve in pita with tahini, vegetables and amba."
+      },
+      "timer": 240,
+      "uses": [
+        0
+      ]
+    }
+  ],
+  "score": 0,
+  "createdAt": "2026-11-27T00:00:00.000Z",
+  "updatedAt": "2026-11-27T00:00:00.000Z",
+  "author": "seed"
+}

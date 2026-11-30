@@ -1,0 +1,201 @@
+{
+  "id": "shakshuka",
+  "lang": "he",
+  "title": {
+    "he": "שקשוקה",
+    "en": "Shakshuka"
+  },
+  "summary": {
+    "he": "ביצים עלומות ברוטב עגבניות חריף ומתובל. ארוחת הבוקר הישראלית שכולם מכינים קצת אחרת.",
+    "en": "Eggs poached in a spiced, peppery tomato sauce — the Israeli breakfast everyone makes a little differently."
+  },
+  "cuisine": "israeli",
+  "course": "breakfast",
+  "main": [
+    "eggs",
+    "tomato"
+  ],
+  "diet": [
+    "vegetarian",
+    "gluten-free",
+    "parve"
+  ],
+  "effort": 1,
+  "time": {
+    "prep": 10,
+    "cook": 25,
+    "total": 35
+  },
+  "servings": 4,
+  "tags": {
+    "he": [
+      "מחבת אחת",
+      "שבת בבוקר"
+    ],
+    "en": [
+      "one pan",
+      "weekend brunch"
+    ]
+  },
+  "ingredients": [
+    {
+      "items": [
+        {
+          "q": 3,
+          "u": "tbsp",
+          "n": {
+            "he": "שמן זית",
+            "en": "olive oil"
+          }
+        },
+        {
+          "q": 1,
+          "n": {
+            "he": "בצל בינוני, קצוץ",
+            "en": "medium onion, chopped"
+          }
+        },
+        {
+          "q": 1,
+          "n": {
+            "he": "פלפל אדום, פרוס לרצועות",
+            "en": "red bell pepper, sliced"
+          }
+        },
+        {
+          "q": 4,
+          "u": "clove",
+          "n": {
+            "he": "שום, פרוס",
+            "en": "garlic, sliced"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tsp",
+          "n": {
+            "he": "פפריקה מתוקה",
+            "en": "sweet paprika"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tsp",
+          "n": {
+            "he": "כמון טחון",
+            "en": "ground cumin"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tbsp",
+          "n": {
+            "he": "רסק עגבניות",
+            "en": "tomato paste"
+          }
+        },
+        {
+          "q": 6,
+          "n": {
+            "he": "עגבניות בשלות, מגוררות",
+            "en": "ripe tomatoes, grated"
+          }
+        },
+        {
+          "q": 6,
+          "n": {
+            "he": "ביצים",
+            "en": "eggs"
+          }
+        },
+        {
+          "q": 0,
+          "n": {
+            "he": "מלח ופלפל שחור",
+            "en": "salt and black pepper"
+          }
+        },
+        {
+          "q": 0,
+          "n": {
+            "he": "פטרוזיליה קצוצה להגשה",
+            "en": "chopped parsley, to serve"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "he": "מחממים שמן זית במחבת רחבה ומטגנים את הבצל והפלפל עד שהם מתרככים.",
+        "en": "Heat the olive oil in a wide pan and cook the onion and pepper until soft."
+      },
+      "timer": 480,
+      "uses": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "text": {
+        "he": "מוסיפים שום, פפריקה, כמון ורסק עגבניות ומערבבים דקה עד שמריח טוב.",
+        "en": "Add the garlic, paprika, cumin and tomato paste and stir for a minute until fragrant."
+      },
+      "timer": 60,
+      "uses": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "text": {
+        "he": "מוסיפים את העגבניות המגוררות, מתבלים במלח ופלפל ומבשלים עד שהרוטב מסמיך.",
+        "en": "Add the grated tomatoes, season with salt and pepper and simmer until the sauce thickens."
+      },
+      "timer": 600,
+      "uses": [
+        2,
+        6,
+        7,
+        9
+      ]
+    },
+    {
+      "text": {
+        "he": "עושים גומות ברוטב ושוברים לתוכן את הביצים.",
+        "en": "Make wells in the sauce and crack in the eggs."
+      },
+      "uses": [
+        8
+      ]
+    },
+    {
+      "text": {
+        "he": "מכסים ומבשלים על אש נמוכה עד שהחלבון מתייצב והחלמון עדיין רך.",
+        "en": "Cover and cook on low heat until the whites set and the yolks are still runny."
+      },
+      "timer": 360,
+      "uses": [
+        7
+      ]
+    },
+    {
+      "text": {
+        "he": "מפזרים פטרוזיליה ומגישים מיד עם חלה או פיתה.",
+        "en": "Scatter parsley and serve right away with challah or pita."
+      },
+      "uses": [
+        10
+      ]
+    }
+  ],
+  "score": 5,
+  "createdAt": "2026-11-01T00:00:00.000Z",
+  "updatedAt": "2026-11-01T00:00:00.000Z",
+  "author": "seed"
+}

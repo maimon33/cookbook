@@ -1,0 +1,24 @@
+# Production on a single EC2 instance:
+#  - instance role with deploy/iam-policy.json (no AWS keys on the box)
+#  - Cloudflare Tunnel: cloudflared dials out to Cloudflare, so the security group needs NO inbound ports
+#    (Zero Trust > Networks > Tunnels > create, public hostname <your-domain> -> http://cookbook:8080, copy the token)
+#   docker compose -f deploy/docker-compose.ec2.yml up -d --build
+services:
+  cookbook:
+    build: { context: .., target: prod }
+    restart: unless-stopped
+    env_file: ../.env
+    environment:
+      NODE_ENV: production
+      STORAGE: s3
+      AUTH_MODE: access
+      TRUST_CLOUDFLARE: "true"
+    expose: ["8080"]
+    logging: { driver: json-file, options: { max-size: 10m, max-file: "3" } }
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    env_file: ../.env   # must contain TUNNEL_TOKEN
+    depends_on: [cookbook]

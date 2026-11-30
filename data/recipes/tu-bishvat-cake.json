@@ -1,0 +1,85 @@
+{
+  "id": "tu-bishvat-cake",
+  "lang": "he",
+  "title": {
+    "he": "עוגת טו בשבט"
+  },
+  "summary": {},
+  "course": "dessert",
+  "main": [],
+  "diet": [],
+  "effort": 2,
+  "servings": 4,
+  "tags": {
+    "he": [
+      "המתכונים של אמא",
+      "עוגות"
+    ],
+    "en": [
+      "Mom's recipes",
+      "Cakes"
+    ]
+  },
+  "ingredients": [
+    {
+      "items": [
+        {
+          "q": 200,
+          "u": "g",
+          "n": {
+            "he": "אגוזי פקאן"
+          }
+        },
+        {
+          "q": 200,
+          "u": "g",
+          "n": {
+            "he": "צימוקים"
+          }
+        },
+        {
+          "q": 100,
+          "u": "g",
+          "n": {
+            "he": "דובדבנים מסוכרים"
+          }
+        },
+        {
+          "q": 6,
+          "u": "tbsp",
+          "n": {
+            "he": "סוכר"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tbsp",
+          "n": {
+            "he": "מיץ לימון"
+          }
+        },
+        {
+          "q": 2,
+          "n": {
+            "he": "ביצים"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "he": "לבחוש הכל לאפות בתבנית אינגליש קייק כ 50 דקות ב 180 מעלות."
+      }
+    }
+  ],
+  "score": 0,
+  "source": {
+    "url": "https://tweizer1983.github.io/moms-recipes/cakes/tu-bishvat-cake",
+    "name": "המתכונים של אמא (tweizer1983)"
+  },
+  "createdAt": "2026-11-30T08:41:07.521Z",
+  "updatedAt": "2026-11-30T08:41:07.521Z",
+  "author": "המתכונים של אמא (tweizer1983)"
+}

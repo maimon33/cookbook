@@ -1,0 +1,191 @@
+{
+  "id": "red-lentil-dal",
+  "lang": "he",
+  "title": {
+    "he": "דאל עדשים כתומות",
+    "en": "Red lentil dal"
+  },
+  "summary": {
+    "he": "עדשים כתומות מתבשלות לקרם מתובל, ועליהן שמן חם עם תבלינים. ערב חורף בקערה.",
+    "en": "Red lentils simmered to a spiced cream and finished with sizzling tempered spices. Winter in a bowl."
+  },
+  "cuisine": "indian",
+  "course": "main",
+  "main": [
+    "lentils"
+  ],
+  "diet": [
+    "vegan",
+    "gluten-free",
+    "parve"
+  ],
+  "effort": 1,
+  "time": {
+    "prep": 10,
+    "cook": 30,
+    "total": 40
+  },
+  "servings": 4,
+  "tags": {
+    "he": [
+      "חורף",
+      "תקציבי"
+    ],
+    "en": [
+      "winter",
+      "budget"
+    ]
+  },
+  "ingredients": [
+    {
+      "items": [
+        {
+          "q": 1,
+          "u": "cup",
+          "n": {
+            "he": "עדשים כתומות, שטופות",
+            "en": "red lentils, rinsed"
+          }
+        },
+        {
+          "q": 3.5,
+          "u": "cup",
+          "n": {
+            "he": "מים",
+            "en": "water"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tsp",
+          "n": {
+            "he": "כורכום",
+            "en": "turmeric"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tsp",
+          "n": {
+            "he": "מלח",
+            "en": "salt"
+          }
+        },
+        {
+          "q": 2,
+          "u": "tbsp",
+          "n": {
+            "he": "שמן קוקוס",
+            "en": "coconut oil"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tsp",
+          "n": {
+            "he": "זרעי כמון",
+            "en": "cumin seeds"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tsp",
+          "n": {
+            "he": "זרעי חרדל",
+            "en": "mustard seeds"
+          }
+        },
+        {
+          "q": 1,
+          "n": {
+            "he": "בצל, קצוץ",
+            "en": "onion, chopped"
+          }
+        },
+        {
+          "q": 3,
+          "u": "clove",
+          "n": {
+            "he": "שום",
+            "en": "garlic"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tbsp",
+          "n": {
+            "he": "ג׳ינג׳ר מגורר",
+            "en": "grated ginger"
+          }
+        },
+        {
+          "q": 1,
+          "n": {
+            "he": "עגבנייה, קצוצה",
+            "en": "tomato, chopped"
+          }
+        },
+        {
+          "q": 0.5,
+          "n": {
+            "he": "לימון",
+            "en": "lemon"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "he": "מבשלים את העדשים עם המים, הכורכום והמלח, ומערבבים מדי פעם עד שהן מתפרקות.",
+        "en": "Simmer the lentils with the water, turmeric and salt, stirring now and then, until they collapse."
+      },
+      "timer": 1500,
+      "uses": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "text": {
+        "he": "בינתיים מחממים שמן במחבת קטנה ומקפיצים בו את זרעי הכמון והחרדל עד שהם מתפצפצים.",
+        "en": "Meanwhile, heat the oil in a small pan and fry the cumin and mustard seeds until they pop."
+      },
+      "timer": 60,
+      "uses": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "text": {
+        "he": "מוסיפים בצל, שום וג׳ינג׳ר ומטגנים עד הזהבה, ואז את העגבנייה לשתי דקות.",
+        "en": "Add the onion, garlic and ginger until golden, then the tomato for two minutes."
+      },
+      "timer": 600,
+      "uses": [
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "text": {
+        "he": "שופכים את התערובת על הדאל, סוחטים לימון ומגישים עם אורז.",
+        "en": "Pour the tempering over the dal, squeeze in lemon and serve with rice."
+      },
+      "uses": [
+        11
+      ]
+    }
+  ],
+  "score": 4.5,
+  "createdAt": "2026-11-15T00:00:00.000Z",
+  "updatedAt": "2026-11-15T00:00:00.000Z",
+  "author": "seed"
+}

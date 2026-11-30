@@ -1,0 +1,194 @@
+{
+  "id": "falafel",
+  "lang": "he",
+  "title": {
+    "he": "פלאפל",
+    "en": "Falafel"
+  },
+  "summary": {
+    "he": "כדורים פריכים מבחוץ וירוקים מבפנים, מחומוס יבש שהושרה ולא בושל. עם טחינה, סלט ופיתה.",
+    "en": "Crisp outside, green inside — made from soaked, uncooked chickpeas. Stuff into pita with tahini and salad."
+  },
+  "cuisine": "israeli",
+  "course": "main",
+  "main": [
+    "chickpeas"
+  ],
+  "diet": [
+    "vegan",
+    "parve"
+  ],
+  "effort": 2,
+  "time": {
+    "prep": 30,
+    "cook": 15,
+    "total": 765
+  },
+  "servings": 4,
+  "tags": {
+    "he": [
+      "אוכל רחוב",
+      "פיתה",
+      "טיגון"
+    ],
+    "en": [
+      "street food",
+      "pita",
+      "deep-fried"
+    ]
+  },
+  "ingredients": [
+    {
+      "items": [
+        {
+          "q": 2,
+          "u": "cup",
+          "n": {
+            "he": "גרגירי חומוס יבשים, מושרים לילה",
+            "en": "dried chickpeas, soaked overnight"
+          }
+        },
+        {
+          "q": 1,
+          "n": {
+            "he": "בצל, רבוע",
+            "en": "onion, quartered"
+          }
+        },
+        {
+          "q": 4,
+          "u": "clove",
+          "n": {
+            "he": "שום",
+            "en": "garlic"
+          }
+        },
+        {
+          "q": 1,
+          "u": "bunch",
+          "n": {
+            "he": "פטרוזיליה",
+            "en": "parsley"
+          }
+        },
+        {
+          "q": 1,
+          "u": "bunch",
+          "n": {
+            "he": "כוסברה",
+            "en": "cilantro"
+          }
+        },
+        {
+          "q": 2,
+          "u": "tsp",
+          "n": {
+            "he": "כמון טחון",
+            "en": "ground cumin"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tsp",
+          "n": {
+            "he": "כוסברה טחונה",
+            "en": "ground coriander"
+          }
+        },
+        {
+          "q": 1.5,
+          "u": "tsp",
+          "n": {
+            "he": "מלח",
+            "en": "salt"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tsp",
+          "n": {
+            "he": "סודה לשתייה",
+            "en": "baking soda"
+          }
+        },
+        {
+          "q": 2,
+          "u": "tbsp",
+          "n": {
+            "he": "קמח",
+            "en": "flour"
+          }
+        },
+        {
+          "q": 1,
+          "u": "l",
+          "n": {
+            "he": "שמן לטיגון",
+            "en": "oil, for frying"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "he": "מסננים היטב את החומוס המושרה ומייבשים במגבת. לא מבשלים אותו.",
+        "en": "Drain the soaked chickpeas well and pat dry. Do not cook them."
+      },
+      "uses": [
+        0
+      ]
+    },
+    {
+      "text": {
+        "he": "טוחנים במעבד מזון את החומוס עם הבצל, השום, הפטרוזיליה והכוסברה למרקם של חול רטוב, לא לממרח.",
+        "en": "Pulse the chickpeas with the onion, garlic, parsley and cilantro to a wet-sand texture, not a paste."
+      },
+      "uses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ]
+    },
+    {
+      "text": {
+        "he": "מוסיפים כמון, כוסברה טחונה, מלח, סודה לשתייה וקמח, מערבבים ומקררים חצי שעה.",
+        "en": "Mix in the cumin, ground coriander, salt, baking soda and flour, then chill for 30 minutes."
+      },
+      "timer": 1800,
+      "uses": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "text": {
+        "he": "מחממים את השמן ל־175 מעלות ומעצבים כדורים קטנים בידיים רטובות או בכף פלאפל.",
+        "en": "Heat the oil to 175°C (350°F) and shape small balls with wet hands or a falafel scoop."
+      },
+      "uses": [
+        10
+      ]
+    },
+    {
+      "text": {
+        "he": "מטגנים בקבוצות קטנות עד שהכדורים חומים ופריכים, ומעבירים לנייר סופג.",
+        "en": "Fry in small batches until deep brown and crisp, then drain on paper towels."
+      },
+      "timer": 240,
+      "uses": []
+    }
+  ],
+  "score": 0,
+  "createdAt": "2026-11-18T00:00:00.000Z",
+  "updatedAt": "2026-11-18T00:00:00.000Z",
+  "author": "seed"
+}

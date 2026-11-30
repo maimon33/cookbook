@@ -1,0 +1,60 @@
+# Dev environment.
+#   docker compose up                       -> http://localhost:8080  (local files in ./data, dev login on)
+#   docker compose --profile s3 up          -> + MinIO (S3 emulation) seeded from ./data; set STORAGE=s3 in .env to use it
+#   docker compose --profile ollama up      -> + Ollama as a local "free" model (see .env.example)
+#   docker compose --profile prod up --build app-prod   -> the production image on :8081 (local files; real prod uses S3)
+services:
+  app:
+    build: { context: ., target: dev }
+    ports: ["8080:8080"]
+    env_file: [{ path: .env, required: false }]
+    environment:
+      DEV_LOGIN: "true"
+      ADMIN_EMAILS: ${ADMIN_EMAILS:-dev@local}
+      DATA_DIR: /app/data
+      WEB_DIR: /app/web
+    volumes:
+      - ./api:/app/api
+      - ./web:/app/web
+      - ./data:/app/data
+      - ./scripts:/app/scripts
+
+  app-prod:
+    profiles: [prod]
+    build: { context: ., target: prod }
+    ports: ["8081:8080"]
+    env_file: [{ path: .env, required: false }]
+    environment:
+      SESSION_SECRET: ${SESSION_SECRET:-change-me-dev-only}
+      STORAGE: fs
+    volumes: [prod-data:/app/data]
+
+  minio:
+    profiles: [s3]
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    ports: ["9000:9000", "9001:9001"]
+    environment: { MINIO_ROOT_USER: cookbook, MINIO_ROOT_PASSWORD: cookbook-secret }
+    volumes: [minio:/data]
+
+  minio-seed:
+    profiles: [s3]
+    image: minio/mc:latest
+    depends_on: [minio]
+    volumes: [./data:/seed:ro]
+    entrypoint: >
+      /bin/sh -c "sleep 3 &&
+      mc alias set local http://minio:9000 cookbook cookbook-secret &&
+      mc mb -p local/cookbook &&
+      (mc stat local/cookbook/data/index.json >/dev/null 2>&1 || mc mirror /seed local/cookbook/data)"
+
+  ollama:
+    profiles: [ollama]
+    image: ollama/ollama:latest
+    ports: ["11434:11434"]
+    volumes: [ollama:/root/.ollama]
+
+volumes:
+  minio:
+  ollama:
+  prod-data:

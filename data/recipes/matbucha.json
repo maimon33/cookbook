@@ -1,0 +1,172 @@
+{
+  "id": "matbucha",
+  "lang": "he",
+  "title": {
+    "he": "מטבוחה",
+    "en": "Matbucha"
+  },
+  "summary": {
+    "he": "סלט מבושל של עגבניות ופלפלים קלויים, שמתבשל לאט עד שהוא מבריק וסמיך. חלק קבוע מהסלטים של שישי.",
+    "en": "Tomatoes and roasted peppers slow-cooked until thick and glossy. A Friday-night salad staple."
+  },
+  "cuisine": "moroccan",
+  "course": "starter",
+  "main": [
+    "tomato"
+  ],
+  "diet": [
+    "vegan",
+    "gluten-free",
+    "parve"
+  ],
+  "effort": 2,
+  "time": {
+    "prep": 15,
+    "cook": 75,
+    "total": 90
+  },
+  "servings": 8,
+  "tags": {
+    "he": [
+      "שבת",
+      "סלטים",
+      "בישול איטי"
+    ],
+    "en": [
+      "shabbat",
+      "salads",
+      "slow-cooked"
+    ]
+  },
+  "ingredients": [
+    {
+      "items": [
+        {
+          "q": 1,
+          "u": "kg",
+          "n": {
+            "he": "עגבניות בשלות",
+            "en": "ripe tomatoes"
+          }
+        },
+        {
+          "q": 3,
+          "n": {
+            "he": "פלפלים אדומים",
+            "en": "red bell peppers"
+          }
+        },
+        {
+          "q": 1,
+          "n": {
+            "he": "פלפל חריף",
+            "en": "hot chili pepper"
+          }
+        },
+        {
+          "q": 6,
+          "u": "clove",
+          "n": {
+            "he": "שום, פרוס",
+            "en": "garlic, sliced"
+          }
+        },
+        {
+          "q": 0.33,
+          "u": "cup",
+          "n": {
+            "he": "שמן",
+            "en": "vegetable oil"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tbsp",
+          "n": {
+            "he": "פפריקה מתוקה",
+            "en": "sweet paprika"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tsp",
+          "n": {
+            "he": "סוכר",
+            "en": "sugar"
+          }
+        },
+        {
+          "q": 1.5,
+          "u": "tsp",
+          "n": {
+            "he": "מלח",
+            "en": "salt"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "he": "קולים את הפלפלים והפלפל החריף בתנור חם עד שהקליפה משחירה, סוגרים בשקית וקולפים.",
+        "en": "Roast the peppers and chili in a hot oven until blackened, seal in a bag, then peel."
+      },
+      "timer": 1500,
+      "uses": [
+        1,
+        2
+      ]
+    },
+    {
+      "text": {
+        "he": "חורצים את העגבניות, חולטים במים רותחים דקה, קולפים וקוצצים.",
+        "en": "Score the tomatoes, blanch in boiling water for a minute, then peel and chop."
+      },
+      "timer": 60,
+      "uses": [
+        0
+      ]
+    },
+    {
+      "text": {
+        "he": "מכניסים לסיר רחב את העגבניות, השום והשמן ומבשלים על אש בינונית חצי שעה.",
+        "en": "Put the tomatoes, garlic and oil in a wide pot and cook over medium heat for 30 minutes."
+      },
+      "timer": 1800,
+      "uses": [
+        0,
+        3,
+        4
+      ]
+    },
+    {
+      "text": {
+        "he": "מוסיפים את הפלפלים חתוכים לרצועות, הפפריקה, הסוכר והמלח.",
+        "en": "Add the peppers cut into strips, the paprika, sugar and salt."
+      },
+      "uses": [
+        1,
+        2,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "text": {
+        "he": "מבשלים על אש נמוכה בלי מכסה, ומערבבים מדי פעם עד שהנוזלים מתאדים והשמן צף. מגישים קר.",
+        "en": "Cook uncovered on low, stirring now and then, until the liquid is gone and the oil rises. Serve cold."
+      },
+      "timer": 2700,
+      "uses": [
+        0,
+        4
+      ]
+    }
+  ],
+  "score": 0,
+  "createdAt": "2026-11-23T00:00:00.000Z",
+  "updatedAt": "2026-11-23T00:00:00.000Z",
+  "author": "seed"
+}

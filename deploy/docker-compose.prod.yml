@@ -1,0 +1,26 @@
+# Production on the shared maimons-infra host (Frankfurt), started by deploy/deploy.sh.
+# Host networking: the instance's metadata hop limit is 1, so only host-network processes can use the
+# instance role for S3. The app binds to 127.0.0.1:3005 only; the shared Cloudflare tunnel routes
+# cookbook.maimons.dev there. Secrets live in /opt/cookbook/.env on the host (see deploy/README.md).
+services:
+  cookbook:
+    container_name: cookbook
+    image: "${ECR_REGISTRY}/cookbook:${IMAGE_TAG}"
+    network_mode: host
+    restart: always
+    env_file: /opt/cookbook/.env
+    environment:
+      NODE_ENV: production
+      HOST: 127.0.0.1
+      PORT: "3005"
+      PUBLIC_URL: https://cookbook.maimons.dev
+      APP_VERSION: "${IMAGE_TAG}"
+      STORAGE: s3
+      S3_BUCKET: maimons-cookbook-data
+      AWS_REGION: eu-central-1
+      AUTH_MODE: access
+      TRUST_CLOUDFLARE: "true"
+    mem_limit: 512m
+    logging:
+      driver: json-file
+      options: { max-size: 10m, max-file: "3" }

@@ -1,0 +1,134 @@
+{
+  "id": "israeli-salad",
+  "lang": "he",
+  "title": {
+    "he": "סלט ישראלי קצוץ דק",
+    "en": "Finely chopped Israeli salad"
+  },
+  "summary": {
+    "he": "עגבניות, מלפפונים ובצל קצוצים קטן קטן עם לימון ושמן זית. המבחן האמיתי הוא הסכין.",
+    "en": "Tomatoes, cucumbers and onion cut tiny with lemon and olive oil. The real test is your knife."
+  },
+  "cuisine": "israeli",
+  "course": "salad",
+  "main": [
+    "tomato",
+    "vegetables"
+  ],
+  "diet": [
+    "vegan",
+    "gluten-free",
+    "parve"
+  ],
+  "effort": 1,
+  "time": {
+    "prep": 15,
+    "cook": 0,
+    "total": 15
+  },
+  "servings": 4,
+  "tags": {
+    "he": [
+      "בלי בישול",
+      "קיץ"
+    ],
+    "en": [
+      "no cook",
+      "summer"
+    ]
+  },
+  "ingredients": [
+    {
+      "items": [
+        {
+          "q": 4,
+          "n": {
+            "he": "עגבניות",
+            "en": "tomatoes"
+          }
+        },
+        {
+          "q": 4,
+          "n": {
+            "he": "מלפפונים",
+            "en": "small cucumbers"
+          }
+        },
+        {
+          "q": 0.5,
+          "n": {
+            "he": "בצל סגול",
+            "en": "red onion"
+          }
+        },
+        {
+          "q": 0.5,
+          "u": "cup",
+          "n": {
+            "he": "פטרוזיליה קצוצה",
+            "en": "chopped parsley"
+          }
+        },
+        {
+          "q": 1,
+          "n": {
+            "he": "לימון, סחוט",
+            "en": "lemon, juiced"
+          }
+        },
+        {
+          "q": 3,
+          "u": "tbsp",
+          "n": {
+            "he": "שמן זית",
+            "en": "olive oil"
+          }
+        },
+        {
+          "q": 0,
+          "n": {
+            "he": "מלח ופלפל",
+            "en": "salt and pepper"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "he": "קוצצים את העגבניות, המלפפונים והבצל לקוביות קטנות ואחידות.",
+        "en": "Cut the tomatoes, cucumbers and onion into small, even dice."
+      },
+      "uses": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "text": {
+        "he": "מעבירים לקערה ומוסיפים פטרוזיליה.",
+        "en": "Transfer to a bowl and add the parsley."
+      },
+      "uses": [
+        3
+      ]
+    },
+    {
+      "text": {
+        "he": "ממש לפני ההגשה מתבלים בלימון, שמן זית, מלח ופלפל ומערבבים.",
+        "en": "Right before serving, dress with lemon, olive oil, salt and pepper and toss."
+      },
+      "uses": [
+        4,
+        5,
+        6
+      ]
+    }
+  ],
+  "score": 4,
+  "createdAt": "2026-11-03T00:00:00.000Z",
+  "updatedAt": "2026-11-03T00:00:00.000Z",
+  "author": "seed"
+}

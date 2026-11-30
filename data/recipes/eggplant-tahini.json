@@ -1,0 +1,163 @@
+{
+  "id": "eggplant-tahini",
+  "lang": "he",
+  "title": {
+    "he": "חציל קלוי בטחינה",
+    "en": "Charred eggplant with tahini"
+  },
+  "summary": {
+    "he": "חציל שנשרף על להבה פתוחה עד שהוא מעושן ורך, עם טחינה, לימון ושום. מתאים לכל ארוחה.",
+    "en": "Eggplant blistered over an open flame until smoky and soft, with tahini, lemon and garlic. Goes with everything."
+  },
+  "cuisine": "israeli",
+  "course": "starter",
+  "main": [
+    "eggplant"
+  ],
+  "diet": [
+    "vegan",
+    "gluten-free",
+    "parve"
+  ],
+  "effort": 1,
+  "time": {
+    "prep": 10,
+    "cook": 25,
+    "total": 35
+  },
+  "servings": 4,
+  "tags": {
+    "he": [
+      "על האש",
+      "מטבלים"
+    ],
+    "en": [
+      "charred",
+      "dips"
+    ]
+  },
+  "ingredients": [
+    {
+      "items": [
+        {
+          "q": 2,
+          "n": {
+            "he": "חצילים גדולים",
+            "en": "large eggplants"
+          }
+        },
+        {
+          "q": 0.33,
+          "u": "cup",
+          "n": {
+            "he": "טחינה גולמית",
+            "en": "raw tahini"
+          }
+        },
+        {
+          "q": 0.33,
+          "u": "cup",
+          "n": {
+            "he": "מים קרים",
+            "en": "cold water"
+          }
+        },
+        {
+          "q": 1,
+          "n": {
+            "he": "לימון, סחוט",
+            "en": "lemon, juiced"
+          }
+        },
+        {
+          "q": 1,
+          "u": "clove",
+          "n": {
+            "he": "שום, כתוש",
+            "en": "garlic, crushed"
+          }
+        },
+        {
+          "q": 0.5,
+          "u": "tsp",
+          "n": {
+            "he": "מלח",
+            "en": "salt"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tbsp",
+          "n": {
+            "he": "שמן זית",
+            "en": "olive oil"
+          }
+        },
+        {
+          "q": 0,
+          "n": {
+            "he": "פטרוזיליה ופפריקה להגשה",
+            "en": "parsley and paprika, to serve"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "he": "שורפים את החצילים ישירות על להבת הגז, ומסובבים מדי פעם עד שהקליפה שחורה והבשר רך לגמרי.",
+        "en": "Char the eggplants directly over a gas flame, turning now and then, until the skin is black and the flesh is completely soft."
+      },
+      "timer": 1200,
+      "uses": [
+        0
+      ]
+    },
+    {
+      "text": {
+        "he": "מניחים במסננת עשר דקות כדי שהנוזלים יטפטפו.",
+        "en": "Leave in a colander for 10 minutes to drain."
+      },
+      "timer": 600,
+      "uses": []
+    },
+    {
+      "text": {
+        "he": "מערבבים את הטחינה עם המים, הלימון, השום והמלח לרוטב חלק.",
+        "en": "Whisk the tahini with the water, lemon, garlic and salt into a smooth sauce."
+      },
+      "uses": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "text": {
+        "he": "פותחים את החצילים, גורפים את הבשר לצלחת ויוצקים עליו את הטחינה.",
+        "en": "Split the eggplants, scoop the flesh onto a plate and pour the tahini over it."
+      },
+      "uses": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": {
+        "he": "מזלפים שמן זית ומפזרים פטרוזיליה ופפריקה.",
+        "en": "Drizzle with olive oil and scatter parsley and paprika."
+      },
+      "uses": [
+        6,
+        7
+      ]
+    }
+  ],
+  "score": 0,
+  "createdAt": "2026-11-21T00:00:00.000Z",
+  "updatedAt": "2026-11-21T00:00:00.000Z",
+  "author": "seed"
+}

@@ -1,0 +1,71 @@
+{
+  "cuisine": {
+    "label": { "he": "מטבח", "en": "Cuisine" },
+    "items": {
+      "israeli":       { "he": "ישראלי", "en": "Israeli", "syn": ["ישראלית", "ישראליים"] },
+      "middle-eastern":{ "he": "מזרח תיכוני", "en": "Middle Eastern", "syn": ["מזרח תיכונית", "ערבי", "levantine"] },
+      "moroccan":      { "he": "מרוקאי", "en": "Moroccan", "syn": ["מרוקאית"] },
+      "yemenite":      { "he": "תימני", "en": "Yemenite", "syn": ["תימנית", "yemeni"] },
+      "ashkenazi":     { "he": "אשכנזי", "en": "Ashkenazi", "syn": ["אשכנזית", "פולני", "פולנית"] },
+      "italian":       { "he": "איטלקי", "en": "Italian", "syn": ["איטלקית", "איטלקיים"] },
+      "french":        { "he": "צרפתי", "en": "French", "syn": ["צרפתית"] },
+      "indian":        { "he": "הודי", "en": "Indian", "syn": ["הודית"] },
+      "thai":          { "he": "תאילנדי", "en": "Thai", "syn": ["תאילנדית"] },
+      "japanese":      { "he": "יפני", "en": "Japanese", "syn": ["יפנית"] },
+      "mexican":       { "he": "מקסיקני", "en": "Mexican", "syn": ["מקסיקנית"] }
+    }
+  },
+  "course": {
+    "label": { "he": "ארוחה", "en": "Course" },
+    "items": {
+      "breakfast": { "he": "ארוחת בוקר", "en": "Breakfast", "syn": ["בוקר", "brunch", "בראנץ"] },
+      "starter":   { "he": "ראשונה", "en": "Starter", "syn": ["מנה ראשונה", "מתאבן", "מזה", "appetizer", "mezze"] },
+      "salad":     { "he": "סלט", "en": "Salad", "syn": ["סלטים"] },
+      "soup":      { "he": "מרק", "en": "Soup", "syn": ["מרקים"] },
+      "main":      { "he": "עיקרית", "en": "Main", "syn": ["מנה עיקרית", "ארוחת ערב", "ארוחת צהריים", "dinner", "lunch"] },
+      "side":      { "he": "תוספת", "en": "Side", "syn": ["תוספות"] },
+      "bread":     { "he": "לחם ומאפים", "en": "Bread & baking", "syn": ["לחם", "מאפה", "מאפים", "baking"] },
+      "dessert":   { "he": "קינוח", "en": "Dessert", "syn": ["קינוחים", "מתוק", "עוגה", "sweet", "cake"] }
+    }
+  },
+  "main": {
+    "label": { "he": "מרכיב עיקרי", "en": "Main ingredient" },
+    "items": {
+      "eggs":      { "he": "ביצים", "en": "Eggs", "syn": ["ביצה", "egg"] },
+      "chicken":   { "he": "עוף", "en": "Chicken", "syn": ["פרגית", "חזה עוף"] },
+      "beef":      { "he": "בקר", "en": "Beef", "syn": ["בשר", "בשר טחון", "meat"] },
+      "fish":      { "he": "דג", "en": "Fish", "syn": ["דגים", "סלמון", "salmon"] },
+      "chickpeas": { "he": "חומוס", "en": "Chickpeas", "syn": ["גרגרי חומוס", "chickpea", "hummus"] },
+      "lentils":   { "he": "עדשים", "en": "Lentils", "syn": ["עדשה", "lentil", "dal"] },
+      "rice":      { "he": "אורז", "en": "Rice" },
+      "pasta":     { "he": "פסטה", "en": "Pasta", "syn": ["ספגטי", "spaghetti", "noodles", "אטריות"] },
+      "eggplant":  { "he": "חציל", "en": "Eggplant", "syn": ["חצילים", "aubergine"] },
+      "tomato":    { "he": "עגבניה", "en": "Tomato", "syn": ["עגבניות", "עגבנייה"] },
+      "potato":    { "he": "תפוח אדמה", "en": "Potato", "syn": ["תפוחי אדמה", "תפודים", "potatoes"] },
+      "cheese":    { "he": "גבינה", "en": "Cheese", "syn": ["גבינות", "פרמזן", "מוצרלה", "parmesan", "mozzarella"] },
+      "tofu":      { "he": "טופו", "en": "Tofu" },
+      "chocolate": { "he": "שוקולד", "en": "Chocolate" },
+      "flour":     { "he": "קמח", "en": "Flour", "syn": ["בצק", "dough"] },
+      "vegetables":{ "he": "ירקות", "en": "Vegetables", "syn": ["ירק", "veggies", "veg"] }
+    }
+  },
+  "diet": {
+    "label": { "he": "תזונה", "en": "Diet" },
+    "items": {
+      "vegetarian":  { "he": "צמחוני", "en": "Vegetarian", "syn": ["צמחונית", "veggie"] },
+      "vegan":       { "he": "טבעוני", "en": "Vegan", "syn": ["טבעונית", "plant based"] },
+      "gluten-free": { "he": "ללא גלוטן", "en": "Gluten-free", "syn": ["בלי גלוטן", "gf"] },
+      "dairy":       { "he": "חלבי", "en": "Dairy" },
+      "parve":       { "he": "פרווה", "en": "Parve", "syn": ["parev", "pareve"] },
+      "meat":        { "he": "בשרי", "en": "Meat (kosher)", "syn": ["בשרית"] }
+    }
+  },
+  "effort": {
+    "label": { "he": "מאמץ", "en": "Effort" },
+    "items": {
+      "1": { "he": "קל", "en": "Easy" },
+      "2": { "he": "בינוני", "en": "Medium" },
+      "3": { "he": "פרויקט", "en": "Project" }
+    }
+  }
+}

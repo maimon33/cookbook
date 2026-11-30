@@ -1,0 +1,165 @@
+{
+  "id": "challah",
+  "lang": "he",
+  "title": {
+    "he": "חלה לשבת",
+    "en": "Shabbat challah"
+  },
+  "summary": {
+    "he": "חלה רכה ומבריקה עם קליעה של שישה חוטים. מרגישים את יום שישי מהמטבח.",
+    "en": "A soft, glossy six-strand challah. Friday afternoon, in bread form."
+  },
+  "cuisine": "ashkenazi",
+  "course": "bread",
+  "main": [
+    "flour",
+    "eggs"
+  ],
+  "diet": [
+    "vegetarian",
+    "parve"
+  ],
+  "effort": 3,
+  "time": {
+    "prep": 30,
+    "cook": 30,
+    "total": 180
+  },
+  "servings": 10,
+  "tags": {
+    "he": [
+      "שבת",
+      "שמרים",
+      "קליעה"
+    ],
+    "en": [
+      "shabbat",
+      "yeast",
+      "braiding"
+    ]
+  },
+  "ingredients": [
+    {
+      "items": [
+        {
+          "q": 1,
+          "u": "kg",
+          "n": {
+            "he": "קמח לבן",
+            "en": "bread flour"
+          }
+        },
+        {
+          "q": 20,
+          "u": "g",
+          "n": {
+            "he": "שמרים טריים",
+            "en": "fresh yeast"
+          }
+        },
+        {
+          "q": 0.5,
+          "u": "cup",
+          "n": {
+            "he": "סוכר",
+            "en": "sugar"
+          }
+        },
+        {
+          "q": 2,
+          "n": {
+            "he": "ביצים",
+            "en": "eggs"
+          }
+        },
+        {
+          "q": 0.5,
+          "u": "cup",
+          "n": {
+            "he": "שמן",
+            "en": "vegetable oil"
+          }
+        },
+        {
+          "q": 1.5,
+          "u": "cup",
+          "n": {
+            "he": "מים פושרים",
+            "en": "lukewarm water"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tbsp",
+          "n": {
+            "he": "מלח",
+            "en": "salt"
+          }
+        },
+        {
+          "q": 1,
+          "n": {
+            "he": "חלמון להברשה",
+            "en": "egg yolk, for brushing"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "he": "ממיסים את השמרים והסוכר במים הפושרים ומחכים שיתחיל להקציף.",
+        "en": "Dissolve the yeast and sugar in the lukewarm water and wait until foamy."
+      },
+      "timer": 600,
+      "uses": [
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "text": {
+        "he": "מוסיפים קמח, ביצים ושמן, ולבסוף את המלח. לשים עשר דקות עד לבצק חלק וגמיש.",
+        "en": "Add the flour, eggs and oil, then the salt. Knead for 10 minutes into a smooth, elastic dough."
+      },
+      "timer": 600,
+      "uses": [
+        0,
+        3,
+        4,
+        6
+      ]
+    },
+    {
+      "text": {
+        "he": "מכסים ומתפיחים במקום חמים עד שהבצק מכפיל את נפחו.",
+        "en": "Cover and let rise somewhere warm until doubled."
+      },
+      "timer": 3600,
+      "uses": []
+    },
+    {
+      "text": {
+        "he": "מחלקים לשתי חלות, כל אחת לשישה חוטים, וקולעים.",
+        "en": "Divide into two loaves of six strands each and braid."
+      },
+      "uses": []
+    },
+    {
+      "text": {
+        "he": "מתפיחים שוב, מברישים בחלמון ואופים בתנור שחומם ל-180 מעלות עד הזהבה.",
+        "en": "Let rise again, brush with yolk and bake at 180°C (350°F) until deep golden."
+      },
+      "timer": 1800,
+      "uses": [
+        7
+      ]
+    }
+  ],
+  "score": 4.5,
+  "createdAt": "2026-11-06T00:00:00.000Z",
+  "updatedAt": "2026-11-06T00:00:00.000Z",
+  "author": "seed"
+}

@@ -1,0 +1,168 @@
+{
+  "id": "hummus",
+  "lang": "he",
+  "title": {
+    "he": "חומוס ביתי",
+    "en": "Silky homemade hummus"
+  },
+  "summary": {
+    "he": "חומוס קרמי מגרגרים יבשים, טחינה גולמית ולימון. סבלנות בלילה, ופרס בצהריים.",
+    "en": "Creamy hummus from dried chickpeas, raw tahini and lemon. Patience overnight, reward at lunch."
+  },
+  "cuisine": "middle-eastern",
+  "course": "starter",
+  "main": [
+    "chickpeas"
+  ],
+  "diet": [
+    "vegan",
+    "gluten-free",
+    "parve"
+  ],
+  "effort": 2,
+  "time": {
+    "prep": 20,
+    "cook": 90,
+    "total": 110
+  },
+  "servings": 6,
+  "tags": {
+    "he": [
+      "השרייה",
+      "מזה"
+    ],
+    "en": [
+      "overnight soak",
+      "mezze"
+    ]
+  },
+  "ingredients": [
+    {
+      "items": [
+        {
+          "q": 250,
+          "u": "g",
+          "n": {
+            "he": "גרגרי חומוס יבשים",
+            "en": "dried chickpeas"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tsp",
+          "n": {
+            "he": "סודה לשתייה",
+            "en": "baking soda"
+          }
+        },
+        {
+          "q": 150,
+          "u": "g",
+          "n": {
+            "he": "טחינה גולמית",
+            "en": "raw tahini"
+          }
+        },
+        {
+          "q": 1,
+          "n": {
+            "he": "לימון, סחוט",
+            "en": "lemon, juiced"
+          }
+        },
+        {
+          "q": 2,
+          "u": "clove",
+          "n": {
+            "he": "שום",
+            "en": "garlic"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tsp",
+          "n": {
+            "he": "מלח",
+            "en": "salt"
+          }
+        },
+        {
+          "q": 0.5,
+          "u": "cup",
+          "n": {
+            "he": "מים קרים מאוד",
+            "en": "ice-cold water"
+          }
+        },
+        {
+          "q": 0,
+          "n": {
+            "he": "שמן זית, פפריקה ופטרוזיליה להגשה",
+            "en": "olive oil, paprika and parsley to serve"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "he": "משרים את החומוס בהרבה מים קרים עם חצי מהסודה ללילה שלם.",
+        "en": "Soak the chickpeas overnight in plenty of cold water with half the baking soda."
+      },
+      "uses": [
+        0,
+        1,
+        6
+      ]
+    },
+    {
+      "text": {
+        "he": "מסננים, מעבירים לסיר עם מים טריים ושאר הסודה ומבשלים עד שהגרגרים מתפרקים בקלות בין האצבעות.",
+        "en": "Drain, cover with fresh water and the rest of the soda, and cook until the chickpeas crush easily between your fingers."
+      },
+      "timer": 5400,
+      "uses": [
+        1,
+        6
+      ]
+    },
+    {
+      "text": {
+        "he": "מסננים ושומרים מעט ממי הבישול. טוחנים את החומוס החם במעבד מזון עד שמתקבל מחית חלקה.",
+        "en": "Drain, keeping some cooking water. Blitz the hot chickpeas in a food processor until smooth."
+      },
+      "timer": 120,
+      "uses": [
+        0
+      ]
+    },
+    {
+      "text": {
+        "he": "מוסיפים טחינה, לימון, שום ומלח וטוחנים שוב, תוך הוספת מים קרים עד למרקם משיי.",
+        "en": "Add the tahini, lemon, garlic and salt and blend again, adding cold water until silky."
+      },
+      "timer": 120,
+      "uses": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "text": {
+        "he": "מורחים בצלחת בתנועה סיבובית, מזלפים שמן זית ומפזרים פפריקה ופטרוזיליה.",
+        "en": "Swirl onto a plate, drizzle with olive oil and finish with paprika and parsley."
+      },
+      "uses": [
+        7
+      ]
+    }
+  ],
+  "score": 4.5,
+  "createdAt": "2026-11-02T00:00:00.000Z",
+  "updatedAt": "2026-11-02T00:00:00.000Z",
+  "author": "seed"
+}

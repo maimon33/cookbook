@@ -1,0 +1,154 @@
+{
+  "id": "tabbouleh",
+  "lang": "he",
+  "title": {
+    "he": "טבולה",
+    "en": "Tabbouleh"
+  },
+  "summary": {
+    "he": "סלט פטרוזיליה עם קצת בורגול, לא להפך. חמוץ, רענן ומלא עשבים.",
+    "en": "A parsley salad with a little bulgur, not the other way round. Sharp, fresh and very green."
+  },
+  "cuisine": "middle-eastern",
+  "course": "salad",
+  "main": [
+    "vegetables"
+  ],
+  "diet": [
+    "vegan",
+    "parve"
+  ],
+  "effort": 1,
+  "time": {
+    "prep": 25,
+    "cook": 0,
+    "total": 25
+  },
+  "servings": 4,
+  "tags": {
+    "he": [
+      "עשבי תיבול",
+      "ללא בישול"
+    ],
+    "en": [
+      "herbs",
+      "no cook"
+    ]
+  },
+  "ingredients": [
+    {
+      "items": [
+        {
+          "q": 0.25,
+          "u": "cup",
+          "n": {
+            "he": "בורגול דק",
+            "en": "fine bulgur"
+          }
+        },
+        {
+          "q": 3,
+          "u": "bunch",
+          "n": {
+            "he": "פטרוזיליה",
+            "en": "flat-leaf parsley"
+          }
+        },
+        {
+          "q": 0.5,
+          "u": "bunch",
+          "n": {
+            "he": "נענע",
+            "en": "mint"
+          }
+        },
+        {
+          "q": 3,
+          "n": {
+            "he": "עגבניות, קצוצות דק",
+            "en": "tomatoes, finely diced"
+          }
+        },
+        {
+          "q": 4,
+          "n": {
+            "he": "בצלים ירוקים, קצוצים",
+            "en": "spring onions, chopped"
+          }
+        },
+        {
+          "q": 2,
+          "n": {
+            "he": "לימונים, סחוטים",
+            "en": "lemons, juiced"
+          }
+        },
+        {
+          "q": 0.25,
+          "u": "cup",
+          "n": {
+            "he": "שמן זית",
+            "en": "olive oil"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tsp",
+          "n": {
+            "he": "מלח",
+            "en": "salt"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "he": "משרים את הבורגול במיץ הלימון ובקצת מים עשר דקות.",
+        "en": "Soak the bulgur in the lemon juice and a splash of water for 10 minutes."
+      },
+      "timer": 600,
+      "uses": [
+        0,
+        5
+      ]
+    },
+    {
+      "text": {
+        "he": "שוטפים ומייבשים היטב את הפטרוזיליה והנענע, וקוצצים דק בסכין חדה.",
+        "en": "Wash and thoroughly dry the parsley and mint, then chop finely with a sharp knife."
+      },
+      "uses": [
+        1,
+        2
+      ]
+    },
+    {
+      "text": {
+        "he": "מערבבים את הבורגול עם העשבים, העגבניות והבצלים הירוקים.",
+        "en": "Combine the bulgur with the herbs, tomatoes and spring onions."
+      },
+      "uses": [
+        0,
+        3,
+        4
+      ]
+    },
+    {
+      "text": {
+        "he": "מתבלים בשמן זית ומלח, טועמים ומוסיפים לימון לפי הצורך. מגישים מיד.",
+        "en": "Dress with olive oil and salt, taste and add more lemon if needed. Serve right away."
+      },
+      "uses": [
+        5,
+        6,
+        7
+      ]
+    }
+  ],
+  "score": 0,
+  "createdAt": "2026-11-19T00:00:00.000Z",
+  "updatedAt": "2026-11-19T00:00:00.000Z",
+  "author": "seed"
+}

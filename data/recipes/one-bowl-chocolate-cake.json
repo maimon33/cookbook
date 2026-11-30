@@ -1,0 +1,192 @@
+{
+  "id": "one-bowl-chocolate-cake",
+  "lang": "he",
+  "title": {
+    "he": "עוגת שוקולד בחושה",
+    "en": "One-bowl chocolate cake"
+  },
+  "summary": {
+    "he": "עוגת שוקולד לחה בקערה אחת, בלי מיקסר. בדיוק מה שצריך לקפה של יום שישי.",
+    "en": "A moist chocolate cake mixed in one bowl, no mixer. Exactly what Friday coffee needs."
+  },
+  "cuisine": "israeli",
+  "course": "dessert",
+  "main": [
+    "chocolate",
+    "flour"
+  ],
+  "diet": [
+    "vegetarian",
+    "parve"
+  ],
+  "effort": 1,
+  "time": {
+    "prep": 15,
+    "cook": 35,
+    "total": 50
+  },
+  "servings": 12,
+  "tags": {
+    "he": [
+      "בלי מיקסר",
+      "ילדים"
+    ],
+    "en": [
+      "no mixer",
+      "kids"
+    ]
+  },
+  "ingredients": [
+    {
+      "items": [
+        {
+          "q": 2,
+          "u": "cup",
+          "n": {
+            "he": "קמח",
+            "en": "flour"
+          }
+        },
+        {
+          "q": 1.5,
+          "u": "cup",
+          "n": {
+            "he": "סוכר",
+            "en": "sugar"
+          }
+        },
+        {
+          "q": 0.75,
+          "u": "cup",
+          "n": {
+            "he": "קקאו",
+            "en": "cocoa powder"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tbsp",
+          "n": {
+            "he": "אבקת אפייה",
+            "en": "baking powder"
+          }
+        },
+        {
+          "q": 3,
+          "n": {
+            "he": "ביצים",
+            "en": "eggs"
+          }
+        },
+        {
+          "q": 1,
+          "u": "cup",
+          "n": {
+            "he": "שמן",
+            "en": "vegetable oil"
+          }
+        },
+        {
+          "q": 1,
+          "u": "cup",
+          "n": {
+            "he": "מים רותחים או קפה",
+            "en": "boiling water or coffee"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tsp",
+          "n": {
+            "he": "תמצית וניל",
+            "en": "vanilla extract"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "he": "ציפוי",
+        "en": "Glaze"
+      },
+      "items": [
+        {
+          "q": 100,
+          "u": "g",
+          "n": {
+            "he": "שוקולד מריר",
+            "en": "dark chocolate"
+          }
+        },
+        {
+          "q": 0.25,
+          "u": "cup",
+          "n": {
+            "he": "שמן",
+            "en": "oil"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "he": "מחממים תנור ל-170 מעלות ומשמנים תבנית.",
+        "en": "Heat the oven to 170°C (340°F) and grease a pan."
+      },
+      "uses": [
+        5,
+        9
+      ]
+    },
+    {
+      "text": {
+        "he": "מערבבים בקערה את כל היבשים: קמח, סוכר, קקאו ואבקת אפייה.",
+        "en": "Whisk the dry ingredients in a bowl: flour, sugar, cocoa and baking powder."
+      },
+      "uses": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "text": {
+        "he": "מוסיפים ביצים, שמן, וניל ומים רותחים ובוחשים לבלילה חלקה.",
+        "en": "Add the eggs, oil, vanilla and boiling water and whisk to a smooth batter."
+      },
+      "uses": [
+        4,
+        5,
+        6,
+        7,
+        9
+      ]
+    },
+    {
+      "text": {
+        "he": "יוצקים לתבנית ואופים עד שקיסם יוצא עם פירורים לחים.",
+        "en": "Pour into the pan and bake until a skewer comes out with moist crumbs."
+      },
+      "timer": 2100,
+      "uses": []
+    },
+    {
+      "text": {
+        "he": "ממיסים את השוקולד עם השמן ויוצקים על העוגה המצוננת.",
+        "en": "Melt the chocolate with the oil and pour over the cooled cake."
+      },
+      "uses": [
+        5,
+        8,
+        9
+      ]
+    }
+  ],
+  "score": 5,
+  "createdAt": "2026-11-16T00:00:00.000Z",
+  "updatedAt": "2026-11-16T00:00:00.000Z",
+  "author": "seed"
+}

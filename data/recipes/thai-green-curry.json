@@ -1,0 +1,171 @@
+{
+  "id": "thai-green-curry",
+  "lang": "he",
+  "title": {
+    "he": "קארי ירוק תאילנדי",
+    "en": "Thai green curry"
+  },
+  "summary": {
+    "he": "קארי חלב קוקוס ריחני עם עוף וירקות. מוכן בפחות זמן ממשלוח.",
+    "en": "Fragrant coconut-milk curry with chicken and vegetables — faster than delivery."
+  },
+  "cuisine": "thai",
+  "course": "main",
+  "main": [
+    "chicken",
+    "vegetables"
+  ],
+  "diet": [
+    "gluten-free",
+    "meat"
+  ],
+  "effort": 2,
+  "time": {
+    "prep": 15,
+    "cook": 20,
+    "total": 35
+  },
+  "servings": 4,
+  "tags": {
+    "he": [
+      "חריף",
+      "חלב קוקוס"
+    ],
+    "en": [
+      "spicy",
+      "coconut milk"
+    ]
+  },
+  "ingredients": [
+    {
+      "items": [
+        {
+          "q": 2,
+          "u": "tbsp",
+          "n": {
+            "he": "משחת קארי ירוק",
+            "en": "green curry paste"
+          }
+        },
+        {
+          "q": 1,
+          "u": "can",
+          "n": {
+            "he": "חלב קוקוס",
+            "en": "coconut milk"
+          }
+        },
+        {
+          "q": 500,
+          "u": "g",
+          "n": {
+            "he": "פרגיות, חתוכות לרצועות",
+            "en": "chicken thighs, cut into strips"
+          }
+        },
+        {
+          "q": 1,
+          "n": {
+            "he": "חציל קטן, חתוך לקוביות",
+            "en": "small eggplant, diced"
+          }
+        },
+        {
+          "q": 1,
+          "u": "cup",
+          "n": {
+            "he": "שעועית ירוקה",
+            "en": "green beans"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tbsp",
+          "n": {
+            "he": "רוטב דגים",
+            "en": "fish sauce"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tsp",
+          "n": {
+            "he": "סוכר דקלים או סוכר חום",
+            "en": "palm or brown sugar"
+          }
+        },
+        {
+          "q": 1,
+          "u": "bunch",
+          "n": {
+            "he": "בזיליקום תאילנדי",
+            "en": "Thai basil"
+          }
+        },
+        {
+          "q": 1,
+          "n": {
+            "he": "ליים",
+            "en": "lime"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "he": "מטגנים את משחת הקארי עם כמה כפות מחלב הקוקוס עד שהשמן נפרד.",
+        "en": "Fry the curry paste with a few spoons of the coconut cream until the oil separates."
+      },
+      "timer": 180,
+      "uses": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": {
+        "he": "מוסיפים את העוף ומערבבים עד שהוא מצופה ומשנה צבע.",
+        "en": "Add the chicken and stir until coated and no longer pink."
+      },
+      "timer": 240,
+      "uses": []
+    },
+    {
+      "text": {
+        "he": "מוסיפים את שאר חלב הקוקוס, החציל והשעועית ומבשלים עד שהירקות רכים.",
+        "en": "Add the rest of the coconut milk, the eggplant and beans and simmer until tender."
+      },
+      "timer": 600,
+      "uses": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "text": {
+        "he": "מאזנים ברוטב דגים, סוכר ומיץ ליים, ומוסיפים בזיליקום בסוף.",
+        "en": "Balance with fish sauce, sugar and lime, then stir in the basil."
+      },
+      "uses": [
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "text": {
+        "he": "מגישים עם אורז יסמין.",
+        "en": "Serve with jasmine rice."
+      },
+      "uses": []
+    }
+  ],
+  "score": 4,
+  "createdAt": "2026-11-11T00:00:00.000Z",
+  "updatedAt": "2026-11-11T00:00:00.000Z",
+  "author": "seed"
+}

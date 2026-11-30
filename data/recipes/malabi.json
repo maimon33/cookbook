@@ -1,0 +1,146 @@
+{
+  "id": "malabi",
+  "lang": "he",
+  "title": {
+    "he": "מלבי",
+    "en": "Malabi"
+  },
+  "summary": {
+    "he": "פודינג חלב רך עם מי ורדים, סירופ פטל ובוטנים. קינוח קר לערב חם.",
+    "en": "Silky milk pudding with rose water, raspberry syrup and peanuts. A cold dessert for a hot night."
+  },
+  "cuisine": "middle-eastern",
+  "course": "dessert",
+  "main": [],
+  "diet": [
+    "vegetarian",
+    "gluten-free",
+    "dairy"
+  ],
+  "effort": 1,
+  "time": {
+    "prep": 10,
+    "cook": 10,
+    "total": 250
+  },
+  "servings": 6,
+  "tags": {
+    "he": [
+      "מכינים מראש",
+      "מי ורדים"
+    ],
+    "en": [
+      "make ahead",
+      "rose water"
+    ]
+  },
+  "ingredients": [
+    {
+      "items": [
+        {
+          "q": 1,
+          "u": "l",
+          "n": {
+            "he": "חלב",
+            "en": "milk"
+          }
+        },
+        {
+          "q": 0.5,
+          "u": "cup",
+          "n": {
+            "he": "קורנפלור",
+            "en": "cornstarch"
+          }
+        },
+        {
+          "q": 0.5,
+          "u": "cup",
+          "n": {
+            "he": "סוכר",
+            "en": "sugar"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tbsp",
+          "n": {
+            "he": "מי ורדים",
+            "en": "rose water"
+          }
+        },
+        {
+          "q": 0,
+          "n": {
+            "he": "סירופ פטל",
+            "en": "raspberry syrup"
+          }
+        },
+        {
+          "q": 0,
+          "n": {
+            "he": "בוטנים קלויים וקוקוס להגשה",
+            "en": "toasted peanuts and coconut, to serve"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "he": "ממיסים את הקורנפלור בכוס מהחלב הקר.",
+        "en": "Whisk the cornstarch into a cup of the cold milk."
+      },
+      "uses": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": {
+        "he": "מביאים את שאר החלב עם הסוכר לרתיחה עדינה.",
+        "en": "Bring the rest of the milk and the sugar to a gentle simmer."
+      },
+      "timer": 300,
+      "uses": [
+        0,
+        2
+      ]
+    },
+    {
+      "text": {
+        "he": "מוסיפים את תערובת הקורנפלור ומערבבים ללא הפסקה עד שמסמיך.",
+        "en": "Pour in the cornstarch mix and whisk constantly until thick."
+      },
+      "timer": 300,
+      "uses": [
+        1
+      ]
+    },
+    {
+      "text": {
+        "he": "מורידים מהאש, מוסיפים מי ורדים ומחלקים לכוסות.",
+        "en": "Off the heat, stir in the rose water and pour into cups."
+      },
+      "uses": [
+        3
+      ]
+    },
+    {
+      "text": {
+        "he": "מקררים לפחות ארבע שעות. מגישים עם סירופ, בוטנים וקוקוס.",
+        "en": "Chill for at least 4 hours. Serve with syrup, peanuts and coconut."
+      },
+      "timer": 14400,
+      "uses": [
+        4,
+        5
+      ]
+    }
+  ],
+  "score": 4,
+  "createdAt": "2026-11-09T00:00:00.000Z",
+  "updatedAt": "2026-11-09T00:00:00.000Z",
+  "author": "seed"
+}

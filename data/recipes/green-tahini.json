@@ -1,0 +1,139 @@
+{
+  "id": "green-tahini",
+  "lang": "he",
+  "title": {
+    "he": "טחינה ירוקה",
+    "en": "Green tahini"
+  },
+  "summary": {
+    "he": "טחינה עם המון פטרוזיליה וכוסברה. חמש דקות במעבד מזון, ומתאימה לכל דבר.",
+    "en": "Tahini blended with a lot of parsley and cilantro. Five minutes in a food processor and it goes on everything."
+  },
+  "cuisine": "israeli",
+  "course": "starter",
+  "main": [
+    "vegetables"
+  ],
+  "diet": [
+    "vegan",
+    "gluten-free",
+    "parve"
+  ],
+  "effort": 1,
+  "time": {
+    "prep": 5,
+    "cook": 0,
+    "total": 5
+  },
+  "servings": 6,
+  "tags": {
+    "he": [
+      "מטבלים",
+      "חמש דקות"
+    ],
+    "en": [
+      "dips",
+      "five minutes"
+    ]
+  },
+  "ingredients": [
+    {
+      "items": [
+        {
+          "q": 1,
+          "u": "cup",
+          "n": {
+            "he": "טחינה גולמית",
+            "en": "raw tahini"
+          }
+        },
+        {
+          "q": 0.75,
+          "u": "cup",
+          "n": {
+            "he": "מים קרים",
+            "en": "cold water"
+          }
+        },
+        {
+          "q": 1,
+          "u": "bunch",
+          "n": {
+            "he": "פטרוזיליה",
+            "en": "parsley"
+          }
+        },
+        {
+          "q": 0.5,
+          "u": "bunch",
+          "n": {
+            "he": "כוסברה",
+            "en": "cilantro"
+          }
+        },
+        {
+          "q": 1,
+          "n": {
+            "he": "לימון, סחוט",
+            "en": "lemon, juiced"
+          }
+        },
+        {
+          "q": 1,
+          "u": "clove",
+          "n": {
+            "he": "שום",
+            "en": "garlic"
+          }
+        },
+        {
+          "q": 0.75,
+          "u": "tsp",
+          "n": {
+            "he": "מלח",
+            "en": "salt"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "he": "טוחנים במעבד מזון את הפטרוזיליה, הכוסברה, השום והלימון עד שהעלים קצוצים דק.",
+        "en": "Blend the parsley, cilantro, garlic and lemon in a food processor until the leaves are finely chopped."
+      },
+      "uses": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "text": {
+        "he": "מוסיפים את הטחינה והמלח, ומזליפים את המים בהדרגה תוך כדי טחינה עד שהמרקם חלק וסמיך.",
+        "en": "Add the tahini and salt, then drizzle in the water while blending until smooth and thick."
+      },
+      "uses": [
+        0,
+        1,
+        6
+      ]
+    },
+    {
+      "text": {
+        "he": "טועמים ומתקנים מלח ולימון. נשמרת שלושה ימים במקרר.",
+        "en": "Taste and adjust the salt and lemon. Keeps for three days in the fridge."
+      },
+      "uses": [
+        4,
+        6
+      ]
+    }
+  ],
+  "score": 0,
+  "createdAt": "2026-11-22T00:00:00.000Z",
+  "updatedAt": "2026-11-22T00:00:00.000Z",
+  "author": "seed"
+}

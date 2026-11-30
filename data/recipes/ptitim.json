@@ -1,0 +1,138 @@
+{
+  "id": "ptitim",
+  "lang": "he",
+  "title": {
+    "he": "פתיתים עם בצל",
+    "en": "Ptitim with onion"
+  },
+  "summary": {
+    "he": "פתיתים קלויים עם בצל מטוגן. התוספת שכל ילד בישראל מכיר.",
+    "en": "Toasted Israeli couscous with fried onion — the side dish every Israeli kid knows."
+  },
+  "cuisine": "israeli",
+  "course": "side",
+  "main": [
+    "pasta"
+  ],
+  "diet": [
+    "vegan",
+    "parve"
+  ],
+  "effort": 1,
+  "time": {
+    "prep": 5,
+    "cook": 15,
+    "total": 20
+  },
+  "servings": 4,
+  "tags": {
+    "he": [
+      "ילדים",
+      "ערב חול"
+    ],
+    "en": [
+      "kids",
+      "weeknight"
+    ]
+  },
+  "ingredients": [
+    {
+      "items": [
+        {
+          "q": 1.5,
+          "u": "cup",
+          "n": {
+            "he": "פתיתים",
+            "en": "ptitim (Israeli couscous)"
+          }
+        },
+        {
+          "q": 1,
+          "n": {
+            "he": "בצל, קצוץ",
+            "en": "onion, chopped"
+          }
+        },
+        {
+          "q": 2,
+          "u": "tbsp",
+          "n": {
+            "he": "שמן",
+            "en": "vegetable oil"
+          }
+        },
+        {
+          "q": 2.25,
+          "u": "cup",
+          "n": {
+            "he": "מים רותחים",
+            "en": "boiling water"
+          }
+        },
+        {
+          "q": 1,
+          "u": "tsp",
+          "n": {
+            "he": "מלח",
+            "en": "salt"
+          }
+        },
+        {
+          "q": 0.5,
+          "u": "tsp",
+          "n": {
+            "he": "פפריקה",
+            "en": "paprika"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "he": "מטגנים את הבצל בשמן עד שהוא שקוף ומזהיב.",
+        "en": "Fry the onion in the oil until translucent and golden."
+      },
+      "timer": 300,
+      "uses": [
+        1,
+        2
+      ]
+    },
+    {
+      "text": {
+        "he": "מוסיפים את הפתיתים וקולים תוך ערבוב עד שהם מקבלים צבע.",
+        "en": "Add the ptitim and toast, stirring, until lightly browned."
+      },
+      "timer": 180,
+      "uses": [
+        0
+      ]
+    },
+    {
+      "text": {
+        "he": "מוסיפים מים רותחים, מלח ופפריקה, מכסים ומבשלים על אש נמוכה עד שהמים נספגים.",
+        "en": "Add the boiling water, salt and paprika, cover and cook on low until the water is absorbed."
+      },
+      "timer": 600,
+      "uses": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "text": {
+        "he": "מכבים, משאירים מכוסה חמש דקות ומפרידים במזלג.",
+        "en": "Turn off the heat, leave covered for five minutes and fluff with a fork."
+      },
+      "timer": 300,
+      "uses": []
+    }
+  ],
+  "score": 0,
+  "createdAt": "2026-11-30T00:00:00.000Z",
+  "updatedAt": "2026-11-30T00:00:00.000Z",
+  "author": "seed"
+}
