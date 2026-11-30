@@ -191,9 +191,16 @@ legend { font-weight: 600; margin-block-end: 8px; font-size: .92rem; }
 .step.done .num { color: var(--olive); }
 .timer-chip { grid-column: 2; justify-self: start; display: inline-flex; gap: 6px; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--saffron); background: transparent; font-weight: 600; font-size: .88rem; }
 .source { font-size: .88rem; color: var(--ink-2); }
-.step-img { grid-column: 2; inline-size: 100%; max-inline-size: 420px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-sm); }
 .media-pick { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .media-pick select { min-height: var(--tap); border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--card); padding: 0 10px; }
+#bm-out { inline-size: 100%; display: grid; gap: 10px; }
+.bm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.bm-item { position: relative; display: grid; gap: 4px; font-size: .8rem; }
+.bm-item img { inline-size: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-sm); background: var(--paper-2); }
+.bm-item input { position: absolute; inset-block-start: 6px; inset-inline-start: 6px; inline-size: 20px; block-size: 20px; }
+.bm-item:has(input:not(:checked)) img { opacity: .35; }
+.bm-item.failed { padding: 8px; border-radius: var(--r-sm); background: var(--paper-2); color: var(--ink-2); }
+.media-src { display: grid; gap: 6px; margin-block-start: 10px; } form.media-src { display: flex; gap: 8px; } .media-src input[type=url] { flex: 1; min-height: var(--tap); border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--card); padding: 0 10px; }
 .media-preview { display: grid; place-items: center; min-block-size: 200px; margin-block: 12px; background: var(--paper-2); border-radius: var(--r); overflow: hidden; }
 .media-preview img { inline-size: 100%; display: block; }
 .media-preview p { margin: 8px 12px; }
@@ -208,7 +215,6 @@ legend { font-weight: 600; margin-block-end: 8px; font-size: .92rem; }
 .cook { position: fixed; inset: 0; z-index: 60; background: var(--ink); color: var(--paper); display: flex; flex-direction: column; padding: calc(8px + var(--safe-t)) 16px calc(16px + var(--safe-b)); }
 @media (prefers-color-scheme: dark) { .cook { background: #120e0c; color: #f3ece2; } }
 .cook.has-bg { background: linear-gradient(rgba(18, 14, 12, .8), rgba(18, 14, 12, .9)), var(--cook-bg) center / cover; color: #f3ece2; }
-.cook-img { inline-size: 100%; max-block-size: 34vh; object-fit: cover; border-radius: var(--r); }
 .cook-top { display: flex; align-items: center; gap: 10px; }
 .progress { flex: 1; height: 6px; background: rgba(255, 255, 255, .15); border-radius: 999px; overflow: hidden; }
 .progress span { display: block; height: 100%; background: var(--saffron); border-radius: 999px; transition: inline-size .3s; }
@@ -286,6 +292,14 @@ legend { font-weight: 600; margin-block-end: 8px; font-size: .92rem; }
 .menu button { display: flex; align-items: center; gap: 12px; min-height: 52px; border: 0; background: none; text-align: start; font-size: 1rem; border-block-end: 1px solid var(--line); }
 .menu-label { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: .8rem; color: var(--ink-2); margin: 16px 0 4px; font-weight: 600; }
 .review ol { padding-inline-start: 22px; } .review li { margin-block-end: 10px; } .review p { margin: 0; }
+.diff-part { margin-block-end: 14px; } .diff-part h3 { font-family: var(--sans); font-size: .85rem; color: var(--ink-2); margin-block-end: 4px; }
+.diff-lines { list-style: none; margin: 0; padding: 0; font-size: .92rem; border-radius: var(--r-sm); overflow: hidden; }
+.diff-lines li { margin: 0; padding: 4px 10px; border-inline-start: 3px solid transparent; }
+.d-del, .diff-words del { background: color-mix(in srgb, #c0392b 14%, transparent); text-decoration: line-through; text-decoration-color: color-mix(in srgb, #c0392b 60%, transparent); }
+.d-add, .diff-words ins { background: color-mix(in srgb, var(--ok) 18%, transparent); text-decoration: none; }
+.d-del { border-inline-start-color: #c0392b !important; } .d-add { border-inline-start-color: var(--ok) !important; }
+.d-same { color: var(--ink-2); } .d-gap { color: var(--ink-2); font-style: italic; font-size: .8rem; text-align: center; }
+.diff-words { line-height: 1.7; }
 .cover-preview { width: 100%; border-radius: var(--r); background: var(--paper-2); }
 .confirm-text { font-size: 1.1rem; margin: 6px 0 18px; }
 .toast {

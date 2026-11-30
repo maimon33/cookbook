@@ -4,6 +4,7 @@ import { t, getLang, fmtMinutes, otherLang } from '../i18n.js';
 import { coverFor } from '../cover.js';
 import { formatItem, pick } from '../shared/units.js';
 import { languagesOf, toIndexEntry } from '../shared/recipe.js';
+import { recipeDiff } from '../shared/diff.js';
 import { startTimer } from '../timers.js';
 import { state as wakeState } from '../wakelock.js';
 
@@ -87,7 +88,6 @@ export function render(app, id) {
         <ol class="steps">${r.steps.map((s, i) => html`<li class="step ${v.doneSteps.has(i) ? 'done' : ''}" data-act="step" data-i="${i}">
           <button type="button" class="num" data-act="step" data-i="${i}" aria-pressed="${String(v.doneSteps.has(i))}" aria-label="${t('stepN', i + 1)}">${i + 1}</button>
           <p>${pick(s.text, lang)}</p>
-          ${s.image ? html`<img class="step-img" src="${mediaSrc(app, s.image)}" alt="" loading="lazy">` : ''}
           ${s.timer ? html`<button class="timer-chip" data-act="timer" data-i="${i}">${icon('timer', { size: 16 })} ${fmtMinutes(Math.round(s.timer / 60) || 1)}</button>` : ''}
         </li>`)}</ol>
         ${r.credits?.length ? html`<p class="source">${t('photosBy')}: ${r.credits.map((c, i) => html`${i ? ', ' : ''}<a href="${c.url}" target="_blank" rel="noopener noreferrer">${c.name}</a>`)} ${t('onUnsplash')}</p>` : ''}
@@ -226,13 +226,31 @@ async function aiRun(app, task, payload) {
   } catch (e) { busy(); toast(`${t('aiFailed')}: ${e.message}`, 'error'); }
 }
 
+const sectionLabel = (key, lang) => (key === 'title' || key === 'summary' ? t(`${key}${lang === 'he' ? 'He' : 'En'}`) : key === 'details' ? t('details') : `${t(key)} · ${t('langName')[lang]}`);
+
+function diffLines(ops) {
+  const rows = [];
+  for (let i = 0; i < ops.length;) {
+    let j = i;
+    while (j < ops.length && ops[j].t === '=') j++;
+    const same = j - i;
+    if (same > 2) {
+      if (i > 0) rows.push(html`<li class="d-same">${ops[i].v}</li>`);
+      rows.push(html`<li class="d-gap">${t('unchangedN', same - (i > 0) - (j < ops.length))}</li>`);
+      if (j < ops.length) rows.push(html`<li class="d-same">${ops[j - 1].v}</li>`);
+    } else for (let k = i; k < j; k++) rows.push(html`<li class="d-same">${ops[k].v}</li>`);
+    for (i = j; i < ops.length && ops[i].t !== '='; i++) rows.push(html`<li class="${ops[i].t === '-' ? 'd-del' : 'd-add'}">${ops[i].v}</li>`);
+  }
+  return html`<ul class="diff-lines">${rows}</ul>`;
+}
+
 function reviewSheet(app, proposed) {
-  const lang = getLang();
-  const other = otherLang();
+  const parts = recipeDiff(app.recipe, proposed);
   const s = sheet(html`<h2 class="sheet-title">${t('aiReview')}</h2>
     <div class="review">
-      <h3>${pick(proposed.title, lang)} <small>/ ${pick(proposed.title, other)}</small></h3>
-      <ol>${proposed.steps.map((st) => html`<li><p>${st.text?.[lang] || ''}</p><p class="muted">${st.text?.[other] || ''}</p>${st.timer ? html`<small>${icon('timer', { size: 14 })} ${fmtMinutes(Math.round(st.timer / 60) || 1)}</small>` : ''}</li>`)}</ol>
+      ${parts.length ? parts.map((p) => html`<section class="diff-part"><h3>${sectionLabel(p.key, p.lang)}</h3>
+        ${p.kind === 'words' ? html`<p class="diff-words" dir="${p.lang === 'en' ? 'ltr' : 'rtl'}">${p.ops.map((o) => (o.t === '=' ? o.v : o.t === '-' ? html`<del>${o.v}</del>` : html`<ins>${o.v}</ins>`))}</p>`
+          : html`<div dir="${p.lang === 'en' ? 'ltr' : p.lang === 'he' ? 'rtl' : 'auto'}">${diffLines(p.ops)}</div>`}</section>`) : html`<p class="muted">${t('noChanges')}</p>`}
     </div>
     <div class="sheet-actions"><button class="btn ghost" data-close>${t('discard')}</button><button class="btn primary" data-save>${t('save')}</button></div>`, { label: t('aiReview') });
   s.body.querySelector('[data-save]').addEventListener('click', () => { s.close(); saveAndShow(app, proposed); });
@@ -266,52 +284,73 @@ export const mediaSrc = (app, img) => (/^(https:|data:)/.test(img) ? img : `${ap
 /** "Get media": pick a slot and a source, step through candidates with "Next", save the one you like. */
 function mediaSheet(app) {
   const r = app.recipe;
-  const lang = getLang();
-  const st = { slot: 'image', step: 0, mode: 'ai', n: 0, out: null };
-  const slots = [['image', t('slotImage')], ['bg', t('slotBg')], ...r.steps.map((_, i) => [`step-${i}`, t('slotStep', i + 1)])];
+  const st = { slot: 'image', mode: 'ai', n: 0, out: null, provider: '' };
+  const slots = [['image', t('slotImage')], ['bg', t('slotBg')]];
   const s = sheet(html`<h2 class="sheet-title">${t('getMedia')}</h2>
     <div class="media-pick">
-      <select data-slot>${slots.map(([k, label]) => html`<option value="${k}">${label}</option>`)}</select>
-      <span class="seg">${[['ai', t('mediaAuto')], ['search', t('mediaSearch')]].map(([k, label]) => html`<button data-mode="${k}" class="${k === 'ai' ? 'on' : ''}" aria-pressed="${String(k === 'ai')}">${label}</button>`)}</span>
+      <select data-slot aria-label="${t('bmSlots')}">${slots.map(([k, label]) => html`<option value="${k}">${label}</option>`)}</select>
+      <span class="seg">${[['ai', t('mediaAuto')], ['search', t('mediaSearch')], ['file', t('mediaFile')], ['url', t('mediaUrl')]].map(([k, label]) => html`<button data-mode="${k}" class="${k === 'ai' ? 'on' : ''}" aria-pressed="${String(k === 'ai')}">${label}</button>`)}</span>
     </div>
-    <p class="muted small" data-steptext hidden></p>
+    <div class="media-src" data-src="ai"><select data-provider aria-label="${t('bmSource')}"><option value="">${t('bmPick')}</option></select></div>
+    <label class="media-src" data-src="file" hidden>${t('mediaFile')}<input type="file" accept="image/png,image/jpeg,image/webp" data-file></label>
+    <form class="media-src row" data-src="url" hidden><input type="url" dir="ltr" placeholder="https://…/photo.jpg" aria-label="${t('mediaUrl')}" data-url required><button class="btn">${t('mediaLoad')}</button></form>
     <div class="media-preview" aria-live="polite"></div>
-    <div class="sheet-actions"><button class="btn ghost" data-close>${t('discard')}</button><button class="btn" data-next>${t('mediaNext')}</button><button class="btn primary" data-save disabled>${t('save')}</button></div>`);
+    <div class="sheet-actions"><button class="btn ghost" data-close>${t('discard')}</button><button class="btn" data-go>${t('mediaGo')}</button><button class="btn" data-next hidden>${t('mediaNext')}</button><button class="btn primary" data-save disabled>${t('save')}</button></div>`);
   const $b = (q) => s.body.querySelector(q);
-  const fetchOne = async () => {
+  const status = app.aiStatus ? Promise.resolve(app.aiStatus) : app.api.aiStatus().then((x) => (app.aiStatus = x));
+  status.then((x) => {
+    $b('[data-provider]').insertAdjacentHTML('beforeend', html`${(x.media?.gemini || []).map((m) => html`<option value="gemini:${m}">Gemini · ${m}</option>`)}${x.media?.cloudflare ? html`<option value="cloudflare">Cloudflare · Workers AI</option>` : ''}`.s);
+  }).catch(() => {});
+  const reset = () => {
+    st.out = null; st.n = 0;
+    $b('[data-save]').disabled = true;
+    $b('[data-next]').hidden = true;
+    $b('[data-go]').hidden = !(st.mode === 'ai' || st.mode === 'search');
+    $b('[data-go]').textContent = st.mode === 'search' ? t('mediaSearchGo') : t('mediaGo');
+    s.body.querySelectorAll('[data-src]').forEach((el) => { el.hidden = el.dataset.src !== st.mode; });
+    $b('.media-preview').innerHTML = '';
+  };
+  // Nothing is generated until the admin presses a button: AI calls cost money.
+  const fetchOne = async (source) => {
+    if (st.mode === 'ai' && !st.provider) return toast(t('mediaPickModel'), 'error');
     st.out = null;
     $b('[data-save]').disabled = true;
     $b('.media-preview').innerHTML = '<div class="spinner"></div>';
     try {
-      const out = await app.api.media({ recipe: r, slot: st.slot, step: st.step, mode: st.mode, n: st.n });
+      const out = await app.api.media({ recipe: r, slot: st.slot, mode: st.mode, n: st.n, source, provider: st.mode === 'ai' ? st.provider : undefined });
       if (out.done) { $b('.media-preview').innerHTML = html`<p class="muted">${t('mediaNone')}</p>`.s; return; }
       st.out = out;
       $b('.media-preview').innerHTML = html`<img src="${out.url}" alt="">${out.credit ? html`<p class="muted small">${t('photosBy')}: ${out.credit.name} ${t('onUnsplash')}</p>` : ''}`.s;
       $b('[data-save]').disabled = false;
     } catch (e) { $b('.media-preview').innerHTML = html`<p class="muted">${t('aiFailed')}: ${e.message}</p>`.s; }
+    $b('[data-next]').hidden = !(st.mode === 'ai' || st.mode === 'search');
   };
-  $b('[data-slot]').addEventListener('change', (e) => {
-    const v = e.target.value;
-    st.slot = v.startsWith('step-') ? 'step' : v;
-    st.step = st.slot === 'step' ? Number(v.slice(5)) : 0;
-    st.n = 0;
-    $b('[data-steptext]').hidden = st.slot !== 'step';
-    $b('[data-steptext]').textContent = st.slot === 'step' ? pick(r.steps[st.step].text, lang) : '';
-    fetchOne();
-  });
+  $b('[data-slot]').addEventListener('change', (e) => { st.slot = e.target.value; reset(); });
   s.body.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => {
-    st.mode = b.dataset.mode; st.n = 0;
+    st.mode = b.dataset.mode;
     s.body.querySelectorAll('[data-mode]').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
-    fetchOne();
+    reset();
   }));
+  $b('[data-provider]').addEventListener('change', (e) => { st.provider = e.target.value; reset(); });
+  $b('[data-go]').addEventListener('click', () => { st.n = 0; fetchOne(); });
   $b('[data-next]').addEventListener('click', () => { st.n++; fetchOne(); });
+  $b('[data-file]').addEventListener('change', async (e) => { const f = e.target.files[0]; if (f) fetchOne(await shrinkImage(f)); });
+  $b('form[data-src="url"]').addEventListener('submit', (e) => { e.preventDefault(); fetchOne($b('[data-url]').value.trim()); });
   $b('[data-save]').addEventListener('click', () => {
     const { image, credit } = st.out;
-    const next = { ...r, steps: r.steps.map((x, i) => (st.slot === 'step' && i === st.step ? { ...x, image } : x)) };
-    if (st.slot !== 'step') next[st.slot] = image;
+    const next = { ...r, [st.slot]: image };
     if (credit && !(r.credits || []).some((c) => c.url === credit.url)) next.credits = [...(r.credits || []), credit];
     s.close();
     saveAndShow(app, next);
   });
-  fetchOne();
+  reset();
+}
+
+/** Phone photos are big: scale to ≤1600px JPEG so the upload fits the API body limit. */
+async function shrinkImage(file, max = 1600) {
+  const bmp = await createImageBitmap(file);
+  const k = Math.min(1, max / Math.max(bmp.width, bmp.height));
+  const c = Object.assign(document.createElement('canvas'), { width: Math.round(bmp.width * k), height: Math.round(bmp.height * k) });
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', 0.85);
 }

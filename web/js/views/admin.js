@@ -17,7 +17,7 @@ export function render(app) {
       ${st ? html`<ul class="status">
         ${line(t('aiPremium'), st.premium)}
         ${line(t('aiFree'), st.free)}
-        ${line(t('mediaAi'), { configured: !!st.media?.ai, provider: 'gemini', model: st.media?.ai })}
+        ${line(t('mediaAi'), { configured: !!st.media?.gemini?.length || st.media?.cloudflare, provider: st.media?.gemini?.length ? 'gemini' : 'cloudflare', model: st.media?.gemini?.join(' → ') || (st.media?.cloudflare ? 'workers-ai' : null) })}
         ${line(t('mediaStock'), { configured: !!st.media?.search, provider: 'unsplash', model: st.media?.search ? 'search' : null })}
         <li><span>${t('aiRules')}</span><span class="badge ok">${t('configured')}</span></li>
         <li><span>${t('publicAi')}</span><span class="badge">${t('viewersRulesOnly')}</span></li>
@@ -48,6 +48,21 @@ export function render(app) {
       <label class="check"><input type="checkbox" id="enrich-missing" checked> ${t('enrichOnlyMissing')}</label>
       <button class="btn primary" data-act="enrich">${icon('wand', { size: 18 })} ${t('enrichGo')}</button>`
         : html`<p class="muted">${st ? t('enrichNoAi') : ''}</p>`}
+    </div>
+
+    <h2 class="section-title">${t('bulkMedia')}</h2>
+    <div class="card-box" id="bulk-media">
+      <p class="help">${t('bulkMediaHelp')}</p>
+      <label>${t('enrichScope')}
+        <select id="bm-scope"><option value="">${t('allRecipes')}</option>${app.collections.map((c) => html`<option value="${c.id}">${pick(c.title, lang)}</option>`)}</select></label>
+      <label class="check"><input type="checkbox" id="bm-missing" checked> ${t('bmOnlyMissing')}</label>
+      <label>${t('bmSource')}
+        <select id="bm-source"><option value="">${t('bmPick')}</option>
+          ${(st?.media?.gemini || []).map((m) => html`<option value="gemini:${m}">Gemini · ${m}</option>`)}
+          ${st?.media?.cloudflare ? html`<option value="cloudflare">Cloudflare · Workers AI</option>` : ''}
+          ${st?.media?.search ? html`<option value="search">Unsplash · ${t('mediaSearch')}</option>` : ''}</select></label>
+      <button class="btn primary" data-act="bm-run">${icon('sparkle', { size: 18 })} ${t('bmRun')}</button>
+      <div id="bm-out" aria-live="polite"></div>
     </div>
 
     <h2 class="section-title">${t('data')}</h2>
@@ -117,6 +132,7 @@ export function mount(app, root) {
     if (app.recipe && ids.includes(app.recipe.id)) app.recipe = null;
     toast(t('doneCount', ok, fail), fail ? 'error' : 'info');
   });
+  app.on('bm-run', () => bulkMedia(app, root));
   app.on('reindex', async () => {
     try { const res = await app.api.reindex(); if (res.index) app.setIndex(res.index.recipes); toast(t('reindexed')); } catch (e) { toast(e.message, 'error'); }
   });
@@ -127,5 +143,63 @@ export function mount(app, root) {
   app.on('reset-demo', async () => {
     if (!(await confirmSheet(t('resetDemoConfirm'), t('resetDemo'), t('cancel')))) return;
     await app.api.reset(); location.hash = ''; location.reload();
+  });
+}
+
+/** Bulk "Get media": generate candidates for many recipes, then save only the ones left ticked. */
+async function bulkMedia(app, root) {
+  const source = $('#bm-source', root).value;
+  if (!source) return toast(t('bmPickFirst'), 'error');
+  const scope = $('#bm-scope', root).value;
+  const onlyMissing = $('#bm-missing', root).checked;
+  const inScope = scope ? new Set(app.collections.find((c) => c.id === scope)?.recipeIds) : null;
+  const ids = app.entries.filter((e) => !inScope || inScope.has(e.id)).map((e) => e.id);
+  const out = $('#bm-out', root);
+  const lang = getLang();
+  const recipes = new Map();
+  const results = [];
+  let stop = false;
+  out.innerHTML = html`<p class="row between"><span data-prog></span><button class="btn small ghost" data-stop>${t('bmStop')}</button></p><div class="bm-grid"></div>`.s;
+  out.querySelector('[data-stop]').addEventListener('click', () => { stop = true; });
+  const grid = out.querySelector('.bm-grid');
+  const prog = out.querySelector('[data-prog]');
+  let done = 0;
+  for (const id of ids) {
+    if (stop) break;
+    prog.textContent = t('progress', ++done, ids.length);
+    const r = await app.api.getRecipe(id).catch(() => null);
+    if (!r || (onlyMissing && r.image)) continue;
+    recipes.set(id, r);
+    const label = pick(r.title, lang);
+    try {
+      const res = await app.api.media(source === 'search' ? { recipe: r, slot: 'image', mode: 'search', n: 0 } : { recipe: r, slot: 'image', mode: 'ai', provider: source });
+      if (res.done) throw new Error(t('mediaNone'));
+      results.push({ id, ...res });
+      grid.insertAdjacentHTML('beforeend', html`<label class="bm-item"><input type="checkbox" checked data-k="${results.length - 1}"><img src="${res.url}" alt="" loading="lazy"><span>${label}</span></label>`.s);
+    } catch (e) {
+      grid.insertAdjacentHTML('beforeend', html`<div class="bm-item failed"><span>${label}</span><small>${e.message}</small></div>`.s);
+    }
+  }
+  prog.textContent = t('bmFound', results.length);
+  out.querySelector('[data-stop]').remove();
+  if (!results.length) return;
+  const save = document.createElement('button');
+  save.className = 'btn primary';
+  save.textContent = t('bmSave');
+  out.append(save);
+  save.addEventListener('click', async () => {
+    const picked = [...grid.querySelectorAll('[data-k]:checked')].map((x) => results[Number(x.dataset.k)]);
+    let ok = 0, fail = 0;
+    save.disabled = true;
+    for (const { id, image, credit } of picked) {
+      const r = recipes.get(id);
+      const next = { ...r, image };
+      if (credit && !(r.credits || []).some((c) => c.url === credit.url)) next.credits = [...(r.credits || []), credit];
+      try { app.upsertEntry((await app.api.saveRecipe(next)).recipe); ok++; } catch (e) { fail++; console.warn(`[bulk media] ${id}: ${e.message}`); }
+      save.textContent = t('progress', ok + fail, picked.length);
+    }
+    if (app.recipe && picked.some((x) => x.id === app.recipe.id)) app.recipe = null;
+    toast(t('doneCount', ok, fail), fail ? 'error' : 'info');
+    out.innerHTML = '';
   });
 }
