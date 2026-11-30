@@ -1,8 +1,8 @@
 /* Cookbook — mobile-first, RTL-first. Logical properties everywhere so LTR just works. */
 :root {
-  /* market-sign palette: lime-washed wall, za'atar ink, sumac, turmeric */
-  --paper: #eef0e8; --paper-2: #e1e5d8; --card: #ffffff; --ink: #1d2b26; --ink-2: #55625b; --line: rgba(29, 43, 38, .16);
-  --tomato: #9b2242; --tomato-ink: #fff; --olive: #5e7a3a; --saffron: #f2b705; --ok: #3f7a4a;
+  /* warm kitchen palette: cream, dark brown, terracotta, olive */
+  --paper: #faf5ec; --paper-2: #f0e7d6; --card: #fffdf8; --ink: #2b211b; --ink-2: #6b5d52; --line: rgba(43, 33, 27, .16);
+  --tomato: #b4472a; --tomato-ink: #fff; --olive: #5f7233; --saffron: #e0982e; --ok: #4e7a3a;
   --display: 'Karantina', 'Assistant', system-ui, sans-serif;
   --sans: 'Assistant', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
   --r: 14px; --r-sm: 10px; --tap: 44px;
@@ -12,8 +12,8 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #121a17; --paper-2: #1f2a25; --card: #18221e; --ink: #e8ede6; --ink-2: #a5b1aa; --line: rgba(232, 237, 230, .16);
-    --tomato: #ec7a96; --tomato-ink: #121a17; --olive: #9cb86a; --saffron: #f5c53a;
+    --paper: #1a1512; --paper-2: #261f1a; --card: #211b17; --ink: #f3ece2; --ink-2: #b8a99a; --line: rgba(243, 236, 226, .16);
+    --tomato: #e88a68; --tomato-ink: #1a1512; --olive: #a8bb6e; --saffron: #f0b552;
   }
 }
 
@@ -120,6 +120,9 @@ legend { font-weight: 600; margin-block-end: 8px; font-size: .92rem; }
 .card:active { transform: scale(.98); }
 .card-cover { aspect-ratio: 4 / 3; overflow: hidden; background: var(--paper-2); border-radius: var(--r-sm); }
 .cover { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sign { container-type: size; display: flex; align-items: center; background: var(--bg); color: var(--fg); overflow: hidden; }
+.sign .sign-t { font: 700 min(19cqi, 30cqh)/.92 var(--display); color: inherit; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; text-wrap: balance; margin-inline: 9cqi; padding-block: .08em; }
+.sign.long .sign-t { font-size: min(14cqi, 22cqh); }
 .card-body { padding: 8px 2px 4px; display: grid; gap: 4px; }
 .card-title { font-family: var(--sans); font-size: 1.05rem; font-weight: 700; line-height: 1.25; }
 .card-meta { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: .78rem; color: var(--ink-2); align-items: center; }
@@ -188,6 +191,12 @@ legend { font-weight: 600; margin-block-end: 8px; font-size: .92rem; }
 .step.done .num { color: var(--olive); }
 .timer-chip { grid-column: 2; justify-self: start; display: inline-flex; gap: 6px; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--saffron); background: transparent; font-weight: 600; font-size: .88rem; }
 .source { font-size: .88rem; color: var(--ink-2); }
+.step-img { grid-column: 2; inline-size: 100%; max-inline-size: 420px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-sm); }
+.media-pick { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.media-pick select { min-height: var(--tap); border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--card); padding: 0 10px; }
+.media-preview { display: grid; place-items: center; min-block-size: 200px; margin-block: 12px; background: var(--paper-2); border-radius: var(--r); overflow: hidden; }
+.media-preview img { inline-size: 100%; display: block; }
+.media-preview p { margin: 8px 12px; }
 .fab {
   position: fixed; z-index: 35; inset-inline-end: 16px; inset-block-end: calc(var(--nav-h) + var(--safe-b) + 14px);
   display: inline-flex; align-items: center; gap: 8px; min-height: 56px; padding: 0 22px; border-radius: 999px; border: 0;
@@ -197,7 +206,9 @@ legend { font-weight: 600; margin-block-end: 8px; font-size: .92rem; }
 
 /* ---------- cook mode ---------- */
 .cook { position: fixed; inset: 0; z-index: 60; background: var(--ink); color: var(--paper); display: flex; flex-direction: column; padding: calc(8px + var(--safe-t)) 16px calc(16px + var(--safe-b)); }
-@media (prefers-color-scheme: dark) { .cook { background: #0b110e; color: #e8ede6; } }
+@media (prefers-color-scheme: dark) { .cook { background: #120e0c; color: #f3ece2; } }
+.cook.has-bg { background: linear-gradient(rgba(18, 14, 12, .8), rgba(18, 14, 12, .9)), var(--cook-bg) center / cover; color: #f3ece2; }
+.cook-img { inline-size: 100%; max-block-size: 34vh; object-fit: cover; border-radius: var(--r); }
 .cook-top { display: flex; align-items: center; gap: 10px; }
 .progress { flex: 1; height: 6px; background: rgba(255, 255, 255, .15); border-radius: 999px; overflow: hidden; }
 .progress span { display: block; height: 100%; background: var(--saffron); border-radius: 999px; transition: inline-size .3s; }
@@ -209,7 +220,7 @@ legend { font-weight: 600; margin-block-end: 8px; font-size: .92rem; }
 .cook .ing-list.compact .ing { border-color: rgba(255, 255, 255, .15); padding: 7px 0; grid-template-columns: auto 1fr; }
 .cook .ing-list.compact .tick { display: none; }
 .cook-timer { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; min-height: 64px; padding: 0 24px; border-radius: 999px; border: 2px solid var(--saffron); background: transparent; color: inherit; font-size: 1.15rem; font-weight: 700; }
-.cook-timer.running { background: var(--saffron); color: #1d2b26; border-color: transparent; }
+.cook-timer.running { background: var(--saffron); color: #2b211b; border-color: transparent; }
 .cook-timer .clock { font-variant-numeric: tabular-nums; font-size: 1.6rem; }
 .cook-timer.ringing { animation: pulse .8s infinite; }
 @keyframes pulse { 50% { transform: scale(1.06); } }

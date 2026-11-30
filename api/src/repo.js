@@ -51,6 +51,7 @@ export function createRepo(storage, config) {
       const buf = data[2] ? Buffer.from(data[3], 'base64') : Buffer.from(decodeURIComponent(data[3]));
       return putImage(buf, ext, id);
     }
+    if (/^https:\/\/images\.unsplash\.com\//.test(image)) return image; // Unsplash requires hotlinking
     if (/^https:\/\//.test(image)) {
       try {
         const { buffer, contentType } = await safeFetch(image, { accept: 'image/*', maxBytes: 6 * 1024 * 1024 });
@@ -73,6 +74,9 @@ export function createRepo(storage, config) {
     }
     recipe.image = await localizeImage(recipe.image, recipe.id);
     if (!recipe.image) delete recipe.image;
+    recipe.bg = await localizeImage(recipe.bg, `${recipe.id}-bg`);
+    if (!recipe.bg) delete recipe.bg;
+    for (const s of recipe.steps) { if (s.image) s.image = await localizeImage(s.image, `${recipe.id}-step`); if (!s.image) delete s.image; }
     await writeJson(`recipes/${recipe.id}.json`, recipe, true);
     const idx = await getIndex();
     await writeIndex([toIndexEntry(recipe), ...idx.recipes.filter((e) => e.id !== recipe.id)]);

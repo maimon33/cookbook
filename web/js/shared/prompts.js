@@ -87,7 +87,7 @@ export function promptCoverSvg(recipe) {
     user: `Draw a cover illustration for "${recipe.title?.en || recipe.title?.he}" (${recipe.cuisine || ''} ${recipe.course || ''}).
 Main ingredients: ${flatIngredients(recipe).slice(0, 8).map((i) => i.n?.en || i.n?.he).join(', ')}.
 Constraints: one <svg> element, viewBox="0 0 800 600", no text, no <script>, no external references, no <image>, no filters heavier than a soft shadow.
-Use a warm, limited palette (lime-wash #eef0e8 background, sumac #9b2242, za'atar green #5e7a3a, turmeric #f2b705, ink #1d2b26), bold simple shapes, top-down or 3/4 view of the finished dish.
+Use a warm, limited palette (cream #faf5ec background, terracotta #b4472a, olive #5f7233, amber #e0982e, dark brown #2b211b), bold simple shapes, top-down or 3/4 view of the finished dish.
 Reply with the SVG only.`,
   };
 }

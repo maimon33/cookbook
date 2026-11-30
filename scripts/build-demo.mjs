@@ -42,7 +42,7 @@ const html = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ספר המתכונים · דמו</title>
-<meta name="theme-color" content="#eef0e8">
+<meta name="theme-color" content="#faf5ec">
 <link rel="icon" href="${icon}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

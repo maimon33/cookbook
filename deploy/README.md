@@ -16,7 +16,7 @@ Push to `main` → `.github/workflows/deploy.yml`:
 | Host | `i-0103a5cecf6618658` (eu-central-1). Host networking, so the container can use the instance role. |
 | Data | `s3://maimons-cookbook-data/data/` (private, versioned) |
 | Auth | Cloudflare Access app on `cookbook.maimons.dev/api*` only. The rest of the site is public. |
-| Secrets | `/opt/cookbook/.env` on the host (not in git, not in Secrets Manager) |
+| Secrets & settings | Secrets Manager `/platform/prod/cookbook/runtime` (JSON: API keys, `ADMIN_EMAILS`, `ACCESS_*`, AI providers/models), written to `/opt/cookbook/secrets.env` by `deploy.sh` on every deploy. Change a value: `aws secretsmanager put-secret-value`, then redeploy |
 
 ## One-time setup
 
@@ -56,23 +56,15 @@ Push to `main` → `.github/workflows/deploy.yml`:
    BUCKET=maimons-cookbook-data ./deploy/seed-s3.sh
    ```
 
-3. **Host env file**, readable by root only:
+3. **Runtime settings** go in Secrets Manager as one JSON object. `deploy.sh` writes it to `/opt/cookbook/secrets.env` (root-only) on every deploy:
    ```sh
-   aws ssm start-session --target i-0103a5cecf6618658
-   sudo install -d -m 700 /opt/cookbook
-   sudo install -m 600 /dev/null /opt/cookbook/.env
-   sudoedit /opt/cookbook/.env
+   aws secretsmanager put-secret-value --region eu-central-1 --secret-id /platform/prod/cookbook/runtime --secret-string file://cookbook-runtime.json
    ```
-   Contents:
+   Keys:
    ```
-   ADMIN_EMAILS=you@example.com
-   ACCESS_TEAM_DOMAIN=https://<team>.cloudflareaccess.com
-   ACCESS_AUD=<AUD tag of the "cookbook /api" Access app>
-   ANTHROPIC_API_KEY=sk-ant-...
-   AI_FREE_PROVIDER=anthropic
-   AI_FREE_MODEL=claude-haiku-5-5
-   AI_PREMIUM_PROVIDER=anthropic
-   AI_PREMIUM_MODEL=claude-sonnet-5-5
+   ADMIN_EMAILS, ACCESS_TEAM_DOMAIN, ACCESS_AUD,
+   ANTHROPIC_API_KEY, AI_FREE_PROVIDER, AI_FREE_MODEL, AI_PREMIUM_PROVIDER, AI_PREMIUM_MODEL,
+   GEMINI_API_KEY, GEMINI_IMAGE_MODEL, UNSPLASH_ACCESS_KEY
    ```
    Port, storage, bucket and region are set in `docker-compose.prod.yml`.
 

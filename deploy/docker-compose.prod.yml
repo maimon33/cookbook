@@ -1,14 +1,15 @@
 # Production on the shared maimons-infra host (Frankfurt), started by deploy/deploy.sh.
 # Host networking: the instance's metadata hop limit is 1, so only host-network processes can use the
 # instance role for S3. The app binds to 127.0.0.1:3005 only; the shared Cloudflare tunnel routes
-# cookbook.maimons.dev there. Secrets live in /opt/cookbook/.env on the host (see deploy/README.md).
+# cookbook.maimons.dev there. Runtime settings and API keys come from Secrets Manager (/platform/prod/cookbook/runtime)
+# via deploy.sh into /opt/cookbook/secrets.env (see deploy/README.md).
 services:
   cookbook:
     container_name: cookbook
     image: "${ECR_REGISTRY}/cookbook:${IMAGE_TAG}"
     network_mode: host
     restart: always
-    env_file: /opt/cookbook/.env
+    env_file: /opt/cookbook/secrets.env
     environment:
       NODE_ENV: production
       HOST: 127.0.0.1

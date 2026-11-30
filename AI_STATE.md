@@ -14,27 +14,31 @@
 - `deploy/docker-compose.ec2.yml` → older stand-alone EC2 setup with its own tunnel (not used on the shared host)
 - `api/src/importer.js` → single-page import (JSON-LD + page text) and `crawlSite` (same-origin BFS, ≤50 pages, SSRF-safe via `safeFetch`)
 - `scripts/import-moms.mjs` → one-off importer for tweizer1983.github.io/moms-recipes (recipes are a JS literal in the site's bundle; evaluated in `vm` only after a no-calls check)
+- `api/src/media.js` → "Get media" (`POST /api/admin/media`): per-slot prompts, Gemini image API (cover sent as reference for bg/step), Cloudflare fallback, Unsplash search
 - `web/js/views/tags.js` (`#tags`), `web/js/views/coledit.js` (`#col-<id>`, `#col-new`) → admin tag manager and collection editor
 
 ## Conventions / decisions
 - AI engine is Anthropic for both tiers: free = `claude-haiku-5-5`, premium = `claude-sonnet-5-5`.
 - `ANTHROPIC_API_KEY` is shared by any tier whose provider is `anthropic`; `AI_<TIER>_API_KEY` overrides per tier.
-- The key lives in `.env` both locally and on the host (`/opt/cookbook/.env`, no Secrets Manager).
+- Secrets/settings: locally in `.env`. Prod: everything (API keys, `ADMIN_EMAILS`, `ACCESS_*`, AI providers/models, `GEMINI_IMAGE_MODEL`) lives in Secrets Manager `/platform/prod/cookbook/runtime` (one JSON object); `deploy/deploy.sh` writes it to `/opt/cookbook/secrets.env` (600) on every deploy, the container's only env file. Host role read access comes from maimons-infra `service_secret_names`. `/opt/cookbook/.env` on the host is no longer read (kept as a backup).
 - Prod: `cookbook.maimons.dev` on host `i-0103a5cecf6618658`, container `cookbook`, host networking on `127.0.0.1:3005` (`HOST` env). Host networking is needed because the instance metadata hop limit is 1. Data in `s3://maimons-cookbook-data/data/`. Access protects only `/api*`.
 - Storage default: `fs` locally, `s3` when `NODE_ENV=production` (requires `S3_BUCKET`).
 - Local `app-prod` compose profile pins `STORAGE=fs` (no working local S3 emulator).
 - `npm run dev` loads `.env` via `node --env-file-if-exists`.
 
-## Visual design (market-sign style)
-- Palette tokens in `web/app.css` `:root`: lime-wash `#eef0e8`, za'atar ink `#1d2b26`, sumac `#9b2242` (var name `--tomato`), turmeric `#f2b705` (`--saffron`), za'atar green `#5e7a3a` (`--olive`). Old var names kept to avoid churn.
+## Visual design (warm kitchen palette, market-sign covers)
+- Palette tokens in `web/app.css` `:root`: cream `#faf5ec`, dark brown `#2b211b`, terracotta `#b4472a` (var name `--tomato`), amber `#e0982e` (`--saffron`), olive `#5f7233` (`--olive`). Old var names kept to avoid churn. Terracotta/olive were darkened from `#c2502e`/`#6b7f3a` to pass 4.5:1 on cream.
 - Fonts (Google Fonts): Karantina 700 = `--display` (headlines, recipe titles, step numbers); Assistant = `--sans` (body). `web/fonts/*.woff2` are unused.
-- Generated covers (`web/js/cover.js`) render the recipe name as a painted sign; sizing uses a per-glyph width estimate (`GLYPH`) tuned for Karantina Hebrew.
+- Generated covers (`web/js/cover.js`) are HTML `.sign` divs (not SVG): `container-type: size`, text sized in `cqi`/`cqh` so every tile of the same size gets the same type size (two tiers: titles > 16 chars use `.long`), max 3 lines with ellipsis, never cropped. Sign text uses class `.sign-t` because `.tile span` would otherwise restyle it.
 - Focus ring uses `--tomato` (turmeric fails contrast on the light background).
 - `sheet()` in `web/js/ui.js` is a native `<dialog>` opened with `showModal()` (`closedby="any"` + pointer fallback for Safari); buttons with `data-close` close it.
 - `#toast` lives in `index.html` as `popover="manual"` + `role="status"`; `toast()` re-shows it so it stacks above an open sheet.
+- Cook mode: a tap anywhere on the step area (not on a button/link, not while text is selected) advances to the next step.
 - The `html` template helper renders `false` as an empty string: boolean ARIA values must be wrapped in `String(...)`.
 
 - AI task `enrich` (admin page → "השלמה עם AI") fills time/servings/effort/taxonomy only where missing, unions tags, replaces steps with the model's split steps, adds English; Hebrew text is kept. Without an AI key the admin page shows a note instead of the button.
+- Recipe media fields: `image` = header + card thumbnail (one image), `bg` = cook-mode background, `steps[i].image`, `credits` = Unsplash photographers. All are localized into `images/` on save except `images.unsplash.com` URLs (Unsplash API rules require hotlinking).
+- "Get media" keys: `GEMINI_API_KEY` (+ optional `GEMINI_IMAGE_MODEL`: comma-separated, tried in order, default `gemini-3.1-flash-image,gemini-3.1-flash-lite-image,gemini-2.5-flash-image`; then Cloudflare if configured; all names confirmed to exist 2026-11-30), `UNSPLASH_ACCESS_KEY`. Each "Next" in AI mode stores a new file in `images/` even if discarded (no cleanup). The Unsplash download ping fires on preview, not on save.
 - Tag rename to an existing tag = merge; empty target = delete (`POST /api/admin/tags`). Tags live per language (`tags.he` / `tags.en`).
 - Imported recipes credit the source in `source` + `author`; the `moms-recipes` collection description credits the site owner.
 
@@ -54,7 +58,7 @@
 ### 2026-11-29 — Market-sign visual redesign
 - New palette, Karantina + Assistant fonts, flat cards, sign-style generated covers, home tagline moved under the headline.
 - Also updated `manifest.webmanifest`, `scripts/build-demo.mjs` fonts/theme color, AI cover palette in `js/shared/prompts.js`.
-- Open: collection tiles crop sign text in non-4:3 cells; cook mode and sheets not screenshot-verified.
+- Open: cook mode and sheets not screenshot-verified. (Collection-tile cropping fixed 2026-11-30.)
 
 ### 2026-11-30 — Accessibility fixes from modern-web-guidance review
 - Sheets → native dialog; ingredient rows and step numbers are `aria-pressed` toggle buttons; recipe tabs have linked tabpanels + arrow keys + underline marker; quick chips expose `aria-pressed`; toast region present on load; servings/nav labels localized.
@@ -82,3 +86,20 @@
   - A stale tfstate lock (2026-09-23) blocks normal plans.
   - A full apply carries unrelated drift (t3.large resize, monitoring teardown).
 - Host prep (2026-11-30): `Services` tag now includes `cookbook`; `/opt/cookbook/.env` created via SSM with ADMIN_EMAILS + ACCESS_TEAM_DOMAIN (muddy-violet-0950). `ACCESS_AUD` set from the "cookbook /api" Access app. The Access module destination uri must equal the domain (no trailing `*`), or Cloudflare returns 12130. AWS profile is `maimon` (no `maimon33` profile exists).
+- Live 2026-11-30: first push to main (59663a6) deployed end to end; https://cookbook.maimons.dev serves 97 recipes from S3, `/api/*` behind Access. Commits use repo-local author maimon33@gmail.com (repo is public).
+
+### 2026-11-30 — Warm kitchen palette, HTML sign covers, tap-to-next in cook mode
+- Palette A (cream/brown/terracotta/olive) across CSS, theme-color, manifest, demo build, cover palettes, AI-cover prompt.
+- Covers rewritten from fixed 4:3 SVG (cropped by `slice`, per-tile font fitting) to container-query HTML signs.
+- Open: signs whose background is the light palette color blend into the cream page (no edge); full home page hangs headless Chrome screenshots (use an isolated test page).
+
+### 2026-11-30 — "Get media" (AI + stock images per recipe)
+- Admin menu → "תמונות למתכון": slot (main/background/step N) × mode (AI/search), "אחרת" = next candidate, save writes the field.
+- Cook mode shows `bg` (dimmed) and step images; recipe page shows step images + photo credits. Tests: `test/media.test.js` (stubbed Gemini/Unsplash).
+- Open: no live key tested yet; the old "איור שער" (SVG cover) menu item still exists alongside; separate thumbnail slot not built (thumbnail = main image).
+
+### 2026-11-30 — Prod API keys moved to Secrets Manager
+- maimons-infra: `cookbook/runtime` added to `service_secret_names` (local.auto.tfvars) → secret `/platform/prod/cookbook/runtime` + host role read access (targeted apply, TF 1.10). Same apply deleted the unused `monitoring` ECR repo (images deleted first, user-approved) and codified the live `s3:ListBucket` on `maimons-infra` in `modules/identity`.
+- Secret populated with the 3 keys from local `.env`; host verified it can read it (`jq` present).
+- Then moved all host `.env` settings (ADMIN_EMAILS, ACCESS_*) plus AI provider/model lines into the same secret (11 keys); deploy no longer requires `/opt/cookbook/.env`.
+- Open: takes effect on the next deploy (nothing pushed yet); delete host `.env` once a deploy has succeeded.

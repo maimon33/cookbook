@@ -91,6 +91,8 @@ export class DemoApi {
     };
   }
 
+  async media() { throw new Error('Not available in the demo'); }
+
   async ai(task, payload) {
     this.#guard(); // models are for admins only — viewers get the local rules engine
     if (payload.url) { const e = new Error('demo-no-url'); e.code = 'demo-no-url'; throw e; }
