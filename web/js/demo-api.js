@@ -12,13 +12,14 @@ export class DemoApi {
     const saved = load();
     this.recipes = new Map((saved?.recipes || seed.recipes).map((r) => [r.id, r]));
     this.collections = saved?.collections || seed.collections;
+    this.texts = saved?.texts || {};
     this.role = saved?.role || 'admin';
     this.sample = null;
     this.sampleReady = globalThis.claude?.use ? globalThis.claude.use('sample').then((s) => (this.sample = s)).catch(() => null) : Promise.resolve(null);
   }
 
   #persist() {
-    try { localStorage.setItem(KEY, JSON.stringify({ recipes: [...this.recipes.values()], collections: this.collections, role: this.role })); } catch { /* storage unavailable */ }
+    try { localStorage.setItem(KEY, JSON.stringify({ recipes: [...this.recipes.values()], collections: this.collections, texts: this.texts, role: this.role })); } catch { /* storage unavailable */ }
   }
   #index() { return buildIndex([...this.recipes.values()]); }
   #me() {
@@ -28,7 +29,7 @@ export class DemoApi {
   #guard() { if (this.role !== 'admin') { const e = new Error('Admins only'); e.status = 403; throw e; } }
 
   async boot() {
-    return { index: this.#index(), taxonomy: this.seed.taxonomy, collections: this.collections, me: this.#me() };
+    return { index: this.#index(), taxonomy: this.seed.taxonomy, collections: this.collections, texts: this.texts, me: this.#me() };
   }
   async getRecipe(id) {
     const r = this.recipes.get(id);
@@ -58,6 +59,7 @@ export class DemoApi {
     this.#persist();
     return { recipe: r, index: this.#index() };
   }
+  async saveTexts(texts) { this.#guard(); this.texts = texts; this.#persist(); return { texts }; }
   async saveCollections(list) { this.#guard(); this.collections = list; this.#persist(); return { collections: list }; }
   async reindex() { this.#guard(); return { index: this.#index() }; }
   async tags() {

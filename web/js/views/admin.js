@@ -40,6 +40,9 @@ export function render(app) {
     <h2 class="section-title">${t('tags')}</h2>
     <div class="card-box"><a class="btn ghost" href="#tags">${icon('edit', { size: 18 })} ${t('manageTags')}</a></div>
 
+    <h2 class="section-title">${t('siteTexts')}</h2>
+    <div class="card-box"><a class="btn ghost" href="#texts">${icon('edit', { size: 18 })} ${t('siteTexts')}</a></div>
+
     <h2 class="section-title">${t('enrichTitle')}</h2>
     <div class="card-box">
       <p class="help">${t('enrichHelp')}</p>

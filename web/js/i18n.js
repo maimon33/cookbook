@@ -18,7 +18,7 @@ const DICT = {
     quickEasy: 'קל', quick30: 'עד 30 דק׳', collections: 'אוספים', allRecipes: 'כל המתכונים',
     min: 'דק׳', hr: 'שע׳', servings: 'מנות', effort: 'מאמץ',
     fewerServings: 'פחות מנות', moreServings: 'יותר מנות', stepN: (n) => `שלב ${n}`, navPrimary: 'ראשי',
-    tags: 'תגיות', tagsHe: 'תגיות בעברית (מופרדות בפסיק)', tagsEn: 'תגיות באנגלית (מופרדות בפסיק)', manageTags: 'ניהול תגיות', noTags: 'אין עדיין תגיות',
+    tags: 'תגיות', tagsHe: 'תגיות בעברית (מופרדות בפסיק)', tagsEn: 'תגיות באנגלית (מופרדות בפסיק)', manageTags: 'ניהול תגיות', siteTexts: 'טקסטים באתר', textsSearch: 'חיפוש טקסט, למשל כפי שהוא מופיע באתר', siteTextsHelp: 'כל טקסט באתר, בעברית ובאנגלית. שדה ריק = הטקסט המקורי (מופיע באפור). {1}, {2} מוחלפים במספר או בשם.', noTags: 'אין עדיין תגיות',
     tagsHelp: 'שינוי שם לתגית שכבר קיימת ממזג ביניהן. מחיקה מסירה את התגית מכל המתכונים.', rename: 'שינוי שם',
     tagsUpdated: (n) => `עודכנו ${n} מתכונים`, confirmDelTag: (tag, n) => `להסיר את התגית "${tag}" מ-${n} מתכונים?`,
     newCollection: 'אוסף חדש', editCollection: 'עריכת אוסף', colTitleHe: 'שם בעברית', colTitleEn: 'שם באנגלית', colDescHe: 'תיאור בעברית', colDescEn: 'תיאור באנגלית',
@@ -88,7 +88,7 @@ const DICT = {
     quickEasy: 'Easy', quick30: 'Under 30 min', collections: 'Collections', allRecipes: 'All recipes',
     min: 'min', hr: 'hr', servings: 'servings', effort: 'Effort',
     fewerServings: 'Fewer servings', moreServings: 'More servings', stepN: (n) => `Step ${n}`, navPrimary: 'Primary',
-    tags: 'Tags', tagsHe: 'Hebrew tags (comma-separated)', tagsEn: 'English tags (comma-separated)', manageTags: 'Manage tags', noTags: 'No tags yet',
+    tags: 'Tags', tagsHe: 'Hebrew tags (comma-separated)', tagsEn: 'English tags (comma-separated)', manageTags: 'Manage tags', siteTexts: 'Site texts', textsSearch: 'Search a text, e.g. as it appears on the site', siteTextsHelp: 'Every text on the site, in Hebrew and English. Empty = the built-in text (shown in grey). {1}, {2} are replaced by a number or name.', noTags: 'No tags yet',
     tagsHelp: 'Renaming to a tag that already exists merges them. Deleting removes the tag from every recipe.', rename: 'Rename',
     tagsUpdated: (n) => `Updated ${n} recipes`, confirmDelTag: (tag, n) => `Remove the tag "${tag}" from ${n} recipes?`,
     newCollection: 'New collection', editCollection: 'Edit collection', colTitleHe: 'Hebrew name', colTitleEn: 'English name', colDescHe: 'Hebrew description', colDescEn: 'English description',
@@ -143,6 +143,10 @@ const DICT = {
 };
 
 let lang = 'he';
+let texts = {};
+export const setTexts = (o) => { texts = o || {}; };
+export const textKeys = () => Object.keys(DICT.he).filter((k) => k !== 'dir' && ['string', 'function'].includes(typeof DICT.he[k]));
+export const defaultText = (l, key) => { const v = DICT[l][key]; return typeof v === 'function' ? v('{1}', '{2}', '{3}') : v; };
 export const LANG_LIST = Object.keys(DICT);
 export function getLang() { return lang; }
 export function setLang(l) {
@@ -157,6 +161,8 @@ export function initLang() {
   setLang(l || 'he'); // Hebrew-native: default he regardless of browser locale
 }
 export function t(key, ...args) {
+  const o = texts[lang]?.[key];
+  if (o) return o.replace(/\{(\d)\}/g, (_, i) => args[i - 1] ?? '');
   const v = DICT[lang][key] ?? DICT.he[key] ?? key;
   return typeof v === 'function' ? v(...args) : v;
 }

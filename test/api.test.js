@@ -80,3 +80,13 @@ test('admin can list, rename-merge and delete tags across recipes', async () => 
   assert.equal((await call('/api/admin/tags', { method: 'POST', body: { lang: 'xx', from: 'a' } })).status, 400);
   assert.equal((await call('/api/admin/crawl', { method: 'POST', body: { url: 'http://127.0.0.1/' } })).status, 400);
 });
+
+test('admin can save site texts; they are served from /data', async () => {
+  cookie = '';
+  assert.equal((await call('/api/texts', { method: 'PUT', body: { he: { heroTitle: 'x' } } })).status, 401);
+  cookie = (await call('/api/auth/dev', { method: 'POST', body: { email: 'chef@test' } })).headers.get('set-cookie').split(';')[0];
+  const r = await call('/api/texts', { method: 'PUT', body: { he: { heroTitle: ' שלום ', tagline: '', 'bad key': 'x' }, en: { results: '{1} dishes' }, xx: { a: 'b' } } });
+  assert.equal(r.status, 200);
+  assert.deepEqual((await r.json()).texts, { he: { heroTitle: 'שלום' }, en: { results: '{1} dishes' } });
+  assert.deepEqual(await (await call('/data/texts.json')).json(), { he: { heroTitle: 'שלום' }, en: { results: '{1} dishes' } });
+});

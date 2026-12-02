@@ -111,3 +111,9 @@
 - Bulk images (Admin): main image only, for all recipes or one collection, optionally only those missing one. Results are reviewed and only ticked ones are saved.
 - Per-step images removed (judged excessive): there is no `step` slot, and `steps[].image` is no longer kept. Slots: `image`, `bg`.
 - Open: the user saw a missing thumbnail after a new AI search. It could not be reproduced locally (search → save → header and home card both show the image).
+
+### 2026-12-02 — Site texts editor (every UI string, he/en)
+- `texts.json` in storage holds admin overrides `{he: {key: text}, en: {...}}`; loaded at boot, applied in `t()` before the built-in `i18n.js` dictionary. Empty = default. `{1}`, `{2}` in an override stand for the arguments of function-valued strings.
+- Admin page `#texts` (`web/js/views/texts.js`): all ~250 keys, searchable by key or visible text. `PUT /api/texts` (admin) sanitizes and saves.
+- ✎ shortcuts: home tagline → `#texts`; collection page header and collection tiles → collection editor.
+- Not covered: taxonomy labels (`taxonomy.json`: cuisines, effort…) and static `index.html` text.
