@@ -253,6 +253,9 @@ legend { font-weight: 600; margin-block-end: 8px; font-size: .92rem; }
 .check input { margin-block-start: .3em; inline-size: 18px; block-size: 18px; accent-color: var(--tomato); }
 .tag-row { display: grid; grid-template-columns: 1fr auto auto auto; align-items: center; gap: 8px; }
 .tag-row input { min-inline-size: 0; }
+.tx-list, .tx-list textarea { inline-size: 100%; }
+.tx-row { display: grid; gap: 4px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.texts-admin #tx-q { inline-size: 100%; margin-bottom: 12px; }
 .col-list { padding-inline-start: 1.4em; display: grid; gap: 4px; }
 .col-list li { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .col-found li { padding-block: 4px; border-block-end: 1px solid var(--line); }

@@ -36,13 +36,14 @@ export class HttpApi {
   }
 
   async boot() {
-    const [index, taxonomy, collections, me] = await Promise.all([
+    const [index, taxonomy, collections, texts, me] = await Promise.all([
       this.#json(`${this.data}/index.json`, { cache: 'no-cache' }),
       this.#json(`${this.data}/taxonomy.json`),
       this.#json(`${this.data}/collections.json`).catch(() => []),
+      this.#json(`${this.data}/texts.json`, { cache: 'no-cache' }).catch(() => ({})),
       this.#maybeMe(),
     ]);
-    return { index, taxonomy, collections, me };
+    return { index, taxonomy, collections, texts, me };
   }
 
   /** Anonymous visitors never touch the API: only ask who we are if this browser signed in before (or just now). */
@@ -63,6 +64,7 @@ export class HttpApi {
   saveRecipe(recipe) { return this.#json(`${this.api}/recipes/${encodeURIComponent(recipe.id || 'new')}`, { method: 'PUT', body: recipe }); }
   deleteRecipe(id) { return this.#json(`${this.api}/recipes/${encodeURIComponent(id)}`, { method: 'DELETE' }); }
   setScore(id, score) { return this.#json(`${this.api}/recipes/${encodeURIComponent(id)}/score`, { method: 'PATCH', body: { score } }); }
+  saveTexts(texts) { return this.#json(`${this.api}/texts`, { method: 'PUT', body: texts }); }
   saveCollections(list) { return this.#json(`${this.api}/collections`, { method: 'PUT', body: list }); }
   reindex() { return this.#json(`${this.api}/admin/reindex`, { method: 'POST', body: {} }); }
   tags() { return this.#json(`${this.api}/admin/tags`); }

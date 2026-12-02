@@ -1,7 +1,7 @@
 // App shell: state, hash router, delegated actions, nav, timers bar, PWA + keep-awake wiring.
 import { html, $, toast, haptic, sheet } from './ui.js';
 import { icon } from './icons.js';
-import { t, initLang, setLang, getLang } from './i18n.js';
+import { t, initLang, setLang, getLang, setTexts } from './i18n.js';
 import { SearchIndex, EMPTY_FILTERS } from './shared/search.js';
 import { toIndexEntry } from './shared/recipe.js';
 import { pick } from './shared/units.js';
@@ -18,6 +18,7 @@ import * as Collections from './views/collections.js';
 import * as Me from './views/me.js';
 import * as Admin from './views/admin.js';
 import * as Tags from './views/tags.js';
+import * as Texts from './views/texts.js';
 import * as ColEdit from './views/coledit.js';
 
 const PREF_KEY = 'cb.prefs';
@@ -109,7 +110,9 @@ export async function start(cfg, api) {
   // --- boot data
   $('#view').innerHTML = html`<div class="loading-page"><div class="spinner"></div>${t('loading')}</div>`.s;
   try {
-    const { index, taxonomy, collections, me } = await api.boot();
+    const { index, taxonomy, collections, texts, me } = await api.boot();
+    app.texts = texts || {};
+    setTexts(app.texts);
     app.tax = taxonomy;
     app.collections = collections || [];
     app.me = me || { role: 'guest' };
@@ -182,10 +185,10 @@ async function route(app) {
   else if (h === 'new') next = { name: 'editor', id: 'new' };
   else if (h.startsWith('col-')) next = { name: 'coledit', id: h.slice(4) };
   else if (h.startsWith('c-')) next = { name: 'home', collection: h.slice(2) };
-  else if (['import', 'collections', 'me', 'admin', 'tags'].includes(h)) next = { name: h };
+  else if (['import', 'collections', 'me', 'admin', 'tags', 'texts'].includes(h)) next = { name: h };
   else next = { name: 'home' };
 
-  if (['editor', 'import', 'admin', 'tags', 'coledit'].includes(next.name) && !app.isAdmin()) next = { name: 'me' };
+  if (['editor', 'import', 'admin', 'tags', 'texts', 'coledit'].includes(next.name) && !app.isAdmin()) next = { name: 'me' };
   if (prev.name === 'cook' && next.name !== 'cook') Cook.leave(app);
   if (prev.name === 'editor' && next.name !== 'editor' && next.id !== 'new') app.draft = next.name === 'recipe' ? null : app.draft;
   app.route = next;
@@ -204,7 +207,7 @@ async function route(app) {
   if (!(prev.name === next.name && prev.id === next.id)) window.scrollTo(0, 0);
 }
 
-const VIEWS = { home: Home, recipe: Recipe, cook: Cook, editor: Editor, import: Importer, collections: Collections, me: Me, admin: Admin, tags: Tags, coledit: ColEdit };
+const VIEWS = { home: Home, recipe: Recipe, cook: Cook, editor: Editor, import: Importer, collections: Collections, me: Me, admin: Admin, tags: Tags, texts: Texts, coledit: ColEdit };
 
 function render(app) {
   app.cleanup.forEach((f) => f());
@@ -232,7 +235,7 @@ function renderChrome(app) {
     { k: 'home', href: '#', ic: 'home', label: t('home'), on: r === 'home' || r === 'recipe' },
     { k: 'collections', href: '#collections', ic: 'book', label: t('collections'), on: r === 'collections' },
     ...(app.isAdmin() ? [{ k: 'import', href: '#import', ic: 'plus', label: t('import'), on: r === 'import' || r === 'editor' }] : []),
-    { k: 'me', href: '#me', ic: 'user', label: t('account'), on: ['me', 'admin', 'tags', 'coledit'].includes(r) },
+    { k: 'me', href: '#me', ic: 'user', label: t('account'), on: ['me', 'admin', 'tags', 'texts', 'coledit'].includes(r) },
   ];
   $('#nav').innerHTML = html`${items.map((i) => html`<a href="${i.href}" class="${i.on ? 'on' : ''}" ${i.on ? html`aria-current="page"` : ''}>${icon(i.ic)}<span>${i.label}</span></a>`)}`.s;
   $('#nav').setAttribute('aria-label', t('navPrimary'));

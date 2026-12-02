@@ -116,6 +116,19 @@ export function createRepo(storage, config) {
     return clean;
   });
 
+  const saveTexts = (input) => serial(async () => {
+    const clean = {};
+    for (const lang of ['he', 'en']) {
+      clean[lang] = {};
+      for (const [k, v] of Object.entries(input?.[lang] || {}).slice(0, 500)) {
+        const text = String(v ?? '').trim().slice(0, 600);
+        if (/^\w{1,40}$/.test(k) && text) clean[lang][k] = text;
+      }
+    }
+    await writeJson('texts.json', clean, true);
+    return clean;
+  });
+
   async function allRecipes() {
     const keys = (await storage.list('recipes')).filter((k) => k.endsWith('.json'));
     return Promise.all(keys.map((k) => readJson(k)));
@@ -158,7 +171,7 @@ export function createRepo(storage, config) {
   }
 
   return {
-    readJson, getIndex, reindex, saveRecipe, deleteRecipe, setScore, saveCollections, getAdmins, putImage, listTags, retag,
+    readJson, getIndex, reindex, saveRecipe, deleteRecipe, setScore, saveCollections, saveTexts, getAdmins, putImage, listTags, retag,
     getRecipe: (id) => readJson(`recipes/${slugify(id)}.json`),
     getTaxonomy: () => readJson('taxonomy.json', {}),
   };

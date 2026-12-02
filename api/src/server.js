@@ -161,6 +161,12 @@ export async function createApp(cfg = config) {
       changed(['collections.json']);
       return send(res, 200, { collections });
     }
+    if (pathname === '/api/texts' && method === 'PUT') {
+      await requireAdmin(req);
+      const texts = await repo.saveTexts(await body(req));
+      changed(['texts.json']);
+      return send(res, 200, { texts });
+    }
     if (pathname === '/api/admin/reindex' && method === 'POST') {
       await requireAdmin(req);
       const index = await repo.reindex();
@@ -221,7 +227,7 @@ export async function createApp(cfg = config) {
     const obj = await storage.get(key);
     if (!obj) throw new HttpError(404, 'Not found');
     const cache = key.startsWith('images/') ? 'public, max-age=31536000, immutable'
-      : key === 'index.json' || key === 'collections.json' ? 'public, max-age=30, stale-while-revalidate=600'
+      : ['index.json', 'collections.json', 'texts.json'].includes(key) ? 'public, max-age=30, stale-while-revalidate=600'
       : 'public, max-age=120, stale-while-revalidate=86400';
     if (obj.etag && req.headers['if-none-match'] === obj.etag) return send(res, 304, '', { etag: obj.etag, 'cache-control': cache });
     const headers = { 'content-type': obj.contentType, 'cache-control': cache, ...(obj.etag ? { etag: obj.etag } : {}) };

@@ -81,7 +81,7 @@ function results(app) {
   return html`
     ${col ? html`<section class="collection-head">
         <button class="chip on removable" data-act="clear-collection">${pick(col.title, lang)} ${icon('close', { size: 14 })}</button>
-        <p>${pick(col.description, lang)}</p></section>` : ''}
+        <p>${pick(col.description, lang)}${app.isAdmin() ? html` <a class="icon-btn small" href="#col-${col.id}" aria-label="${t('editCollection')}">${icon('edit', { size: 18 })}</a>` : ''}</p></section>` : ''}
     ${browsing && app.collections.length ? html`<section class="shelf">
         <h2 class="section-title">${t('collections')}</h2>
         <div class="shelf-scroll">${app.collections.map((c) => collectionTile(app, c))}</div>
@@ -109,7 +109,7 @@ export function render(app) {
   return html`<div class="home">
     <header class="hero">
       <h1>${t('heroTitle')}</h1>
-      <p class="lede">${t('tagline')}</p>
+      <p class="lede">${t('tagline')}${app.isAdmin() ? html` <a class="icon-btn small" href="#texts" aria-label="${t('siteTexts')}">${icon('edit', { size: 18 })}</a>` : ''}</p>
     </header>
     <form class="searchbar" role="search">
       ${icon('search')}

@@ -124,3 +124,8 @@
 ### 2026-12-02 — In-memory JSON cache over S3
 - `jsonCache` in `api/src/storage.js` wraps the S3 driver: each `.json` key (hits and misses) is read from S3 once, then served from memory; our own put/del refresh it. Images are not cached (browser/Cloudflare/service worker handle them).
 - Safe only because prod is a single container and the only writer. Files edited directly in the bucket appear after a restart (redeploy).
+### 2026-12-02 — Site texts editor (every UI string, he/en)
+- `texts.json` in storage holds admin overrides `{he: {key: text}, en: {...}}`; loaded at boot, applied in `t()` before the built-in `i18n.js` dictionary. Empty = default. `{1}`, `{2}` in an override stand for the arguments of function-valued strings.
+- Admin page `#texts` (`web/js/views/texts.js`): all ~250 keys, searchable by key or visible text. `PUT /api/texts` (admin) sanitizes and saves.
+- ✎ shortcuts: home tagline → `#texts`; collection page header and collection tiles → collection editor.
+- Not covered: taxonomy labels (`taxonomy.json`: cuisines, effort…) and static `index.html` text.
