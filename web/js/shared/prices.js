@@ -6,6 +6,7 @@ const PER_IMAGE = { 'gemini:gemini-3.1-flash-image': 0.067, 'gemini:gemini-3.1-f
 // One recipe task (enrich / translate / steps): prompt + recipe in, recipe + thinking out.
 const RECIPE_TOKENS = [3000, 3000];
 
-export const textPrice = (model) => PER_MTOK[model] && (PER_MTOK[model][0] * RECIPE_TOKENS[0] + PER_MTOK[model][1] * RECIPE_TOKENS[1]) / 1e6;
+export const tokenCost = (model, tokensIn, tokensOut) => PER_MTOK[model] && (PER_MTOK[model][0] * tokensIn + PER_MTOK[model][1] * tokensOut) / 1e6;
+export const textPrice = (model) => tokenCost(model, ...RECIPE_TOKENS);
 export const imagePrice = (source) => PER_IMAGE[source];
 export const usd = (n) => (n == null ? '' : n === 0 ? '$0' : `~$${n < 0.01 ? n.toFixed(3) : n.toFixed(2)}`);

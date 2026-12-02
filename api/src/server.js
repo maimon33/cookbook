@@ -11,6 +11,7 @@ import { fetchSource, crawlSite } from './importer.js';
 import { getMedia } from './media.js';
 import { createLog } from './logs.js';
 import { runAiTask, AI_TASKS } from '../../web/js/shared/ai-tasks.js';
+import { tokenCost, imagePrice } from '../../web/js/shared/prices.js';
 
 const STATIC_TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
@@ -87,11 +88,11 @@ export async function createApp(cfg = config) {
     if (req.headers['x-cookbook'] !== '1') throw new HttpError(403, 'Missing x-cookbook header');
   }
 
-  async function aiContext() {
+  async function aiContext(onUsage) {
     return {
       taxonomy: await repo.getTaxonomy(),
       entries: (await repo.getIndex()).recipes,
-      complete: ai.complete,
+      complete: (prompt, opts) => ai.complete(prompt, { ...opts, onUsage }),
       fetchSource,
       noFallback: false,
     };
@@ -212,10 +213,10 @@ export async function createApp(cfg = config) {
       if (!recipe?.id) throw new HttpError(400, 'recipe is required');
       const src = mode === 'search' ? 'search' : mode === 'ai' ? provider || (cfg.image.geminiKey ? `gemini:${cfg.image.geminiModels[0]}` : 'cloudflare') : mode;
       const t0 = Date.now();
-      const done = (ok, error) => events.log('media', { id: recipe.id, slot, source: src, ok, error, ms: Date.now() - t0, by: s.user?.email });
+      const done = (ok, error, used = src) => events.log('media', { id: recipe.id, slot, source: used, ok, error, cost: ok ? imagePrice(used) : undefined, ms: Date.now() - t0, by: s.user?.email });
       const out = await getMedia(cfg, repo, storage, { recipe, slot, mode, n: Math.max(0, Number(n) || 0), source, provider: provider ? String(provider) : undefined })
         .catch((e) => { done(false, e.message); throw e; });
-      done(!out.done);
+      done(!out.done, undefined, out.source);
       return send(res, 200, out);
     }
     if (pathname === '/api/ai/status' && method === 'GET') {
@@ -229,8 +230,13 @@ export async function createApp(cfg = config) {
       const payload = await body(req);
       const t0 = Date.now();
       const tier = payload.tier === 'premium' ? 'premium' : 'free';
-      const done = (ok, error) => events.log('ai', { task, tier, model: ai.status()[tier].model, id: payload.recipe?.id, ok, error, ms: Date.now() - t0, by: s.user?.email });
-      const out = await aiTask(task, payload).catch((e) => { done(false, e.message); throw e; });
+      const use = { model: null, in: 0, out: 0 };
+      const onUsage = (u) => { use.model = u.model; use.in += u.in; use.out += u.out; };
+      const done = (ok, error) => events.log('ai', {
+        task, tier, model: use.model || ai.status()[tier].model, id: payload.recipe?.id, ok, error, ms: Date.now() - t0, by: s.user?.email,
+        ...(use.model ? { tokensIn: use.in, tokensOut: use.out, cost: tokenCost(use.model, use.in, use.out) } : {}),
+      });
+      const out = await aiTask(task, payload, onUsage).catch((e) => { done(false, e.message); throw e; });
       done(true);
       return send(res, 200, out);
     }
@@ -250,13 +256,13 @@ export async function createApp(cfg = config) {
     throw new HttpError(404, 'Not found');
   }
 
-  async function aiTask(task, payload) {
+  async function aiTask(task, payload, onUsage) {
     if (task === 'cover' && cfg.image.provider === 'cloudflare') {
       const { buffer, ext } = await cloudflareImage(cfg, payload.recipe);
       const key = await repo.putImage(buffer, ext, payload.recipe?.id || 'cover');
       return { image: key, url: `${cfg.dataBase}/${key}` };
     }
-    const out = await runAiTask(task, payload, await aiContext());
+    const out = await runAiTask(task, payload, await aiContext(onUsage));
     if (task !== 'cover') return out;
     const key = await repo.putImage(Buffer.from(out.svg), 'svg', payload.recipe?.id || 'cover');
     return { image: key, url: `${cfg.dataBase}/${key}` };

@@ -10,7 +10,7 @@
 const MAX_TOKENS = { search: 600, import: 6000, translate: 6000, steps: 4000, cover: 6000, collections: 2500 };
 
 function anthropic({ baseUrl, apiKey, model }, timeoutMs) {
-  return async ({ system, user }, { task }) => {
+  return async ({ system, user }, { task, onUsage }) => {
     const res = await fetch(`${baseUrl || 'https://api.anthropic.com'}/v1/messages`, {
       method: 'POST',
       signal: AbortSignal.timeout(timeoutMs),
@@ -19,12 +19,13 @@ function anthropic({ baseUrl, apiKey, model }, timeoutMs) {
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(`anthropic ${res.status}: ${data?.error?.message || res.statusText}`);
+    onUsage?.({ model, in: data.usage?.input_tokens || 0, out: data.usage?.output_tokens || 0 });
     return (data.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('');
   };
 }
 
 function openaiCompatible({ baseUrl, apiKey, model }, timeoutMs) {
-  return async ({ system, user }, { task }) => {
+  return async ({ system, user }, { task, onUsage }) => {
     const res = await fetch(`${baseUrl.replace(/\/$/, '')}/chat/completions`, {
       method: 'POST',
       signal: AbortSignal.timeout(timeoutMs),
@@ -33,6 +34,7 @@ function openaiCompatible({ baseUrl, apiKey, model }, timeoutMs) {
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(`${new URL(baseUrl).hostname} ${res.status}: ${data?.error?.message || res.statusText}`);
+    onUsage?.({ model, in: data.usage?.prompt_tokens || 0, out: data.usage?.completion_tokens || 0 });
     return data.choices?.[0]?.message?.content || '';
   };
 }
@@ -51,7 +53,7 @@ export function createAi(config) {
   let day = new Date().toDateString();
   let freeUsed = 0;
 
-  async function complete(prompt, { tier, task }) {
+  async function complete(prompt, { tier, task, onUsage }) {
     const chain = tier === 'premium' ? [['premium', premium], ['free', free]] : [['free', free]];
     let last = null;
     for (const [name, fn] of chain) {
@@ -61,7 +63,7 @@ export function createAi(config) {
         if (freeUsed >= ai.freeDailyCap) { last = new Error('Free AI daily cap reached'); continue; }
         freeUsed++;
       }
-      try { return await fn(prompt, { task }); } catch (e) { last = e; console.warn(`[ai] ${name} ${task} failed: ${e.message}`); }
+      try { return await fn(prompt, { task, onUsage }); } catch (e) { last = e; console.warn(`[ai] ${name} ${task} failed: ${e.message}`); }
     }
     throw last || new Error('No AI provider is configured');
   }

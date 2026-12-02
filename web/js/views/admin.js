@@ -88,7 +88,29 @@ function aiTab(app) {
     </div>`;
 }
 
-const EV_LABEL = { view: 'evView', edit: 'evEdit', ai: 'evAi', media: 'evMedia', error: 'evError' };
+const EV_TYPES = { view: 'view', edit: 'edit', ai: 'ai', media: 'image', error: 'error' };
+const IMG_ACTION = { search: 'image.search', file: 'image.upload', url: 'image.url' };
+const kTok = (n) => (n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n));
+const dur = (ms) => (ms == null ? '' : ms < 1000 ? `${ms}ms` : `${(ms / 1000).toFixed(1)}s`);
+
+/** Every event in one shape: who did which action to what, with model, tokens, cost and duration. Older events lack tokens/cost: cost is estimated. */
+function describe(x) {
+  const recipe = x.id ? `recipe/${x.id}` : '';
+  const base = { ts: x.ts, who: x.by || (x.type === 'error' ? 'unknown' : 'anonymous'), ok: x.ok !== false && x.type !== 'error', error: x.error, ms: x.ms };
+  if (x.type === 'view') return { ...base, action: 'view', resource: recipe };
+  if (x.type === 'error') return { ...base, action: 'error', resource: `${x.method} ${x.path}` };
+  if (x.type === 'ai') {
+    return { ...base, action: `ai.${x.task}`, resource: recipe, model: [x.tier, x.model].filter(Boolean).join(' · '),
+      tokens: x.tokensIn != null ? `${kTok(x.tokensIn)} → ${kTok(x.tokensOut)}` : '', cost: x.cost ?? (x.ok ? textPrice(x.model) : undefined) };
+  }
+  if (x.type === 'media') {
+    return { ...base, action: IMG_ACTION[x.source] || 'image.generate', resource: `${recipe} (${x.slot})`,
+      model: x.source === 'search' ? 'unsplash' : IMG_ACTION[x.source] ? '' : x.source?.replace(/^gemini:/, ''), cost: x.cost ?? (x.ok ? imagePrice(x.source) : undefined) };
+  }
+  const resource = x.id ? `${recipe}${x.score != null ? ` ★${x.score}` : ''}`
+    : { collections: `collections (${x.n})`, texts: 'texts', reindex: `index (${x.n} recipes)`, crawl: `${x.url} (${x.n} pages)`, retag: `tag/${x.lang}: ${x.from} → ${x.to || '∅'} (${x.n})` }[x.action] || '';
+  return { ...base, action: x.action, resource };
+}
 
 function statsTab(app) {
   const e = app.entries;
@@ -105,13 +127,25 @@ function statsTab(app) {
   if (a.error) return html`${content}<p class="notice error">${a.error}</p>`;
   const { stats: s, events } = a;
   const ok = (type) => events.filter((x) => x.type === type && x.ok);
-  const cost = ok('ai').reduce((n, x) => n + (textPrice(x.model) || 0), 0) + ok('media').reduce((n, x) => n + (imagePrice(x.source) || 0), 0);
+  const rows = events.map(describe);
+  const cost = rows.reduce((n, r) => n + (r.cost || 0), 0);
   const count = (type) => events.filter((x) => x.type === type).length;
   const lang = getLang();
-  const when = (ts) => new Date(ts).toLocaleString(lang === 'he' ? 'he-IL' : 'en-GB', { dateStyle: 'short', timeStyle: 'short' });
-  const detail = (x) => Object.entries(x).filter(([k, v]) => !['ts', 'type'].includes(k) && v != null && v !== '')
-    .map(([k, v]) => (k === 'ok' ? (v ? '✓' : '✗') : k === 'ms' ? `${v}ms` : String(v))).join(' · ');
-  const shown = events.filter((x) => !app.logFilter || x.type === app.logFilter).reverse().slice(0, 300);
+  const locale = lang === 'he' ? 'he-IL' : 'en-GB';
+  const when = (ts) => new Date(ts).toLocaleString(locale, { dateStyle: 'short', timeStyle: 'short' });
+  const day = (ts) => new Date(ts).toLocaleDateString(locale, { weekday: 'short', day: 'numeric', month: 'short' });
+  const shown = rows.filter((r, i) => !app.logFilter || events[i].type === app.logFilter).reverse().slice(0, 300);
+  const COLS = ['colTime', 'colWho', 'colAction', 'colResource', 'colModel', 'colTokens', 'colCost', 'colDuration', ''];
+  const row = (r) => html`<tr class="${r.ok ? '' : 'bad'}"><td>${new Date(r.ts).toLocaleTimeString(locale, { timeStyle: 'short' })}</td>
+    <td class="${r.who.includes('@') ? '' : 'muted'}">${r.who}</td><td><code>${r.action}</code></td><td><bdi>${r.resource || ''}</bdi></td><td>${r.model || ''}</td>
+    <td>${r.tokens || ''}</td><td>${r.cost ? usd(r.cost) : ''}</td><td>${dur(r.ms)}</td><td aria-label="${r.ok ? 'ok' : 'failed'}">${r.ok ? '✓' : '✗'}</td></tr>
+    ${r.error ? html`<tr class="bad err"><td></td><td colspan="8">${r.error}</td></tr>` : ''}`;
+  const table = () => {
+    let last = '';
+    return html`<div class="log"><table dir="ltr"><thead><tr>${COLS.map((c) => html`<th>${c ? t(c) : ''}</th>`)}</tr></thead><tbody>
+      ${shown.map((r) => { const d = day(r.ts); const head = d !== last ? html`<tr class="day"><th colspan="9">${d}</th></tr>` : ''; last = d; return html`${head}${row(r)}`; })}
+    </tbody></table></div>`;
+  };
   return html`${content}
     <h2 class="section-title">${t('usage7')}</h2>
     <div class="stats">
@@ -136,12 +170,10 @@ function statsTab(app) {
       <p class="help">${t('logsHelp')}</p>
       <div class="row gap wrap">
         <select data-act="log-filter" aria-label="${t('eventLog')}"><option value="">${t('logsAll')}</option>
-          ${Object.keys(EV_LABEL).map((k) => html`<option value="${k}" ${app.logFilter === k ? 'selected' : ''}>${t(EV_LABEL[k])} (${count(k)})</option>`)}</select>
+          ${Object.entries(EV_TYPES).map(([k, label]) => html`<option value="${k}" ${app.logFilter === k ? 'selected' : ''}>${label} (${count(k)})</option>`)}</select>
         <button class="btn small ghost" data-act="log-refresh">${t('refresh')}</button>
       </div>
-      ${shown.length ? html`<ul class="log">${shown.map((x) => html`<li class="${x.type === 'error' || x.ok === false ? 'bad' : ''}">
-        <time datetime="${x.ts}">${when(x.ts)}</time><span class="badge">${t(EV_LABEL[x.type] || 'evView')}</span><small dir="ltr">${detail(x)}</small></li>`)}</ul>`
-        : html`<p class="muted">${t('logsEmpty')}</p>`}
+      ${shown.length ? table() : html`<p class="muted">${t('logsEmpty')}</p>`}
     </div>`;
 }
 

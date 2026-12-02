@@ -147,3 +147,7 @@
 - `auth.js`: a request with a valid Access JWT is `admin`; there is no viewer role in Access mode. `ADMIN_EMAILS` / `admins.json` now only matter for DEV_LOGIN and AUTH_MODE=google.
 - Add or remove an admin = edit maimons-infra `local.auto.tfvars` cookbook `access_emails` + targeted apply on `module.cloudflare.cloudflare_zero_trust_access_application.site["cookbook"]`. No redeploy.
 - Risk: widening the Access policy (domain, Everyone, other IdP) grants admin. `ADMIN_EMAILS` is still in the prod secret but unused there.
+### 2026-12-02 — Structured event log with real tokens and cost
+- AI providers report `{model, in, out}` via `onUsage` (Anthropic `usage.input_tokens/output_tokens`, OpenAI-style `prompt_tokens/completion_tokens`); `ai` events log the model actually used (fallback chain), `tokensIn`, `tokensOut`, `cost` (`tokenCost` in `prices.js`). `media` events log the image source actually used + `cost`.
+- Stats tab log = table grouped by day: time, who (admin email / `anonymous` for views / `unknown` for 5xx), English action (`view`, `save`, `ai.<task>`, `image.generate|search|upload|url`, `error`), resource, tier·model, tokens, cost, duration, ✓/✗ + error line. `describe()` in `admin.js` normalizes old events too (no tokens → estimated cost).
+- Admin added via Access only (targeted TF apply), no redeploy needed: 4 Access emails now.
