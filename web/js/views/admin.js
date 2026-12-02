@@ -3,7 +3,8 @@ import { html, $, toast, copyText, confirmSheet } from '../ui.js';
 import { icon } from '../icons.js';
 import { t, getLang } from '../i18n.js';
 import { pick } from '../shared/units.js';
-import { tierToggle } from './recipe.js';
+import { tierToggle, mediaOptions } from './recipe.js';
+import { textPrice, imagePrice, usd } from '../shared/prices.js';
 
 export function render(app) {
   if (!app.isAdmin()) return html`<section class="page"><p class="empty">${t('adminsOnly')}</p></section>`;
@@ -46,6 +47,7 @@ export function render(app) {
       ${st?.free?.configured || st?.premium?.configured ? html`<label>${t('enrichScope')}
         <select id="enrich-scope"><option value="">${t('allRecipes')}</option>${app.collections.map((c) => html`<option value="${c.id}">${pick(c.title, lang)}</option>`)}</select></label>
       <label class="check"><input type="checkbox" id="enrich-missing" checked> ${t('enrichOnlyMissing')}</label>
+      <p class="muted small" id="enrich-est"></p>
       <button class="btn primary" data-act="enrich">${icon('wand', { size: 18 })} ${t('enrichGo')}</button>`
         : html`<p class="muted">${st ? t('enrichNoAi') : ''}</p>`}
     </div>
@@ -58,9 +60,8 @@ export function render(app) {
       <label class="check"><input type="checkbox" id="bm-missing" checked> ${t('bmOnlyMissing')}</label>
       <label>${t('bmSource')}
         <select id="bm-source"><option value="">${t('bmPick')}</option>
-          ${(st?.media?.gemini || []).map((m) => html`<option value="gemini:${m}">Gemini · ${m}</option>`)}
-          ${st?.media?.cloudflare ? html`<option value="cloudflare">Cloudflare · Workers AI</option>` : ''}
-          ${st?.media?.search ? html`<option value="search">Unsplash · ${t('mediaSearch')}</option>` : ''}</select></label>
+          ${mediaOptions(st, true)}</select></label>
+      <p class="muted small" id="bm-est"></p>
       <button class="btn primary" data-act="bm-run">${icon('sparkle', { size: 18 })} ${t('bmRun')}</button>
       <div id="bm-out" aria-live="polite"></div>
     </div>
@@ -81,11 +82,19 @@ export async function load(app) {
 }
 
 export function mount(app, root) {
+  const estimate = () => {
+    const set = (el, n, unit) => { if (el) { el.hidden = unit == null; el.textContent = t('estimate', usd(n * unit), n); } };
+    set($('#enrich-est', root), enrichIds(app, root).length, textPrice(app.aiStatus?.[app.prefs.tier]?.model));
+    set($('#bm-est', root), bulkIds(app, root).length, imagePrice($('#bm-source', root)?.value));
+  };
+  root.addEventListener('change', (e) => { if (/^(enrich|bm)-/.test(e.target.id)) estimate(); });
+  estimate();
   root.addEventListener('click', (e) => {
     const b = e.target.closest('[data-tier]');
     if (!b) return;
     app.prefs.tier = b.dataset.tier; app.savePref('tier', app.prefs.tier);
     root.querySelectorAll('[data-tier]').forEach((x) => x.classList.toggle('on', x === b));
+    estimate();
   });
   const saveCols = async (list) => {
     try { await app.api.saveCollections(list); app.collections = list; toast(t('saved')); app.render(); } catch (e) { toast(e.message, 'error'); }
@@ -113,10 +122,7 @@ export function mount(app, root) {
     saveCols(list);
   });
   app.on('enrich', async () => {
-    const scope = $('#enrich-scope', root).value;
-    const onlyMissing = $('#enrich-missing', root).checked;
-    const inScope = scope ? new Set(app.collections.find((c) => c.id === scope)?.recipeIds) : null;
-    const ids = app.entries.filter((e) => (!inScope || inScope.has(e.id)) && (!onlyMissing || !e.l?.includes('en'))).map((e) => e.id);
+    const ids = enrichIds(app, root);
     if (!ids.length) return toast(t('nothingToDo'));
     const busy = app.busy(t('progress', 0, ids.length));
     let ok = 0, fail = 0;
@@ -146,14 +152,19 @@ export function mount(app, root) {
   });
 }
 
+const scoped = (app, scope) => {
+  const inScope = scope ? new Set(app.collections.find((c) => c.id === scope)?.recipeIds) : null;
+  return app.entries.filter((e) => !inScope || inScope.has(e.id));
+};
+const enrichIds = (app, root) => scoped(app, $('#enrich-scope', root)?.value).filter((e) => !$('#enrich-missing', root)?.checked || !e.l?.includes('en')).map((e) => e.id);
+const bulkIds = (app, root) => scoped(app, $('#bm-scope', root).value).filter((e) => !$('#bm-missing', root).checked || !e.img).map((e) => e.id);
+
 /** Bulk "Get media": generate candidates for many recipes, then save only the ones left ticked. */
 async function bulkMedia(app, root) {
   const source = $('#bm-source', root).value;
   if (!source) return toast(t('bmPickFirst'), 'error');
-  const scope = $('#bm-scope', root).value;
   const onlyMissing = $('#bm-missing', root).checked;
-  const inScope = scope ? new Set(app.collections.find((c) => c.id === scope)?.recipeIds) : null;
-  const ids = app.entries.filter((e) => !inScope || inScope.has(e.id)).map((e) => e.id);
+  const ids = scoped(app, $('#bm-scope', root).value).map((e) => e.id);
   const out = $('#bm-out', root);
   const lang = getLang();
   const recipes = new Map();
