@@ -22,15 +22,13 @@ self.addEventListener('message', (e) => {
   if (e.data?.type === 'cache') e.waitUntil(caches.open(DATA).then((c) => c.addAll(e.data.urls)).catch(() => {}));
 });
 
+// A stalled connection (weak signal, network switch) can hang forever: after 4s, answer from cache if we have a copy.
 const networkFirst = async (req, cacheName, fallback) => {
   const cache = await caches.open(cacheName);
-  try {
-    const res = await fetch(req);
-    if (res.ok) cache.put(req, res.clone());
-    return res;
-  } catch {
-    return (await cache.match(req, { ignoreSearch: true })) || (fallback && (await caches.match(fallback))) || Response.error();
-  }
+  const cached = () => cache.match(req, { ignoreSearch: true }).then((hit) => hit || (fallback && caches.match(fallback)));
+  const net = fetch(req).then((res) => { if (res.ok) cache.put(req, res.clone()); return res; });
+  const slow = new Promise((r) => setTimeout(r, 4000)).then(cached).then((hit) => hit || net);
+  try { return await Promise.race([net, slow]); } catch { return (await cached()) || Response.error(); }
 };
 const staleWhileRevalidate = async (req, cacheName, event) => {
   const cache = await caches.open(cacheName);
