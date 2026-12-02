@@ -71,10 +71,33 @@ export async function s3Storage({ bucket, prefix, region, endpoint, forcePathSty
   };
 }
 
+// Single container, single writer: JSON reads are served from memory and refreshed on our own writes.
+// Edits made directly in the bucket show up only after a restart.
+export function jsonCache(storage) {
+  const mem = new Map();
+  const isJson = (key) => key.endsWith('.json');
+  return {
+    ...storage,
+    async get(key) {
+      if (!isJson(key)) return storage.get(key);
+      if (!mem.has(key)) mem.set(key, await storage.get(key));
+      return mem.get(key);
+    },
+    async put(key, body, contentType) {
+      await storage.put(key, body, contentType);
+      mem.delete(key);
+    },
+    async del(key) {
+      await storage.del(key);
+      mem.delete(key);
+    },
+  };
+}
+
 export async function createStorage(config) {
   if (config.storage === 's3') {
     if (!config.s3.bucket) throw new Error('S3_BUCKET is required when STORAGE=s3');
-    return s3Storage(config.s3);
+    return jsonCache(await s3Storage(config.s3));
   }
   return fsStorage(config.dataDir);
 }

@@ -5,6 +5,7 @@ import { coverFor } from '../cover.js';
 import { formatItem, pick } from '../shared/units.js';
 import { languagesOf, toIndexEntry } from '../shared/recipe.js';
 import { recipeDiff } from '../shared/diff.js';
+import { textPrice, imagePrice, usd } from '../shared/prices.js';
 import { startTimer } from '../timers.js';
 import { state as wakeState } from '../wakelock.js';
 
@@ -211,8 +212,11 @@ function adminMenu(app) {
 }
 
 export function tierToggle(app) {
-  return html`<span class="seg tiny">${['free', 'premium'].map((k) => html`<button data-tier="${k}" class="${app.prefs.tier === k ? 'on' : ''}">${t(k === 'free' ? 'tierFree' : 'tierPremium')}</button>`)}</span>`;
+  const price = (k) => usd(textPrice(app.aiStatus?.[k]?.model));
+  return html`<span class="seg tiny">${['free', 'premium'].map((k) => html`<button data-tier="${k}" class="${app.prefs.tier === k ? 'on' : ''}" title="${price(k) && t('perRecipe')}">${t(k === 'free' ? 'tierFree' : 'tierPremium')}${price(k) ? html` <small>${price(k)}</small>` : ''}</button>`)}</span>`;
 }
+
+export const mediaOptions = (st, withSearch) => html`${(st?.media?.gemini || []).map((m) => html`<option value="gemini:${m}">Gemini · ${m} · ${usd(imagePrice(`gemini:${m}`))} ${t('perImage')}</option>`)}${st?.media?.cloudflare ? html`<option value="cloudflare">Cloudflare · Workers AI · ${usd(imagePrice('cloudflare'))} ${t('perImage')}</option>` : ''}${withSearch && st?.media?.search ? html`<option value="search">Unsplash · ${t('mediaSearch')} · $0</option>` : ''}`;
 
 async function aiTranslate(app, to) { await aiRun(app, 'translate', { recipe: app.recipe, to }); }
 
@@ -299,7 +303,7 @@ function mediaSheet(app) {
   const $b = (q) => s.body.querySelector(q);
   const status = app.aiStatus ? Promise.resolve(app.aiStatus) : app.api.aiStatus().then((x) => (app.aiStatus = x));
   status.then((x) => {
-    $b('[data-provider]').insertAdjacentHTML('beforeend', html`${(x.media?.gemini || []).map((m) => html`<option value="gemini:${m}">Gemini · ${m}</option>`)}${x.media?.cloudflare ? html`<option value="cloudflare">Cloudflare · Workers AI</option>` : ''}`.s);
+    $b('[data-provider]').insertAdjacentHTML('beforeend', mediaOptions(x, false).s);
   }).catch(() => {});
   const reset = () => {
     st.out = null; st.n = 0;
