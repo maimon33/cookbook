@@ -112,6 +112,15 @@
 - Per-step images removed (judged excessive): there is no `step` slot, and `steps[].image` is no longer kept. Slots: `image`, `bg`.
 - Open: the user saw a missing thumbnail after a new AI search. It could not be reproduced locally (search → save → header and home card both show the image).
 
+### 2026-12-01 — Model prices in the admin UI
+- `web/js/shared/prices.js` is a hand-maintained USD table, not fetched from providers.
+  - Text: $/1M tokens per Claude model. One recipe task is assumed to be about 3K tokens in and 3K out (thinking included).
+  - Images: $ per image for each Gemini model, Cloudflare, and Unsplash (free).
+  - Update it when prices or `AI_*_MODEL` / `GEMINI_IMAGE_MODEL` change. A model missing from the table shows no price.
+- Where prices show:
+  - Free/premium buttons: price per recipe.
+  - Get media and bulk-image model lists: price per image.
+  - Bulk enrich and bulk images cards: a live total, "Estimate: ~$X for N recipes", that follows scope, "only missing", tier and source.
 ### 2026-12-02 — In-memory JSON cache over S3
 - `jsonCache` in `api/src/storage.js` wraps the S3 driver: each `.json` key (hits and misses) is read from S3 once, then served from memory; our own put/del refresh it. Images are not cached (browser/Cloudflare/service worker handle them).
 - Safe only because prod is a single container and the only writer. Files edited directly in the bucket appear after a restart (redeploy).
