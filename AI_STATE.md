@@ -143,3 +143,7 @@
 - Tests must set their own `LOG_FILE`: processes that share the default file push each other's events (a local `npm run dev` once pushed test events into `data/logs/`). `data/logs/` is gitignored, dockerignored and excluded from `seed-s3.sh`.
 - Install banner (`installBanner` in `main.js`): after the 2nd visit (`cb.visits`) or the first opened recipe; "Not now" snoozes 30 days (`cb.installSnoozed`); iOS shows the Share hint.
 - Two admins added 2026-12-02 (emails not recorded here: public repo). `ADMIN_EMAILS` in `/platform/prod/cookbook/runtime` updated (other 10 keys untouched); Cloudflare Access app "cookbook /api" allows all 3 emails (targeted TF apply). Admin role takes effect on the next deploy (the secret is read at deploy time).
+### 2026-12-02 — Access policy is the admin list
+- `auth.js`: a request with a valid Access JWT is `admin`; there is no viewer role in Access mode. `ADMIN_EMAILS` / `admins.json` now only matter for DEV_LOGIN and AUTH_MODE=google.
+- Add or remove an admin = edit maimons-infra `local.auto.tfvars` cookbook `access_emails` + targeted apply on `module.cloudflare.cloudflare_zero_trust_access_application.site["cookbook"]`. No redeploy.
+- Risk: widening the Access policy (domain, Everyone, other IdP) grants admin. `ADMIN_EMAILS` is still in the prod secret but unused there.
