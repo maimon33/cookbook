@@ -74,7 +74,7 @@ const DICT = {
     system: 'מערכת', sysVersion: 'גרסה', sysStorage: 'אחסון', sysUptime: 'פעיל מאז', sysMemory: 'זיכרון', sysRequests: 'בקשות מאז ההפעלה', sysErrors: 'שגיאות מאז ההפעלה',
     usage7: 'שימוש ב-7 הימים האחרונים', usageViews: 'צפיות במתכונים (בקירוב)', usageAi: 'קריאות AI', usageMedia: 'תמונות', usageEdits: 'שינויים', usageErrors: 'שגיאות', usageCost: 'עלות משוערת',
     eventLog: 'יומן אירועים', logsHelp: 'האירועים נשמרים באחסון, קובץ לכל יום. צפייה נספרת רק כשהבקשה מגיעה לשרת (לא מהמטמון).', logsAll: 'הכל', logsEmpty: 'אין אירועים',
-    evView: 'צפייה', evEdit: 'עריכה', evAi: 'AI', evMedia: 'תמונה', evError: 'שגיאה',
+    colTime: 'שעה', colWho: 'מי', colAction: 'פעולה', colResource: 'משאב', colModel: 'רמה / מודל', colTokens: 'טוקנים (קלט → פלט)', colCost: 'עלות', colDuration: 'משך',
     installTitle: 'להתקין את ספר המתכונים?', installPitch: 'פתיחה מהירה ממסך הבית, וזה עובד גם בלי אינטרנט.', installNow: 'התקנה', notNow: 'לא עכשיו',
   },
   en: {
@@ -151,7 +151,7 @@ const DICT = {
     system: 'System', sysVersion: 'Version', sysStorage: 'Storage', sysUptime: 'Up since', sysMemory: 'Memory', sysRequests: 'Requests since start', sysErrors: 'Errors since start',
     usage7: 'Usage, last 7 days', usageViews: 'Recipe views (approx.)', usageAi: 'AI calls', usageMedia: 'Images', usageEdits: 'Changes', usageErrors: 'Errors', usageCost: 'Estimated cost',
     eventLog: 'Event log', logsHelp: 'Events are kept in storage, one file per day. A view counts only when the request reaches the server (not a cached copy).', logsAll: 'All', logsEmpty: 'No events',
-    evView: 'View', evEdit: 'Edit', evAi: 'AI', evMedia: 'Image', evError: 'Error',
+    colTime: 'Time', colWho: 'Who', colAction: 'Action', colResource: 'Resource', colModel: 'Tier / model', colTokens: 'Tokens (in → out)', colCost: 'Cost', colDuration: 'Duration',
     installTitle: 'Install the cookbook?', installPitch: 'Opens fast from your home screen, and works offline.', installNow: 'Install', notNow: 'Not now',
   },
 };

@@ -84,11 +84,11 @@ export async function getMedia(cfg, repo, storage, { recipe, slot, mode, n = 0, 
     const obj = refKey ? await storage.get(refKey) : null;
     const ref = obj ? { buffer: obj.body, type: `image/${refKey.endsWith('jpg') ? 'jpeg' : refKey.split('.').pop()}` } : null;
     for (const model of pinned ? [pinned] : cfg.image.geminiModels) {
-      try { out = await gemini(cfg, model, prompt, '16:9', ref); break; } catch (e) { errors.push(e.message); }
+      try { out = { ...(await gemini(cfg, model, prompt, '16:9', ref)), source: `gemini:${model}` }; break; } catch (e) { errors.push(e.message); }
     }
   }
-  if (!out && hasCf && !pinned) out = await cloudflareImage(cfg, recipe, prompt);
+  if (!out && hasCf && !pinned) out = { ...(await cloudflareImage(cfg, recipe, prompt)), source: 'cloudflare' };
   if (!out) throw Object.assign(new Error(errors.join(' · ') || 'Set GEMINI_API_KEY (or CF_ACCOUNT_ID + CF_AI_TOKEN) for AI images'), { status: errors.length ? 502 : 400 });
   const key = await repo.putImage(out.buffer, out.ext, `${recipe.id}-${slot}`);
-  return { image: key, url: `${cfg.dataBase}/${key}` };
+  return { image: key, url: `${cfg.dataBase}/${key}`, source: out.source };
 }
