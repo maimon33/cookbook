@@ -103,17 +103,20 @@ export async function load(app, id) {
   if (app.recipe?.id === id) return;
   app.recipe = null;
   try {
-    app.recipe = await app.api.getRecipe(id);
-    app.view = { tab: 'ing', servings: app.recipe.servings || 4, checked: new Set(), doneSteps: new Set() };
+    const r = await app.api.getRecipe(id);
+    if (app.route.id !== id) return; // user moved on while this was loading; a late answer must not replace the newer recipe
+    app.recipe = r;
+    app.view = { tab: 'ing', servings: r.servings || 4, checked: new Set(), doneSteps: new Set() };
   } catch (e) {
+    if (app.route.id !== id) return;
     toast(e.status === 404 ? t('notFound') : t('offline'), 'error');
     location.hash = '';
   }
 }
 
-export function mount(app, root) {
+export function mount(app, root, id) {
   const r = app.recipe;
-  if (!r) return;
+  if (!r || r.id !== id) return;
   const lang = getLang();
   const v = app.view;
   // show the title in the app bar once the big title scrolls away

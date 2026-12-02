@@ -53,7 +53,7 @@ export class HttpApi {
     return known ? this.#json(`${this.api}/me`, { quiet: true }).catch(() => ({ role: 'guest' })) : Promise.resolve({ role: 'guest' });
   }
 
-  getRecipe(id) { return this.#json(`${this.data}/recipes/${encodeURIComponent(id)}.json`); }
+  getRecipe(id) { return this.#json(`${this.data}/recipes/${encodeURIComponent(id)}.json`, { signal: AbortSignal.timeout(15000) }); }
   me() { return this.#json(`${this.api}/me`); }
   /** Cloudflare Access: a full-page visit to the protected /api/login runs the email PIN, then returns to `next`. */
   loginUrl(next = '#me') { return `${this.api}/login?next=${encodeURIComponent(next)}`; }

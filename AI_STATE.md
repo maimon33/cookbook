@@ -129,3 +129,8 @@
 - Admin page `#texts` (`web/js/views/texts.js`): all ~250 keys, searchable by key or visible text. `PUT /api/texts` (admin) sanitizes and saves.
 - ✎ shortcuts: home tagline → `#texts`; collection page header and collection tiles → collection editor.
 - Not covered: taxonomy labels (`taxonomy.json`: cuisines, effort…) and static `index.html` text.
+
+### 2026-12-02 — Fix recipes stuck on the loading spinner
+- `Recipe.mount` ran against the previously loaded recipe while the spinner showed, threw on the missing `.tabs`, and aborted routing before the new recipe was fetched. Now mount bails unless `app.recipe.id` matches the route.
+- `Recipe.load` ignores late answers for a recipe the user already left (out-of-order responses replaced the newer recipe).
+- `getRecipe` times out after 15s; the service worker's network-first answers from cache after 4s on a stalled connection.
