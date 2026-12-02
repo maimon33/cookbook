@@ -4,3 +4,4 @@ dist-demo/
 .env
 *.tmp
 .DS_Store
+data/logs/

@@ -6,14 +6,44 @@ import { pick } from '../shared/units.js';
 import { tierToggle, mediaOptions } from './recipe.js';
 import { textPrice, imagePrice, usd } from '../shared/prices.js';
 
-export function render(app) {
+export const TABS = ['edit', 'ai', 'stats', 'data'];
+const TAB_LABEL = { edit: 'tabEdit', ai: 'tabAi', stats: 'tabStats', data: 'data' };
+
+export function render(app, tab = 'edit') {
   if (!app.isAdmin()) return html`<section class="page"><p class="empty">${t('adminsOnly')}</p></section>`;
+  const body = { edit: editTab, ai: aiTab, stats: statsTab, data: dataTab }[tab] || editTab;
+  return html`<section class="page admin">
+    <h1>${t('admin')}</h1>
+    <nav class="seg admin-tabs" aria-label="${t('adminSections')}">${TABS.map((k) => html`<a href="#admin/${k}" class="${k === tab ? 'on' : ''}" ${k === tab ? html`aria-current="page"` : ''}>${t(TAB_LABEL[k])}</a>`)}</nav>
+    ${body(app)}
+  </section>`;
+}
+
+function editTab(app) {
+  const lang = getLang();
+  return html`<h2 class="section-title">${t('collections')}</h2>
+    <div class="card-box">
+      <ul class="plain">${app.collections.map((c) => html`<li class="row between"><a href="#c-${c.id}">${pick(c.title, lang)} <small class="muted">(${c.recipeIds.length})</small></a>
+        <span class="row"><a class="icon-btn small" href="#col-${c.id}" aria-label="${t('editCollection')}: ${pick(c.title, lang)}">${icon('edit', { size: 18 })}</a>
+        <button class="icon-btn small" data-act="rm-col" data-id="${c.id}" aria-label="${t('del')}">${icon('trash', { size: 18 })}</button></span></li>`)}</ul>
+      <a class="btn ghost" href="#col-new">${icon('plus', { size: 18 })} ${t('newCollection')}</a>
+    </div>
+
+    <h2 class="section-title">${t('tags')}</h2>
+    <div class="card-box"><a class="btn ghost" href="#tags">${icon('edit', { size: 18 })} ${t('manageTags')}</a></div>
+
+    <h2 class="section-title">${t('siteTexts')}</h2>
+    <div class="card-box"><a class="btn ghost" href="#texts">${icon('edit', { size: 18 })} ${t('siteTexts')}</a></div>
+
+    <h2 class="section-title">${t('newRecipe')}</h2>
+    <div class="card-box"><a class="btn ghost" href="#new">${icon('plus', { size: 18 })} ${t('newRecipe')}</a></div>`;
+}
+
+function aiTab(app) {
   const st = app.aiStatus;
   const lang = getLang();
   const line = (label, s) => html`<li><span>${label}</span><span class="badge ${s?.configured ? 'ok' : 'off'}">${s?.configured ? t('configured') : t('notConfigured')}</span>${s?.model ? html`<small dir="ltr">${s.provider} · ${s.model}</small>` : ''}</li>`;
-  return html`<section class="page admin">
-    <h1>${t('admin')}</h1>
-    <h2 class="section-title">${t('aiStatus')}</h2>
+  return html`<h2 class="section-title">${t('aiStatus')}</h2>
     <div class="card-box">
       ${st ? html`<ul class="status">
         ${line(t('aiPremium'), st.premium)}
@@ -26,23 +56,11 @@ export function render(app) {
       <p class="field"><span>${t('defaultTier')}</span>${tierToggle(app)}</p>
     </div>
 
-    <h2 class="section-title">${t('collections')}</h2>
+    <h2 class="section-title">${t('suggestCollections')}</h2>
     <div class="card-box">
-      <ul class="plain">${app.collections.map((c) => html`<li class="row between"><a href="#c-${c.id}">${pick(c.title, lang)} <small class="muted">(${c.recipeIds.length})</small></a>
-        <span class="row"><a class="icon-btn small" href="#col-${c.id}" aria-label="${t('editCollection')}: ${pick(c.title, lang)}">${icon('edit', { size: 18 })}</a>
-        <button class="icon-btn small" data-act="rm-col" data-id="${c.id}" aria-label="${t('del')}">${icon('trash', { size: 18 })}</button></span></li>`)}</ul>
-      <div class="row gap wrap">
-        <a class="btn ghost" href="#col-new">${icon('plus', { size: 18 })} ${t('newCollection')}</a>
-        <button class="btn ghost" data-act="suggest-cols">${icon('sparkle', { size: 18 })} ${t('suggestCollections')}</button>
-      </div>
+      <button class="btn ghost" data-act="suggest-cols">${icon('sparkle', { size: 18 })} ${t('suggestCollections')}</button>
       <div id="proposals"></div>
     </div>
-
-    <h2 class="section-title">${t('tags')}</h2>
-    <div class="card-box"><a class="btn ghost" href="#tags">${icon('edit', { size: 18 })} ${t('manageTags')}</a></div>
-
-    <h2 class="section-title">${t('siteTexts')}</h2>
-    <div class="card-box"><a class="btn ghost" href="#texts">${icon('edit', { size: 18 })} ${t('siteTexts')}</a></div>
 
     <h2 class="section-title">${t('enrichTitle')}</h2>
     <div class="card-box">
@@ -67,31 +85,100 @@ export function render(app) {
       <p class="muted small" id="bm-est"></p>
       <button class="btn primary" data-act="bm-run">${icon('sparkle', { size: 18 })} ${t('bmRun')}</button>
       <div id="bm-out" aria-live="polite"></div>
+    </div>`;
+}
+
+const EV_LABEL = { view: 'evView', edit: 'evEdit', ai: 'evAi', media: 'evMedia', error: 'evError' };
+
+function statsTab(app) {
+  const e = app.entries;
+  const tile = (n, label) => html`<div class="stat"><b>${n}</b><span>${label}</span></div>`;
+  const content = html`<h2 class="section-title">${t('contentStats')}</h2>
+    <div class="stats">
+      ${tile(e.length, t('statRecipes'))}${tile(app.collections.length, t('collections'))}
+      ${tile(e.filter((x) => !x.img).length, t('statNoImage'))}${tile(e.filter((x) => !x.l?.includes('en')).length, t('statNoEnglish'))}
+      ${tile(e.filter((x) => !x.sc).length, t('statUnrated'))}
+    </div>`;
+  if (app.cfg.mode === 'demo') return content;
+  const a = app.adminStats;
+  if (!a) return html`${content}<div class="spinner"></div>`;
+  if (a.error) return html`${content}<p class="notice error">${a.error}</p>`;
+  const { stats: s, events } = a;
+  const ok = (type) => events.filter((x) => x.type === type && x.ok);
+  const cost = ok('ai').reduce((n, x) => n + (textPrice(x.model) || 0), 0) + ok('media').reduce((n, x) => n + (imagePrice(x.source) || 0), 0);
+  const count = (type) => events.filter((x) => x.type === type).length;
+  const lang = getLang();
+  const when = (ts) => new Date(ts).toLocaleString(lang === 'he' ? 'he-IL' : 'en-GB', { dateStyle: 'short', timeStyle: 'short' });
+  const detail = (x) => Object.entries(x).filter(([k, v]) => !['ts', 'type'].includes(k) && v != null && v !== '')
+    .map(([k, v]) => (k === 'ok' ? (v ? '✓' : '✗') : k === 'ms' ? `${v}ms` : String(v))).join(' · ');
+  const shown = events.filter((x) => !app.logFilter || x.type === app.logFilter).reverse().slice(0, 300);
+  return html`${content}
+    <h2 class="section-title">${t('usage7')}</h2>
+    <div class="stats">
+      ${tile(count('view'), t('usageViews'))}${tile(ok('ai').length, t('usageAi'))}${tile(ok('media').length, t('usageMedia'))}
+      ${tile(count('edit'), t('usageEdits'))}${tile(count('error'), t('usageErrors'))}${tile(usd(cost) || '$0', t('usageCost'))}
     </div>
 
-    <h2 class="section-title">${t('data')}</h2>
+    <h2 class="section-title">${t('system')}</h2>
+    <div class="card-box">
+      <ul class="status">
+        <li><span>${t('sysVersion')}</span><small dir="ltr">${s.version} · node ${s.node}</small></li>
+        <li><span>${t('sysStorage')}</span><span class="badge">${s.storage}</span></li>
+        <li><span>${t('sysUptime')}</span><span>${when(s.startedAt)}</span></li>
+        <li><span>${t('sysMemory')}</span><span dir="ltr">${s.rssMb} MB</span></li>
+        <li><span>${t('sysRequests')}</span><span>${s.requests}</span></li>
+        <li><span>${t('sysErrors')}</span><span class="badge ${s.errors ? 'off' : 'ok'}">${s.errors}</span></li>
+      </ul>
+    </div>
+
+    <h2 class="section-title">${t('eventLog')}</h2>
+    <div class="card-box">
+      <p class="help">${t('logsHelp')}</p>
+      <div class="row gap wrap">
+        <select data-act="log-filter" aria-label="${t('eventLog')}"><option value="">${t('logsAll')}</option>
+          ${Object.keys(EV_LABEL).map((k) => html`<option value="${k}" ${app.logFilter === k ? 'selected' : ''}>${t(EV_LABEL[k])} (${count(k)})</option>`)}</select>
+        <button class="btn small ghost" data-act="log-refresh">${t('refresh')}</button>
+      </div>
+      ${shown.length ? html`<ul class="log">${shown.map((x) => html`<li class="${x.type === 'error' || x.ok === false ? 'bad' : ''}">
+        <time datetime="${x.ts}">${when(x.ts)}</time><span class="badge">${t(EV_LABEL[x.type] || 'evView')}</span><small dir="ltr">${detail(x)}</small></li>`)}</ul>`
+        : html`<p class="muted">${t('logsEmpty')}</p>`}
+    </div>`;
+}
+
+function dataTab(app) {
+  return html`<h2 class="section-title">${t('data')}</h2>
     <div class="card-box row gap wrap">
       <a class="btn ghost" href="#import">${icon('download', { size: 18 })} ${t('import')}</a>
-      <a class="btn ghost" href="#new">${icon('plus', { size: 18 })} ${t('newRecipe')}</a>
-      <button class="btn ghost" data-act="reindex">${t('reindex')}</button>
       <button class="btn ghost" data-act="export">${t('exportData')}</button>
+      <button class="btn ghost" data-act="reindex">${t('reindex')}</button>
       ${app.cfg.mode === 'demo' ? html`<button class="btn ghost danger" data-act="reset-demo">${t('resetDemo')}</button>` : ''}
-    </div>
-  </section>`;
+    </div>`;
 }
 
-export async function load(app) {
-  if (!app.aiStatus) app.api.aiStatus().then((s) => { app.aiStatus = s; if (location.hash === '#admin') app.render(); }).catch(() => {});
+export async function load(app, tab) {
+  if (!app.aiStatus) app.api.aiStatus().then((s) => { app.aiStatus = s; if (app.route.name === 'admin') app.render(); }).catch(() => {});
+  if (tab === 'stats' && app.cfg.mode !== 'demo') loadStats(app);
 }
 
-export function mount(app, root) {
+async function loadStats(app) {
+  app.adminStats = null;
+  try {
+    const [stats, { events }] = await Promise.all([app.api.stats(), app.api.logs(7)]);
+    app.adminStats = { stats, events };
+  } catch (e) { app.adminStats = { error: e.message }; }
+  if (app.route.name === 'admin' && app.route.id === 'stats') app.render();
+}
+
+export function mount(app, root, tab) {
+  app.on('log-filter', (el) => { app.logFilter = el.value; app.render(); });
+  app.on('log-refresh', () => { loadStats(app); app.render(); });
   const estimate = () => {
     const set = (el, n, unit) => { if (el) { el.hidden = unit == null; el.textContent = t('estimate', usd(n * unit), n); } };
     set($('#enrich-est', root), enrichIds(app, root).length, textPrice(app.aiStatus?.[app.prefs.tier]?.model));
     set($('#bm-est', root), bulkIds(app, root).length, imagePrice($('#bm-source', root)?.value));
   };
   root.addEventListener('change', (e) => { if (/^(enrich|bm)-/.test(e.target.id)) estimate(); });
-  estimate();
+  if (tab === 'ai') estimate();
   root.addEventListener('click', (e) => {
     const b = e.target.closest('[data-tier]');
     if (!b) return;

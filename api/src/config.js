@@ -1,5 +1,6 @@
 // All configuration comes from environment variables (see .env.example).
 import { randomBytes } from 'node:crypto';
+import { tmpdir } from 'node:os';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -36,6 +37,7 @@ export const config = {
   serveStatic: bool(env.SERVE_STATIC, true),
   webDir: resolve(env.WEB_DIR || join(ROOT, 'web')),
   dataBase: env.DATA_BASE_URL || '/data', // set to the CDN/S3 URL when data is not served by this container
+  logFile: env.LOG_FILE || join(tmpdir(), 'cookbook-events.jsonl'), // local buffer; pushed to storage logs/ on read, every 10 min and on shutdown
 
   authMode,
   access: {

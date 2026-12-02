@@ -257,6 +257,26 @@ legend { font-weight: 600; margin-block-end: 8px; font-size: .92rem; }
 .tx-row { display: grid; gap: 4px; padding: 8px 0; border-bottom: 1px solid var(--line); }
 .texts-admin #tx-q { inline-size: 100%; margin-bottom: 12px; }
 .col-list { padding-inline-start: 1.4em; display: grid; gap: 4px; }
+.seg a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; font-size: .9rem; color: inherit; text-decoration: none; }
+.seg a.on { background: var(--card); box-shadow: var(--shadow); font-weight: 600; }
+.admin-tabs { margin-block-end: 4px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+.stat { background: var(--card); border-radius: var(--r); padding: 12px 14px; box-shadow: var(--shadow); display: grid; gap: 2px; }
+.stat b { font-family: var(--display); font-size: 2.2rem; line-height: 1; }
+.stat span { font-size: .85rem; color: var(--ink-2); }
+.log { list-style: none; padding: 0; margin: 0; width: 100%; max-height: 60vh; overflow: auto; font-size: .85rem; }
+.log li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.log li.bad .badge { background: color-mix(in srgb, var(--tomato) 14%, transparent); color: var(--tomato); }
+.log time { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.log small { flex-basis: 100%; overflow-wrap: anywhere; }
+.install-banner {
+  position: fixed; z-index: 45; inset-inline: 12px; inset-block-end: calc(var(--nav-h) + var(--safe-b) + 10px); margin: auto; max-width: 520px;
+  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px 12px; padding: 12px 14px;
+  background: var(--card); border-radius: var(--r); box-shadow: var(--shadow);
+}
+.install-banner img { border-radius: 10px; }
+.install-banner p { margin: 2px 0 0; font-size: .88rem; color: var(--ink-2); }
+.install-banner .row { grid-column: 1 / -1; justify-content: flex-end; }
 .col-list li { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .col-found li { padding-block: 4px; border-block-end: 1px solid var(--line); }
 .proposal { border: 1px dashed var(--line); border-radius: var(--r-sm); padding: 12px; margin-block-start: 10px; display: grid; gap: 6px; justify-items: start; }
@@ -356,6 +376,7 @@ body.has-timers .fab, body.has-timers .toast { inset-block-end: calc(var(--nav-h
   .ingredients { position: sticky; top: 76px; }
   .fab, body.has-timers .fab { inset-block-end: 24px; }
   .toast, body.has-timers .toast { inset-block-end: 24px; }
+  .install-banner { inset-block-end: 24px; inset-inline: auto 24px; }
   #timers { inset-block-end: 96px; inset-inline: auto 24px; background: none; border: 0; backdrop-filter: none; flex-direction: column; align-items: flex-end; padding: 0; }
   .sheet { inset: 0; margin: auto; width: 100%; max-width: 560px; max-height: 80vh; height: fit-content; border-radius: 22px; }
   @starting-style { .sheet[open] { transform: translateY(30px); opacity: 0; } }

@@ -9,7 +9,7 @@ import { generateKeyPair, exportJWK, SignJWT } from 'jose';
 
 const dir = mkdtempSync(join(tmpdir(), 'cookbook-access-'));
 cpSync('data', dir, { recursive: true });
-Object.assign(process.env, { DATA_DIR: dir, NODE_ENV: 'test', ADMIN_EMAILS: 'chef@test', DEV_LOGIN: '' });
+Object.assign(process.env, { DATA_DIR: dir, LOG_FILE: join(dir, 'events.jsonl'), NODE_ENV: 'test', ADMIN_EMAILS: 'chef@test', DEV_LOGIN: '' });
 const { config } = await import('../api/src/config.js');
 const { createApp } = await import('../api/src/server.js');
 
