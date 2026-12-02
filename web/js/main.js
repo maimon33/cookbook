@@ -6,7 +6,7 @@ import { SearchIndex, EMPTY_FILTERS } from './shared/search.js';
 import { toIndexEntry } from './shared/recipe.js';
 import { pick } from './shared/units.js';
 import { keepAwake, onWakeChange, state as wakeState } from './wakelock.js';
-import { initPwa, onPwaChange, pwaState } from './pwa.js';
+import { initPwa, onPwaChange, pwaState, promptInstall } from './pwa.js';
 import { onTimers, listTimers, stopTimer, remaining, onTimerDone } from './timers.js';
 import { fmtClock } from './i18n.js';
 import * as Home from './views/home.js';
@@ -22,10 +22,12 @@ import * as Texts from './views/texts.js';
 import * as ColEdit from './views/coledit.js';
 
 const PREF_KEY = 'cb.prefs';
+const INSTALL_SNOOZE = 30 * 86_400_000;
 const loadPrefs = () => { try { return JSON.parse(localStorage.getItem(PREF_KEY) || '{}'); } catch { return {}; } };
 
 export async function start(cfg, api) {
   initLang();
+  try { localStorage.setItem('cb.visits', String(Number(localStorage.getItem('cb.visits') || 0) + 1)); } catch { /* ignore */ }
   $('#toast').showPopover?.(); // keep the status region rendered so the first message is announced
   const prefs = { tier: 'free', keepAwake: false, smart: true, ...loadPrefs() };
   const app = {
@@ -185,13 +187,15 @@ async function route(app) {
   else if (h === 'new') next = { name: 'editor', id: 'new' };
   else if (h.startsWith('col-')) next = { name: 'coledit', id: h.slice(4) };
   else if (h.startsWith('c-')) next = { name: 'home', collection: h.slice(2) };
-  else if (['import', 'collections', 'me', 'admin', 'tags', 'texts'].includes(h)) next = { name: h };
+  else if (h === 'admin' || h.startsWith('admin/')) next = { name: 'admin', id: Admin.TABS.includes(h.slice(6)) ? h.slice(6) : 'edit' };
+  else if (['import', 'collections', 'me', 'tags', 'texts'].includes(h)) next = { name: h };
   else next = { name: 'home' };
 
   if (['editor', 'import', 'admin', 'tags', 'texts', 'coledit'].includes(next.name) && !app.isAdmin()) next = { name: 'me' };
   if (prev.name === 'cook' && next.name !== 'cook') Cook.leave(app);
   if (prev.name === 'editor' && next.name !== 'editor' && next.id !== 'new') app.draft = next.name === 'recipe' ? null : app.draft;
   app.route = next;
+  if (next.name === 'recipe') app.sawRecipe = true;
   app.collection = next.name === 'home' ? next.collection || null : app.collection;
 
   if (next.name === 'recipe' || next.name === 'cook') {
@@ -199,7 +203,7 @@ async function route(app) {
     if (next.name === 'cook') await Cook.enter(app);
   }
   if (next.name === 'editor') { render(app); try { await Editor.load(app, next.id); } catch (e) { toast(e.message, 'error'); } }
-  if (next.name === 'admin') Admin.load(app);
+  if (next.name === 'admin') Admin.load(app, next.id);
   if (next.name === 'tags') { app.tagList = null; render(app); await Tags.load(app); }
   if (next.name === 'coledit') ColEdit.load(app, next.id);
   if (app.route !== next) return; // navigated away while loading
@@ -248,6 +252,34 @@ function renderChrome(app) {
   banner.innerHTML = parts.map((p) => p.s).join(' · ');
   banner.hidden = !parts.length;
   document.body.classList.toggle('chrome-hidden', r === 'cook');
+  installBanner(app);
+}
+
+/** Offer to install after a 2nd visit or a first recipe; "Not now" snoozes it for 30 days. */
+function installBanner(app) {
+  const pwa = pwaState();
+  let ls = {};
+  try { ls = { visits: Number(localStorage.getItem('cb.visits')), snoozed: Number(localStorage.getItem('cb.installSnoozed')) }; } catch { /* ignore */ }
+  const want = !pwa.installed && (pwa.canPrompt || pwa.iosHint) && (ls.visits >= 2 || app.sawRecipe)
+    && !(Date.now() - (ls.snoozed || 0) < INSTALL_SNOOZE) && app.route.name !== 'cook';
+  let el = $('.install-banner');
+  if (!want) { el?.remove(); return; }
+  if (el) return;
+  el = document.createElement('aside');
+  el.className = 'install-banner';
+  el.setAttribute('aria-label', t('installTitle'));
+  el.innerHTML = html`<img src="icons/icon-192.png" alt="" width="44" height="44">
+    <div><b>${t('installTitle')}</b><p>${pwa.canPrompt ? t('installPitch') : t('installIos')}</p></div>
+    <div class="row gap">${pwa.canPrompt ? html`<button class="btn small primary" data-i="go">${t('installNow')}</button>` : ''}
+    <button class="btn small ghost" data-i="later">${t('notNow')}</button></div>`.s;
+  el.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-i]');
+    if (!b) return;
+    if (b.dataset.i === 'later') { try { localStorage.setItem('cb.installSnoozed', String(Date.now())); } catch { /* ignore */ } el.remove(); return; }
+    el.remove();
+    if (await promptInstall()) toast(t('installed'));
+  });
+  document.body.append(el);
 }
 
 function renderTimers(app) {

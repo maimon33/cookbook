@@ -15,6 +15,8 @@
 - `api/src/importer.js` → single-page import (JSON-LD + page text) and `crawlSite` (same-origin BFS, ≤50 pages, SSRF-safe via `safeFetch`)
 - `scripts/import-moms.mjs` → one-off importer for tweizer1983.github.io/moms-recipes (recipes are a JS literal in the site's bundle; evaluated in `vm` only after a no-calls check)
 - `api/src/media.js` → "Get media" (`POST /api/admin/media`): per-slot prompts, Gemini image API (cover sent as reference for bg), Cloudflare fallback, Unsplash search
+- `api/src/logs.js` → event log: local JSONL buffer (`LOG_FILE`, default `$TMPDIR/cookbook-events.jsonl`) pushed to storage `logs/YYYY-MM-DD.jsonl` on read, every 10 min and on SIGTERM/SIGINT
+- `web/js/views/admin.js` → admin tabs `#admin/edit|ai|stats|data` (`#admin` = edit)
 - `web/js/views/tags.js` (`#tags`), `web/js/views/coledit.js` (`#col-<id>`, `#col-new`) → admin tag manager and collection editor
 
 ## Conventions / decisions
@@ -134,3 +136,14 @@
 - `Recipe.mount` ran against the previously loaded recipe while the spinner showed, threw on the missing `.tabs`, and aborted routing before the new recipe was fetched. Now mount bails unless `app.recipe.id` matches the route.
 - `Recipe.load` ignores late answers for a recipe the user already left (out-of-order responses replaced the newer recipe).
 - `getRecipe` times out after 15s; the service worker's network-first answers from cache after 4s on a stalled connection.
+### 2026-12-02 — Event log, stats tab, admin tabs, PWA install banner
+- Events: `view` (server-side recipe JSON reads, approximate since browser and SW caches skip the server), `edit` (admin writes, with `by`), `ai` (task, tier, model, ms, ok), `media` (source key matches `prices.js`), `error` (5xx). `/data/logs/*` returns 404.
+- Push = read + concat + put per day (S3 has no append), then truncate local; one promise queue serializes appends and pushes. A failed push keeps the local file and is retried.
+- `GET /api/admin/stats` (uptime, memory, requests/errors since boot), `GET /api/admin/logs?days=N` (≤31; the Stats tab asks for 7 and computes usage and estimated $ client-side).
+- Tests must set their own `LOG_FILE`: processes that share the default file push each other's events (a local `npm run dev` once pushed test events into `data/logs/`). `data/logs/` is gitignored, dockerignored and excluded from `seed-s3.sh`.
+- Install banner (`installBanner` in `main.js`): after the 2nd visit (`cb.visits`) or the first opened recipe; "Not now" snoozes 30 days (`cb.installSnoozed`); iOS shows the Share hint.
+- Two admins added 2026-12-02 (emails not recorded here: public repo). `ADMIN_EMAILS` in `/platform/prod/cookbook/runtime` updated (other 10 keys untouched); Cloudflare Access app "cookbook /api" allows all 3 emails (targeted TF apply). Admin role takes effect on the next deploy (the secret is read at deploy time).
+### 2026-12-02 — Access policy is the admin list
+- `auth.js`: a request with a valid Access JWT is `admin`; there is no viewer role in Access mode. `ADMIN_EMAILS` / `admins.json` now only matter for DEV_LOGIN and AUTH_MODE=google.
+- Add or remove an admin = edit maimons-infra `local.auto.tfvars` cookbook `access_emails` + targeted apply on `module.cloudflare.cloudflare_zero_trust_access_application.site["cookbook"]`. No redeploy.
+- Risk: widening the Access policy (domain, Everyone, other IdP) grants admin. `ADMIN_EMAILS` is still in the prod secret but unused there.

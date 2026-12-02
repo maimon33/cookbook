@@ -1,9 +1,10 @@
-// Identity. Roles: admin (email on the admin list) | viewer (signed in, not on the list) | guest.
+// Identity. Roles: admin | viewer (signed in, not an admin) | guest.
 //
 // AUTH_MODE=access (default): Cloudflare Access (Zero Trust) guards /api/* at the edge with email one-time PIN.
 //   Every request Access lets through carries a signed JWT in Cf-Access-Jwt-Assertion; we verify it here
-//   (signature against the team's public keys, issuer, AUD) and then check the email against OUR admin list.
-//   Access decides who may reach the API, the app decides who is an admin. Both must agree.
+//   (signature against the team's public keys, issuer, AUD). A verified Access user IS an admin: the Access
+//   policy's email list is the only admin list. Never widen that policy beyond the admins.
+//   ADMIN_EMAILS / data/admins.json apply only to the session modes below.
 // AUTH_MODE=google: Google Identity Services -> our own signed session cookie (kept as an alternative).
 // DEV_LOGIN (never in production): sign in as any email locally, via our own session cookie.
 import { createRemoteJWKSet, jwtVerify, SignJWT } from 'jose';
@@ -51,7 +52,9 @@ export function createAuth(config, repo) {
   }
 
   async function userFrom(req) {
-    const user = (await fromAccess(req)) || ((google || config.devLogin) ? await fromSession(req) : null);
+    const viaAccess = await fromAccess(req);
+    if (viaAccess) return { role: 'admin', user: viaAccess, authMode: config.authMode };
+    const user = (google || config.devLogin) ? await fromSession(req) : null;
     if (!user) return { role: 'guest', user: null, authMode: config.authMode };
     return { role: await roleOf(user.email), user, authMode: config.authMode };
   }

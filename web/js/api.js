@@ -73,6 +73,8 @@ export class HttpApi {
   /** slot: image | bg | step; mode: ai | search; n: 0-based candidate index ("next" = n + 1) */
   media(payload) { return this.#json(`${this.api}/admin/media`, { method: 'POST', body: payload }); }
   aiStatus() { return this.#json(`${this.api}/ai/status`); }
+  stats() { return this.#json(`${this.api}/admin/stats`); }
+  logs(days) { return this.#json(`${this.api}/admin/logs?days=${days}`); }
   /** task: search | import | enrich | translate | steps | cover | collections */
   ai(task, payload) { return this.#json(`${this.api}/ai/${task}`, { method: 'POST', body: payload }); }
 }

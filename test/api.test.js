@@ -8,7 +8,7 @@ import { createServer } from 'node:http';
 
 const dir = mkdtempSync(join(tmpdir(), 'cookbook-'));
 cpSync('data', dir, { recursive: true });
-Object.assign(process.env, { DATA_DIR: dir, DEV_LOGIN: 'true', ADMIN_EMAILS: 'chef@test', SESSION_SECRET: 'test-secret', NODE_ENV: 'test' });
+Object.assign(process.env, { DATA_DIR: dir, LOG_FILE: join(dir, 'events.jsonl'), DEV_LOGIN: 'true', ADMIN_EMAILS: 'chef@test', SESSION_SECRET: 'test-secret', NODE_ENV: 'test' });
 const { createApp } = await import('../api/src/server.js');
 let server, base, cookie = '';
 
@@ -89,4 +89,20 @@ test('admin can save site texts; they are served from /data', async () => {
   assert.equal(r.status, 200);
   assert.deepEqual((await r.json()).texts, { he: { heroTitle: 'שלום' }, en: { results: '{1} dishes' } });
   assert.deepEqual(await (await call('/data/texts.json')).json(), { he: { heroTitle: 'שלום' }, en: { results: '{1} dishes' } });
+});
+
+test('admin sees stats and pushed logs; logs are never public', async () => {
+  cookie = (await call('/api/auth/dev', { method: 'POST', body: { email: 'chef@test' } })).headers.get('set-cookie').split(';')[0];
+  await call('/data/recipes/hummus.json');
+  await call('/api/recipes/hummus/score', { method: 'PATCH', body: { score: 4 } });
+  const stats = await (await call('/api/admin/stats')).json();
+  assert.equal(stats.storage, 'fs');
+  assert.ok(stats.requests > 0);
+  const { days, events } = await (await call('/api/admin/logs?days=2')).json();
+  assert.equal(days.length, 2);
+  assert.ok(events.some((e) => e.type === 'view' && e.id === 'hummus'));
+  assert.ok(events.some((e) => e.type === 'edit' && e.action === 'score' && e.by === 'chef@test'));
+  assert.equal((await call(`/data/logs/${days[1]}.jsonl`)).status, 404);
+  cookie = '';
+  assert.equal((await call('/api/admin/logs')).status, 401);
 });

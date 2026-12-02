@@ -5,3 +5,4 @@ dist-demo
 .git
 test
 *.md
+data/logs

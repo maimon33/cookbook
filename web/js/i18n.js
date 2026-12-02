@@ -69,6 +69,13 @@ const DICT = {
     installHint: 'בדפדפן הנייד אפשר להוסיף את האתר למסך הבית ולהשתמש בו כמו באפליקציה.', keepAwakeHelp: 'במצב בישול המסך תמיד נשאר דולק. כאן אפשר להפעיל את זה גם בקריאת מתכון רגילה.',
     maxTime: 'זמן כולל', noCollections: 'עדיין אין אוספים.', notFound: 'המתכון לא נמצא', or: 'או', refresh: 'רענון', removeImage: 'הסרת התמונה',
     resetDemoConfirm: 'למחוק את כל השינויים שעשית בדמו?', settings: 'הגדרות', showResults: (n) => `הצגת ${n} מתכונים`, updateReady: 'יש גרסה חדשה.', welcome: 'ברוכים הבאים!',
+    tabEdit: 'עריכה', tabAi: 'AI', tabStats: 'סטטיסטיקה ומידע', adminSections: 'אזורי ניהול',
+    contentStats: 'תוכן', statRecipes: 'מתכונים', statNoImage: 'בלי תמונה', statNoEnglish: 'בלי אנגלית', statUnrated: 'בלי דירוג',
+    system: 'מערכת', sysVersion: 'גרסה', sysStorage: 'אחסון', sysUptime: 'פעיל מאז', sysMemory: 'זיכרון', sysRequests: 'בקשות מאז ההפעלה', sysErrors: 'שגיאות מאז ההפעלה',
+    usage7: 'שימוש ב-7 הימים האחרונים', usageViews: 'צפיות במתכונים (בקירוב)', usageAi: 'קריאות AI', usageMedia: 'תמונות', usageEdits: 'שינויים', usageErrors: 'שגיאות', usageCost: 'עלות משוערת',
+    eventLog: 'יומן אירועים', logsHelp: 'האירועים נשמרים באחסון, קובץ לכל יום. צפייה נספרת רק כשהבקשה מגיעה לשרת (לא מהמטמון).', logsAll: 'הכל', logsEmpty: 'אין אירועים',
+    evView: 'צפייה', evEdit: 'עריכה', evAi: 'AI', evMedia: 'תמונה', evError: 'שגיאה',
+    installTitle: 'להתקין את ספר המתכונים?', installPitch: 'פתיחה מהירה ממסך הבית, וזה עובד גם בלי אינטרנט.', installNow: 'התקנה', notNow: 'לא עכשיו',
   },
   en: {
     dir: 'ltr',
@@ -139,6 +146,13 @@ const DICT = {
     installHint: 'Add this site to your home screen to use it like an app.', keepAwakeHelp: 'Cook mode always keeps the screen on. Turn this on to keep it on while reading recipes too.',
     maxTime: 'Total time', noCollections: 'No collections yet.', notFound: 'Recipe not found', or: 'or', refresh: 'Refresh', removeImage: 'Remove image',
     resetDemoConfirm: 'Discard every change you made in the demo?', settings: 'Settings', showResults: (n) => `Show ${n} recipes`, updateReady: 'A new version is ready.', welcome: 'Welcome!',
+    tabEdit: 'Edit', tabAi: 'AI', tabStats: 'Stats & info', adminSections: 'Admin sections',
+    contentStats: 'Content', statRecipes: 'Recipes', statNoImage: 'No image', statNoEnglish: 'No English', statUnrated: 'Unrated',
+    system: 'System', sysVersion: 'Version', sysStorage: 'Storage', sysUptime: 'Up since', sysMemory: 'Memory', sysRequests: 'Requests since start', sysErrors: 'Errors since start',
+    usage7: 'Usage, last 7 days', usageViews: 'Recipe views (approx.)', usageAi: 'AI calls', usageMedia: 'Images', usageEdits: 'Changes', usageErrors: 'Errors', usageCost: 'Estimated cost',
+    eventLog: 'Event log', logsHelp: 'Events are kept in storage, one file per day. A view counts only when the request reaches the server (not a cached copy).', logsAll: 'All', logsEmpty: 'No events',
+    evView: 'View', evEdit: 'Edit', evAi: 'AI', evMedia: 'Image', evError: 'Error',
+    installTitle: 'Install the cookbook?', installPitch: 'Opens fast from your home screen, and works offline.', installNow: 'Install', notNow: 'Not now',
   },
 };
 

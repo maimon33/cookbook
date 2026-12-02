@@ -8,7 +8,7 @@ import { createServer } from 'node:http';
 
 const dir = mkdtempSync(join(tmpdir(), 'cookbook-media-'));
 cpSync('data', dir, { recursive: true });
-Object.assign(process.env, { DATA_DIR: dir, DEV_LOGIN: 'true', ADMIN_EMAILS: 'chef@test', SESSION_SECRET: 'test-secret', NODE_ENV: 'test', GEMINI_API_KEY: 'g-test', GEMINI_IMAGE_MODEL: 'm-busy, m-good', UNSPLASH_ACCESS_KEY: 'u-test' });
+Object.assign(process.env, { DATA_DIR: dir, LOG_FILE: join(dir, 'events.jsonl'), DEV_LOGIN: 'true', ADMIN_EMAILS: 'chef@test', SESSION_SECRET: 'test-secret', NODE_ENV: 'test', GEMINI_API_KEY: 'g-test', GEMINI_IMAGE_MODEL: 'm-busy, m-good', UNSPLASH_ACCESS_KEY: 'u-test' });
 const { createApp } = await import('../api/src/server.js');
 
 const realFetch = globalThis.fetch;
